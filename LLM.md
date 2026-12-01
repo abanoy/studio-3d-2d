@@ -8904,3 +8904,54 @@ Raw inventorySHA6e1d19192880c6c1cfa9324a409c1b21035981be1fb5af09712874fb3a78b7c8
 Rotation20/cache47/Miku54 remain scoped; no newFull or acceptance promotion.
 Independent fair-budget and moving-root hair work is still unmerged. Keep all
 private fixtures, failed experiments and protected review/checkouts intact.
+
+## 2026-11-30 — Discovery preview and optional embedded website increment
+
+Owner requested selection on single click, source opening on double-click,
+more directories, useful model/image previews and a large right pane. Owner
+then explicitly authorized an embedded website browser with Use this page for
+SFMLab and other protected/website-only sources, plus optional layout cleanup.
+Work is isolated in has-asset-discovery-preview-20261130 on
+worker/asset-discovery-preview-20261130, from origin/main
+1e59f9fb446b63ce508fc41ca1192f91b8704a7c. Existing checkouts, installations,
+original models and the two review-rejected cleanup targets are preserved.
+
+Implemented discovery-only changes: split preview pane, non-navigating single
+selection, larger aspect-preserving source images; public Khronos catalogue and
+explicit bounded GLB geometry preview using the existing sanitizer; additional
+truthfully website-only directories. The Windows Win32 WebView2 child host builds
+with the existing LLVM-MinGW compiler and pinned Microsoft native SDK. SDK/header,
+signed loader, license and generated host are ignored output only; no application,
+compiler or .NET package is installed. Native control connection authenticates a
+per-launch token; no Studio objects/web-message bridge are exposed to websites.
+Downloads/device permissions/external application links are blocked. Normal site
+JavaScript, login and Anubis checks remain with the website; no protected scraping,
+hidden-page fetch or challenge bypass is implemented.
+
+Use this page keeps the native current URL/title separately from fetched model
+rows, deduplicated, session-only, access Unknown. Online actions cannot invoke
+local imports. Cancel/offline/tab/close shuts the host connection. An app-owned
+browser profile may retain normal sessions/cache; the owner's browser profile is
+not reused. Focus preview is a reversible user-requested style for a recognized
+Sketchfab iframe only. Unsupported/challenge/login pages keep their normal layout.
+Existing Studio hooks suffice; shared app/render/model/import/world files were
+not edited. See docs/asset_discovery.md for build, launch and provider boundaries.
+
+Actual focused CPU results: browser109, preview33, embedded34, paging25,
+additions136 (including both real disposable Studio themes), all passing.
+Native source builds with only Windows DLL imports; Microsoft loader signature
+is Valid. Live HTTP: Khronos151 catalogue entries/eight Box matches/public Box
+GLB safely mounted headless; Sketchfab100 Touhou results and actual768x432 image;
+no Sketchfab model request is made without OAuth. These are retrieval/structural
+checks, not rendered appearance. Initial split-offset/off-tree camera bugs were
+fixed. The new helper's reserved ready name caused a first parse failure and was
+renamed browser_ready. A small-window assertion mixed canvas and physical window
+coordinates; correcting that fixture passes all three styles without claiming a
+product layout fix.
+
+Native WebView2 render/click/download-cancel/host-exit and preview captures are
+prepared and parse, but remain PENDING the primary worker's explicit private GPU
+release. Primary confirmed this short qualification is queued first after Full;
+no graphics have been launched by this worker. Do not promote headless checks to
+native appearance or claim that SFMLab's Anubis has been passed. No complete HAS
+suite rerun, owner manual test, main merge/push or private artwork publication.

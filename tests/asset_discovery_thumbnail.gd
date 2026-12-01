@@ -31,7 +31,9 @@ func run() -> void:
 	png = image.save_png_to_buffer()
 	for body in [png, image.save_jpg_to_buffer(), image.save_webp_to_buffer()]:
 		var decoded := Thumbnail.decode(body)
-		check(decoded.has("image") and decoded.image.get_size() == Vector2i(96, 96), "decode bounded generated PNG/JPEG/WebP")
+		check(decoded.has("image") and decoded.image.get_size() == Vector2i(4, 3), "decode bounded generated PNG/JPEG/WebP without aspect distortion")
+	var wide := Thumbnail.decode(Image.create(1024, 512, false, Image.FORMAT_RGB8).save_png_to_buffer())
+	check(wide.has("image") and wide.image.get_size() == Vector2i(768, 384), "large preview keeps aspect ratio within bounded resolution")
 	check(Thumbnail.decode("<html>challenge</html>".to_utf8_buffer()).has("error"), "malformed/non-image response rejected")
 	var large := PackedByteArray(); large.resize(1024 * 1024 + 1)
 	check(Thumbnail.decode(large).error.contains("1 MiB"), "encoded image byte limit enforced")
@@ -69,7 +71,7 @@ func run() -> void:
 	panel._schedule_refresh(); await settle()
 	var item: TreeItem = panel.tree.get_root().get_first_child(); item.select(0); panel.tree.item_selected.emit(); await settle()
 	before = requests
-	check(not panel.thumbnails.button_pressed and not panel.preview.get_parent().visible, "panel thumbnail preview defaults off")
+	check(not panel.thumbnails.button_pressed and not panel.thumbnail.enabled and panel.preview.texture == null, "panel thumbnail preview defaults off while right pane stays available")
 	panel.thumbnails.button_pressed = true
 	await create_timer(0.1).timeout; await settle()
 	check(panel.preview.texture != null and requests == before + 1, "panel checkbox loads only selected-item image")
@@ -79,7 +81,7 @@ func run() -> void:
 	panel.cancel_button.pressed.emit(); await create_timer(0.8).timeout; await settle()
 	check(not panel.thumbnail.loading and panel.preview.texture == null, "panel Cancel rejects a stale thumbnail response")
 	panel.network.button_pressed = false; await settle()
-	check(panel.preview.texture == null and not panel.preview.get_parent().visible, "network opt-out clears thumbnail and cancels loader")
+	check(panel.preview.texture == null and not panel.thumbnail.enabled, "network opt-out clears thumbnail and cancels loader")
 	panel.queue_free(); await settle()
 	var report := {"checks":checks, "failures":failures, "scope":"Generated image buffers and injected image transport; no live artwork downloaded."}
 	var file := FileAccess.open(OS.get_cmdline_user_args()[0].path_join("thumbnail-result.json"), FileAccess.WRITE); file.store_string(JSON.stringify(report, "  ")); file.close()

@@ -18,6 +18,8 @@ static func safe_url(url: String) -> bool:
 	if url.contains("\n") or url.contains("\r"): return false
 	var path := url.get_slice("?", 0)
 	if path.get_extension().to_lower() not in ["png", "jpg", "jpeg", "webp"]: return false
+	if url.begins_with("https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/"):
+		return RegEx.create_from_string("^https://raw\\.githubusercontent\\.com/KhronosGroup/glTF-Sample-Assets/main/Models/[A-Za-z0-9_-]+/screenshot/screenshot(_animated)?\\.(jpg|png|webp)$").search(url) != null
 	return url.begins_with("https://cdn.polyhaven.com/asset_img/thumbs/") or (url.begins_with("https://media.sketchfab.com/models/") and path.contains("/thumbnails/"))
 
 static func dimensions(body: PackedByteArray) -> Dictionary:
@@ -53,7 +55,8 @@ static func decode(body: PackedByteArray) -> Dictionary:
 	var img := Image.new()
 	var error: int = img.load_png_from_buffer(body) if header.format == "png" else img.load_jpg_from_buffer(body) if header.format == "jpg" else img.load_webp_from_buffer(body)
 	if error != OK or img.is_empty(): return {"error":"Thumbnail image could not be decoded."}
-	img.resize(96, 96, Image.INTERPOLATE_BILINEAR)
+	var scale := minf(1.0, 768.0 / maxf(img.get_width(), img.get_height()))
+	img.resize(maxi(1, roundi(img.get_width() * scale)), maxi(1, roundi(img.get_height() * scale)), Image.INTERPOLATE_BILINEAR)
 	return {"image":img}
 
 func set_enabled(value: bool) -> void:

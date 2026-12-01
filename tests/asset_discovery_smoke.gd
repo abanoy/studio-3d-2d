@@ -264,7 +264,11 @@ func _run() -> void:
 	browser.tree.scroll_to_item(item); await settle()
 	var area: Rect2 = browser.tree.get_item_area_rect(item, 0)
 	await click_at(browser.tree.global_position + area.position + Vector2(30, area.size.y / 2))
-	check(opened.size() == 1 and opened[0] == item.get_metadata(0).url, "online result click opens only the source page")
+	check(opened.is_empty(), "single click selects without opening the source")
+	var double := InputEventMouseButton.new(); double.button_index = MOUSE_BUTTON_LEFT; double.pressed = true; double.double_click = true
+	double.position = browser.tree.global_position + area.position + Vector2(30, area.size.y / 2); double.global_position = double.position
+	root.push_input(double, true); await settle()
+	check(opened.size() == 1 and opened[0] == item.get_metadata(0).url, "double click opens only the selected source page")
 	browser.open_page("javascript:alert(1)")
 	check(opened.size() == 1, "unsafe schemes never reach browser opener")
 	# Exact ranking, visible expansion, query reset, website/type combined filters.

@@ -9,7 +9,12 @@ const PROVIDERS := [
 	{"id":"steam_gmod", "name":"Steam Workshop (GMod)", "mode":"Website only", "note":"Official QueryFiles API needs a key. Access and retrieval depend on the app/item; check its source page."},
 	{"id":"sfmlab", "name":"SFMLab", "mode":"Website only", "note":"Terms restrict scraping; Anubis protection observed. Search in your browser. API catalogue access has not been established."},
 	{"id":"booth", "name":"BOOTH", "mode":"Website only", "note":"Japanese/English marketplace search; no verified public catalogue API. Listings can be paid or require login; check each page."},
-	{"id":"vroid", "name":"VRoid Hub", "mode":"Website only", "note":"Japanese/English VRM directory. API needs registered application/OAuth. Public preview does not prove download permission."}
+	{"id":"vroid", "name":"VRoid Hub", "mode":"Website only", "note":"Japanese/English VRM directory. API needs registered application/OAuth. Public preview does not prove download permission."},
+	{"id":"khronos", "name":"Khronos sample assets", "mode":"Catalogue", "note":"Public glTF model index and supplied screenshots; explicit GLB preview when a binary variant is listed. Check each model README for license/credit. These are samples, not a character marketplace."},
+	{"id":"niconico", "name":"Niconi 3D / ニコニ立体", "mode":"Website only", "note":"Japanese model/MMD community. Search on the source website; current access and API availability are unverified. No scraping or login bypass."},
+	{"id":"deviantart", "name":"DeviantArt", "mode":"Website only", "note":"MMD creators also distribute models here. Results may be artwork or external links; download/access/format Unknown until checked. API authentication is not configured."},
+	{"id":"kenney", "name":"Kenney assets", "mode":"Website only", "note":"Creator-published themed asset packs, including 3D. Browse the source catalogue; no verified individual-model API or automatic pack extraction."},
+	{"id":"opengameart", "name":"OpenGameArt", "mode":"Website only", "note":"Community art catalogue including 3D. Search can also return 2D/audio; check the item license, format and supplied files. No catalogue API configured."}
 ]
 # Explicit proper-name aliases, not generated translations. Source and scope in docs.
 const ALIASES := {"hatsune miku":["初音ミク", "初音未来"], "miku hatsune":["初音ミク", "初音未来"], "初音ミク":["Hatsune Miku", "Miku Hatsune", "初音未来"], "初音未来":["Hatsune Miku", "初音ミク"]}
@@ -60,10 +65,17 @@ static func website_url(id: String, query: String) -> String:
 		"sfmlab": return "https://sfmlab.com/" # Search form is protected; do not invent its query syntax.
 		"booth": return "https://booth.pm/en/search/" + q if not q.is_empty() else "https://booth.pm/en/browse/3D%20Models"
 		"vroid": return "https://hub.vroid.com/en/" # OAuth API only; use the website search UI.
+		"khronos": return "https://github.khronos.org/glTF-Assets/"
+		"niconico": return "https://3d.nicovideo.jp/"
+		"deviantart": return "https://www.deviantart.com/search?q=" + q
+		"kenney": return "https://kenney.nl/assets"
+		"opengameart": return "https://opengameart.org/art-search-advanced?keys=" + q
 	return ""
 
 static func safe_page(url: String) -> bool:
-	for host in ["polyhaven.com", "sketchfab.com", "bowlroll.net", "steamcommunity.com", "sfmlab.com", "booth.pm", "hub.vroid.com"]:
+	if url.begins_with("https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/"):
+		return RegEx.create_from_string("^https://github\\.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/[A-Za-z0-9_-]+$").search(url) != null
+	for host in ["polyhaven.com", "sketchfab.com", "bowlroll.net", "steamcommunity.com", "sfmlab.com", "booth.pm", "hub.vroid.com", "github.khronos.org", "3d.nicovideo.jp", "www.deviantart.com", "kenney.nl", "opengameart.org"]:
 		if url.begins_with("https://" + host + "/") and not url.contains("\n") and not url.contains("\r"): return true
 	return false
 

@@ -11,6 +11,10 @@ static func prepare(path: String) -> Dictionary:
 	var file := FileAccess.open(path, FileAccess.READ)
 	if not file or file.get_length() > MAX_BYTES: return {"error":"Cannot read this preview file, or it exceeds the 8 MiB preview limit."}
 	var bytes := file.get_buffer(file.get_length()); file.close()
+	return prepare_bytes(bytes)
+
+static func prepare_bytes(bytes: PackedByteArray) -> Dictionary:
+	if bytes.size() > MAX_BYTES: return {"error":"Model exceeds the 8 MiB preview limit."}
 	if bytes.size() < 28 or bytes.decode_u32(0) != 0x46546c67 or bytes.decode_u32(4) != 2 or bytes.decode_u32(8) != bytes.size() or bytes.decode_u32(16) != 0x4e4f534a:
 		return {"error":"Invalid GLB header. No preview was loaded."}
 	var count := bytes.decode_u32(12)
@@ -98,7 +102,21 @@ static func prepare(path: String) -> Dictionary:
 	return {"bytes":out}
 
 static func open(owner: Node, path: String) -> Dictionary:
-	var prepared := prepare(path)
+	var result := _content(prepare(path))
+	if result.has("error"): return result
+	var window := Window.new(); window.title = "Geometry preview — " + path.get_file(); window.size = Vector2i(720, 560); window.min_size = Vector2i(480, 400); window.theme = StudioTheme.make_theme(); owner.add_child(window)
+	var background := Panel.new(); background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); background.add_theme_stylebox_override("panel", StudioTheme.surface("f4f7fb", "dce5ee")); window.add_child(background)
+	window.add_child(result.control); result.control.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for key in ["preview_viewport", "preview_camera", "preview_orbit"]: window.set_meta(key, result.control.get_meta(key))
+	window.close_requested.connect(window.queue_free); window.popup_centered()
+	return {"window":window}
+
+static func mount(owner: Control, bytes: PackedByteArray) -> Dictionary:
+	var result := _content(prepare_bytes(bytes))
+	if not result.has("error"): owner.add_child(result.control)
+	return result
+
+static func _content(prepared: Dictionary) -> Dictionary:
 	if prepared.has("error"): return prepared
 	var document := GLTFDocument.new(); var state := GLTFState.new()
 	if document.append_from_buffer(prepared.bytes, "", state) != OK: return {"error":"This GLB geometry could not be previewed. The source was not changed."}
@@ -115,10 +133,8 @@ static func open(owner: Node, path: String) -> Dictionary:
 			bounds = bounds.merge(box) if found else box; found = true
 		for child in node.get_children(): stack.append({"node":child, "transform":transform})
 	if not found or not bounds.position.is_finite() or not bounds.size.is_finite() or not is_finite(bounds.size.length()) or bounds.size.length() > 1000000: scene.free(); return {"error":"No finite, supported mesh bounds were found for this preview."}
-	var window := Window.new(); window.title = "Geometry preview — " + path.get_file(); window.size = Vector2i(720, 560); window.min_size = Vector2i(480, 400); window.theme = StudioTheme.make_theme(); owner.add_child(window)
-	var background := Panel.new(); background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); background.add_theme_stylebox_override("panel", StudioTheme.surface("f4f7fb", "dce5ee")); window.add_child(background)
-	var box := VBoxContainer.new(); box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); window.add_child(box)
-	var note := Label.new(); note.text = "Local GLB geometry only • materials and animation are omitted • project unchanged"; note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; box.add_child(note)
+	var box := VBoxContainer.new()
+	var note := Label.new(); note.text = "GLB geometry only • materials and animation are omitted • project unchanged"; note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; box.add_child(note)
 	var container := SubViewportContainer.new(); container.stretch = true; container.size_flags_vertical = Control.SIZE_EXPAND_FILL; box.add_child(container)
 	var viewport := SubViewport.new(); viewport.size = Vector2i(640, 420); viewport.own_world_3d = true; container.add_child(viewport)
 	viewport.add_child(scene)
@@ -129,8 +145,7 @@ static func open(owner: Node, path: String) -> Dictionary:
 	var orbit := HSlider.new(); orbit.min_value = -180; orbit.max_value = 180; orbit.value = 30; orbit.tooltip_text = "Turn around the geometry"; box.add_child(orbit)
 	var update := func(angle):
 		camera.position = center + Vector3(sin(deg_to_rad(angle)) * radius * 3, radius * 1.2, cos(deg_to_rad(angle)) * radius * 3)
-		camera.near = maxf(radius / 1000, 0.001); camera.far = maxf(radius * 20, 10); camera.look_at(center)
+		camera.near = maxf(radius / 1000, 0.001); camera.far = maxf(radius * 20, 10); camera.look_at_from_position(camera.position, center)
 	orbit.value_changed.connect(update); update.call(orbit.value)
-	window.set_meta("preview_viewport", viewport); window.set_meta("preview_camera", camera); window.set_meta("preview_orbit", orbit)
-	window.close_requested.connect(window.queue_free); window.popup_centered()
-	return {"window":window}
+	box.set_meta("preview_viewport", viewport); box.set_meta("preview_camera", camera); box.set_meta("preview_orbit", orbit)
+	return {"control":box}

@@ -2,6 +2,7 @@ extends VBoxContainer
 ## Drop-in discovery panel. Parent supplies any explicit local import action.
 signal local_file_selected(path: String)
 signal source_page_opened(url: String)
+signal website_page_kept(url: String, title: String)
 const Catalog = preload("res://src/discovery/catalog.gd")
 const Service = preload("res://src/discovery/service.gd")
 const LocalScan = preload("res://src/discovery/local_scan.gd")
@@ -64,6 +65,20 @@ var page_opener: Callable
 var retrieval_context: Callable
 var retrieval_notice: ConfirmationDialog
 var dismissed_notices := {}
+var content_split: HSplitContainer
+var preview_pane: VBoxContainer
+var preview_title: Label
+var open_button: Button
+var model_button: Button
+var model_view: Control
+var model_fetch: Node
+var _preview_identity := ""
+const ModelFetch = preload("res://src/discovery/model_preview_fetch.gd")
+const EmbeddedWeb = preload("res://src/discovery/embedded_web.gd")
+var web_view: VBoxContainer
+var web_button: Button
+var kept_pages: Array = [] # Session links, separate from fetched model listings.
+var kept_list: ItemList
 
 func _ready() -> void:
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -71,7 +86,11 @@ func _ready() -> void:
 	online = Service.new(); add_child(online)
 	local = LocalScan.new(); add_child(local)
 	thumbnail = Thumbnail.new(); add_child(thumbnail)
+	model_fetch = ModelFetch.new(); add_child(model_fetch)
+	model_fetch.changed.connect(_schedule_refresh)
+	model_fetch.completed.connect(_model_ready)
 	retrieval_notice = RetrievalNotice.new(); add_child(retrieval_notice)
+	retrieval_notice.add_to_group("discovery_native_overlay")
 	retrieval_notice.source_confirmed.connect(func(url, provider, remember):
 		if remember: dismissed_notices[provider] = true; save_preferences()
 		_open_source(url); _schedule_refresh())
@@ -116,28 +135,49 @@ func _ready() -> void:
 	status = _label(); add_child(status)
 	activity = ProgressBar.new(); activity.indeterminate = true; activity.show_percentage = false
 	activity.custom_minimum_size.y = 6; add_child(activity)
+	content_split = HSplitContainer.new(); content_split.size_flags_vertical = Control.SIZE_EXPAND_FILL; add_child(content_split)
+	var results_pane := VBoxContainer.new(); results_pane.custom_minimum_size.x = 380; results_pane.size_flags_horizontal = Control.SIZE_EXPAND_FILL; content_split.add_child(results_pane)
+	preview_pane = VBoxContainer.new(); preview_pane.custom_minimum_size.x = 300; preview_pane.size_flags_horizontal = Control.SIZE_EXPAND_FILL; content_split.add_child(preview_pane)
+	preview_title = _label(); preview_title.text = "Preview"; preview_title.add_theme_font_size_override("font_size", 18); preview_pane.add_child(preview_title)
+	content_split.resized.connect(func():
+		if not content_split.has_meta("initial_split") and content_split.size.x > 700:
+			content_split.set_meta("initial_split", true); content_split.split_offset = -int(content_split.size.x * 0.06))
 	tree = Tree.new(); tree.columns = 4; tree.hide_root = true; tree.column_titles_visible = true
 	tree.set_column_title(0, "Title / filename"); tree.set_column_title(1, "Source website / location")
 	tree.set_column_title(2, "Format labels"); tree.set_column_title(3, "Access")
-	for column in 4: tree.set_column_expand(column, column < 2); tree.set_column_custom_minimum_width(column, [240, 180, 110, 150][column])
-	tree.size_flags_vertical = Control.SIZE_EXPAND_FILL; tree.custom_minimum_size.y = 180; add_child(tree)
+	for column in 4: tree.set_column_expand(column, column < 2); tree.set_column_custom_minimum_width(column, [160, 100, 70, 100][column])
+	tree.size_flags_vertical = Control.SIZE_EXPAND_FILL; tree.custom_minimum_size.y = 180; results_pane.add_child(tree)
 	tree.item_selected.connect(_select)
 	_scrollbar = _find_vertical_scrollbar(tree)
 	if _scrollbar: _scrollbar.gui_input.connect(_scroll_intent.bind(true))
 	tree.gui_input.connect(func(event):
 		_scroll_intent(event)
 		if tabs.current_tab != 1: return
-		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed and not event.double_click:
+		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed and event.double_click:
 			var item := tree.get_item_at_position(event.position)
 			if item:
 				selected = item.get_metadata(0); _reconcile_selection(_current_visible_rows())
 				if not selected.is_empty(): open_page(selected.get("url", ""))
 		elif event is InputEventKey and event.keycode in [KEY_ENTER, KEY_KP_ENTER] and event.pressed and not event.echo: open_selected())
-	var detail_row := HBoxContainer.new(); add_child(detail_row)
-	details = _label(); details.custom_minimum_size.y = 48; details.size_flags_horizontal = Control.SIZE_EXPAND_FILL; detail_row.add_child(details)
-	var preview_box := VBoxContainer.new(); detail_row.add_child(preview_box)
-	preview = TextureRect.new(); preview.custom_minimum_size = Vector2(96, 96); preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED; preview_box.add_child(preview)
-	preview_note = _label(); preview_note.custom_minimum_size.x = 150; preview_note.add_theme_font_size_override("font_size", 11); preview_box.add_child(preview_note)
+	preview = TextureRect.new(); preview.custom_minimum_size.y = 230; preview.size_flags_vertical = Control.SIZE_EXPAND_FILL; preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED; preview_pane.add_child(preview)
+	preview_note = _label(); preview_note.add_theme_font_size_override("font_size", 12); preview_pane.add_child(preview_note)
+	web_view = EmbeddedWeb.new(); preview_pane.add_child(web_view)
+	web_view.page_used.connect(_keep_web_page)
+	web_view.closed.connect(_schedule_refresh)
+	kept_list = ItemList.new(); kept_list.custom_minimum_size.y = 65; kept_list.visible = false; preview_pane.add_child(kept_list)
+	kept_list.item_selected.connect(func(index):
+		var row: Dictionary = kept_pages[index]
+		details.text = row.title + "\n" + row.url + "\nAccess: Unknown. Kept website page; model files and download availability have not been checked.")
+	kept_list.item_activated.connect(func(index): open_page(kept_pages[index].url))
+	var model_actions := HFlowContainer.new(); preview_pane.add_child(model_actions)
+	preview_pane.move_child(model_actions, 1)
+	web_button = _button(model_actions, "Browse website here", _browse_website)
+	web_button.tooltip_text = "Explicitly open the selected result or website filter in the right pane. Normal website login/access checks apply. Downloads are disabled."
+	model_button = _button(model_actions, "Try 3D preview", _try_model)
+	model_button.tooltip_text = "Explicitly fetch a public GLB when the provider supplies one (maximum 8 MiB). Otherwise keep its source image. No import or conversion."
+	open_button = _button(model_actions, "Open source page", open_selected)
+	var details_scroll := ScrollContainer.new(); details_scroll.custom_minimum_size.y = 100; details_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED; preview_pane.add_child(details_scroll)
+	details = _label(); details.size_flags_horizontal = Control.SIZE_EXPAND_FILL; details_scroll.add_child(details)
 	var local_actions := HBoxContainer.new(); add_child(local_actions)
 	preview_button = _button(local_actions, "Preview GLB geometry", _preview_local)
 	preview_button.tooltip_text = "Explicit local preview only: self-contained GLB up to 8 MiB. Materials and animation are omitted; no conversion or project edit."
@@ -160,6 +200,7 @@ func _ready() -> void:
 	provider_status = _label(); provider_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL; scroll.add_child(provider_status)
 	picker = FileDialog.new(); picker.title = "Choose a local model directory"; picker.file_mode = FileDialog.FILE_MODE_OPEN_DIR
 	picker.access = FileDialog.ACCESS_FILESYSTEM; picker.use_native_dialog = false; add_child(picker)
+	picker.add_to_group("discovery_native_overlay")
 	picker.dir_selected.connect(add_directory)
 	load_preferences()
 	_tab_changed(tabs.current_tab)
@@ -233,9 +274,11 @@ func run_search() -> void:
 		online.search(search.text, _site_ids[website.selected], Catalog.FORMATS[format_filter.selected], expand.button_pressed)
 
 func cancel() -> void:
+	if is_instance_valid(web_view): web_view.close()
 	_batch_generation += 1
 	if is_instance_valid(retrieval_notice): retrieval_notice.dismiss()
 	if is_instance_valid(thumbnail): thumbnail.cancel()
+	if is_instance_valid(model_fetch): model_fetch.cancel()
 	if is_instance_valid(online): online.cancel()
 	if is_instance_valid(local): local.cancel()
 	_schedule_refresh()
@@ -326,7 +369,7 @@ func _refresh() -> void:
 			var item := tree.create_item(root); item.set_metadata(0, row)
 			item.set_text(0, row.title)
 			item.set_text(1, Catalog.provider(row.provider).get("name", "Local") if is_online else row.path.get_base_dir())
-			item.set_text(2, (", ".join(row.formats) + (" (inferred)" if is_online else "")) if not row.formats.is_empty() else "Unknown")
+			item.set_text(2, (", ".join(row.formats) + (" (inferred)" if is_online and row.get("format_inferred", true) else "")) if not row.formats.is_empty() else "Unknown")
 			item.set_text(3, ", ".join(row.access))
 			for column in 4: item.set_tooltip_text(column, row.get("url", "") + "\n" + row.evidence)
 			if Catalog.identity(row) == key: item.select(0)
@@ -339,15 +382,15 @@ func _refresh() -> void:
 			if note.contains("retry") or note.contains("Malformed") or note.contains("Rejected"):
 				status.text += "\n" + Catalog.provider(source).get("name", source) + ": " + note
 	directory_label.text = "Directories: " + ("; ".join(directories) if not directories.is_empty() else "none selected")
-	disclosure.text = "Click an online listing to open its source page. No model files are downloaded."
+	disclosure.text = "Single-click selects. Double-click or Open source page opens the website. Model retrieval requires Try 3D preview."
 	if is_online:
 		disclosure.text += "\nScroll to the bottom for another batch, or use Load another batch."
 		disclosure.text += "\nQuery variations: " + (", ".join(online.variants) if not online.variants.is_empty() else "discovery feed")
 		if not online.tried.is_empty(): disclosure.text += "\nAPI queries sent: " + "; ".join(online.tried)
 		disclosure.text += "\nPoly Haven and BowlRoll match these variations against fetched metadata; BowlRoll covers recent feed entries only."
 	else: disclosure.text = "Browsing lists filename extensions. GLB geometry preview is explicit and does not edit the project or start a converter. Source MDL compatibility is Unknown."
-	cancel_button.disabled = not (online.loading or local.loading or thumbnail.loading)
-	activity.visible = online.loading if is_online else local.loading
+	cancel_button.disabled = not (online.loading or local.loading or thumbnail.loading or model_fetch.loading)
+	activity.visible = (online.loading or model_fetch.loading or thumbnail.loading) if is_online else local.loading
 	more_button.disabled = online.loading or not online.has_more or not online.network_enabled
 	website_button.disabled = website.selected == 0
 	if not _open_error.is_empty(): status.text += "\n" + _open_error
@@ -358,11 +401,20 @@ func _refresh() -> void:
 	use_button.text = import_target_name + " import unavailable" if not import_error.is_empty() else "Use selected local file"
 	use_button.tooltip_text = import_error if not import_error.is_empty() else "Passes the filename to the parent for explicit import. Browsing does not load models."
 	preview_button.disabled = selected.is_empty() or is_online or str(selected.get("path", "")).get_extension().to_lower() != "glb"
+	open_button.visible = is_online; model_button.visible = is_online
+	web_button.visible = is_online
+	web_button.disabled = not online.network_enabled or (selected.is_empty() and website.selected == 0)
+	open_button.disabled = selected.is_empty()
+	model_button.disabled = selected.is_empty() or not online.network_enabled or not thumbnails.button_pressed or model_fetch.loading
+	preview_title.text = str(selected.get("title", "Preview"))
+	if is_online and selected.is_empty() and website.selected > 0: preview_title.text = Catalog.provider(_site_ids[website.selected]).get("name", "Preview")
 	details.text = "Select a filename for its full path." if not is_online else "Access labels describe source metadata, not a verified download or permission to use the model."
 	if not selected.is_empty(): details.text = str(selected.get("path", selected.get("url", ""))) + "\n" + str(selected.get("evidence", ""))
 	if not import_error.is_empty(): details.text += "\n" + import_error
-	if is_online and not selected.get("formats", []).is_empty(): details.text += "\nFormat hints are inferred from title/tags; file contents were not inspected."
+	if is_online and not selected.get("formats", []).is_empty() and not selected.get("format_evidence", "").is_empty(): details.text += "\n" + selected.format_evidence
+	elif is_online and not selected.get("formats", []).is_empty(): details.text += "\nFormat hints are inferred from title/tags; file contents were not inspected."
 	_update_thumbnail()
+	if web_view.running: disclosure.text = "Website view: normal source-site access checks apply. Use this page keeps a link with Unknown access."
 	var lines: Array = []
 	for source in Catalog.PROVIDERS:
 		lines.append(source.name + " — " + source.mode + ": " + str(online.statuses.get(source.id, source.note)))
@@ -384,9 +436,71 @@ func _update_thumbnail() -> void:
 	if not is_instance_valid(preview): return
 	_reconcile_selection(_current_visible_rows())
 	var enabled := tabs.current_tab == 1 and network.button_pressed and thumbnails.button_pressed
-	preview.get_parent().visible = enabled
-	thumbnail.set_enabled(enabled)
-	if enabled: thumbnail.load_url(str(selected.get("thumbnail_url", "")))
+	var key := Catalog.identity(selected)
+	if key != _preview_identity or not enabled:
+		model_fetch.cancel(); model_fetch.message = ""; _clear_model(); _preview_identity = key
+	if (tabs.current_tab != 1 or not network.button_pressed) and web_view.running: web_view.close()
+	preview.visible = not is_instance_valid(model_view) and not web_view.running
+	preview_note.visible = not web_view.running
+	details.get_parent().visible = not web_view.running
+	model_button.get_parent().visible = not web_view.running
+	kept_list.visible = tabs.current_tab == 1 and not kept_pages.is_empty()
+	if is_instance_valid(model_view): model_view.visible = not web_view.running
+	thumbnail.set_enabled(enabled and not web_view.running)
+	if enabled and not web_view.running: thumbnail.load_url(str(selected.get("thumbnail_url", "")))
+	preview_note.text = model_fetch.message if not model_fetch.message.is_empty() else thumbnail.message if enabled else "Select an online item and enable Thumbnail preview to see its source image. Try 3D preview fetches only an explicitly supplied public GLB."
+	if tabs.current_tab == 1 and selected.is_empty() and website.selected > 0:
+		preview_note.text = "Browse website here opens this source's normal search in the right pane. Use this page keeps a link; site login and access checks still apply."
+	if enabled and not model_fetch.message.is_empty() and not is_instance_valid(model_view) and not thumbnail.message.is_empty(): preview_note.text += "\n" + thumbnail.message
+
+func _clear_model() -> void:
+	if is_instance_valid(model_view): model_view.queue_free()
+	model_view = null
+
+func _try_model() -> void:
+	_reconcile_selection(_current_visible_rows())
+	if tabs.current_tab != 1 or selected.is_empty() or not online.network_enabled or not thumbnails.button_pressed: return
+	web_view.close()
+	_clear_model(); preview.visible = true
+	model_fetch.load_model(selected)
+
+func _model_ready(identity: String, bytes: PackedByteArray) -> void:
+	_reconcile_selection(_current_visible_rows())
+	if identity != Catalog.identity(selected) or not online.network_enabled or not thumbnails.button_pressed: return
+	var result := LocalPreview.mount(preview_pane, bytes)
+	if result.has("error"):
+		model_fetch.message = result.error + " Showing the source image instead."
+	else:
+		_clear_model(); model_view = result.control
+		preview_pane.move_child(model_view, 1)
+		model_view.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		model_fetch.message = "3D geometry preview. Materials and animation omitted; project unchanged."
+	_schedule_refresh()
+
+func _browse_website() -> void:
+	_reconcile_selection(_current_visible_rows())
+	if tabs.current_tab != 1 or not online.network_enabled: return
+	var url := str(selected.get("url", ""))
+	if url.is_empty(): url = Catalog.website_url(_site_ids[website.selected], search.text)
+	if not web_view.open_url(url): _open_error = web_view.message
+	else:
+		_open_error = ""; model_fetch.cancel(); _clear_model(); thumbnail.set_enabled(false)
+	_schedule_refresh()
+
+func _keep_web_page(url: String, title: String) -> void:
+	if not online.network_enabled or tabs.current_tab != 1 or not web_view.running or not Catalog.safe_page(url): return
+	for row in kept_pages:
+		if row.url == url:
+			web_view.message = "This page is already in Kept pages for this session."; return
+	if kept_pages.size() >= 100:
+		web_view.message = "Keep at most 100 website links in this session."; return
+	var label := title if not title.strip_edges().is_empty() else url
+	kept_pages.append({"url":url, "title":label, "access":["Unknown"]})
+	kept_list.add_item("Kept page: " + label)
+	kept_list.set_item_tooltip(kept_list.item_count - 1, url + "\nAccess: Unknown. Website link only; no model download or import.")
+	kept_list.visible = true
+	web_view.message = "Kept this page for the session. Double-click its kept link to open it in your default browser. Access remains Unknown."
+	website_page_kept.emit(url, label)
 
 func open_selected() -> void:
 	_select()
@@ -439,6 +553,8 @@ func _preview_local() -> void:
 	else: geometry_window = result.window; _open_error = ""; _schedule_refresh()
 
 func _exit_tree() -> void:
+	if is_instance_valid(web_view): web_view.close()
 	if is_instance_valid(thumbnail): thumbnail.set_enabled(false)
 	if is_instance_valid(online): online.cancel()
 	if is_instance_valid(local): local.cancel()
+	if is_instance_valid(model_fetch): model_fetch.cancel()

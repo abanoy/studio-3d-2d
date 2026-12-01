@@ -1,6 +1,11 @@
 # Asset discovery browser
 
-Implemented on `worker/asset-browser-live-20261121`, based on GitHub `main`
+Current follow-up: `worker/asset-discovery-preview-20261130`, independently checked
+out from `origin/main` `1e59f9fb446b63ce508fc41ca1192f91b8704a7c`.
+The November 30 increment changes discovery modules only; the existing Studio
+hooks remain sufficient. Native website verification is recorded separately below.
+
+Originally implemented on `worker/asset-browser-live-20261121`, based on GitHub `main`
 `243e6a1edf1aee5cd07f107a34775db49a2caa01` (checked November 21, 2026).
 Continues the preserved initial `worker/asset-browser-20261121` / `85d07df0`
 implementation; that earlier branch and its checkout outputs are retained.
@@ -36,7 +41,9 @@ Directories, provider, separate Local/Online format filters, the last tab and na
 expansion choice survive restart in a personal JSON file. The standalone default
 is `output/discovery-preferences.json`; the Studio bridge places it beside the
 existing display preferences. It is not embedded in HAS projects. Network access
-always restarts off; queries, accounts, credentials and images are never saved.
+always restarts off; discovery preferences never store queries, accounts,
+credentials or images. The optional website browser has its own WebView2 profile,
+which can retain normal site cookies and sessions outside the repository.
 Returning to Local rescans saved directories; missing directories report errors.
 Settings are schema-checked, limited to 32 directories / 64 KiB, and replaced by
 temporary-file rename. Failed writes retain the previous file. Malformed settings
@@ -54,12 +61,13 @@ An activity bar shows work in progress. For a website-only provider, **Open
 website search** is available directly beside the paging controls, even with
 online access disabled. Other website/query variations are under provider details.
 
-Click a listing to open its source page through the default browser. Enter also
-opens the selected online listing. There are no model downloads, subscriptions,
-account flows, conversion, model execution or automatic thumbnail requests.
+Single-click selects a listing. Double-click, Enter or **Open source page** opens
+it in the default browser. Merely selecting a row never opens a website or fetches
+a model. Subscriptions, conversion and model execution are not part of discovery.
 **Thumbnail preview** is a separate opt-in, off by default. With online access
 enabled, it loads only the selected result's supplied Poly Haven/Sketchfab CDN
-image. No model data is fetched. A thumbnail never establishes a 3D preview or
+image. **Try 3D preview** separately requests a supported public GLB, currently
+limited to declared Khronos catalogue variants. A thumbnail never establishes a 3D preview or
 access permission. Other providers do not gain image requests via website links.
 
 ## Implemented boundaries
@@ -68,7 +76,7 @@ access permission. Other providers do not gain image requests via website links.
 | --- | --- |
 | Local enumeration | PMX/PMD, VRM, MDL, GLB/glTF, FBX, OBJ and Blend filenames; recursive selected directories; hidden entries and links skipped. No archive or model parsing. |
 | Explicit local preview | GLB only, maximum 8 MiB, embedded geometry buffers only. Materials/images/animations/morphs/cameras/extras/extensions are removed from an in-memory preview copy before import. Required extensions and compressed buffers are refused. No source file is rewritten. Counts, buffer bounds, node hierarchy and instanced vertex counts are bounded; at most 256 joints per skin. A separate world/camera renders plain geometry with an orbit slider. Parsing is synchronous after the explicit click; full-material/native-format previews remain unsupported. |
-| Format labels | MMD, SFM, VRM, GMod, glTF, FBX, OBJ, Blend, Source MDL and Unknown. Online labels use title/tag terms and visibly say **(inferred)**. The selected-row details explain that file contents were not inspected. Provider identity alone never supplies a format. |
+| Format labels | MMD, SFM, VRM, GMod, glTF, FBX, OBJ, Blend, Source MDL and Unknown. Title/tag hints visibly say **(inferred)**; the Khronos catalogue's explicit variants are declared metadata. The selected-row details explain that file contents were not inspected. Provider identity alone never supplies a format. |
 | Local MDL | Labelled Source MDL. SFM/GMod cannot be distinguished from the extension; neither compatibility is invented. |
 | Access | Sketchfab viewerUrl gives Preview (source-site viewer); isDownloadable=true gives Downloadable, not a tested retrieval; explicit isProtected=true gives Password. Missing download/login/password information remains Unknown in labels/evidence. No current adapter has evidence for an item-specific Login required badge. |
 | Names | Original query, ASCII width/case/spacing normalization, reverse word order, explicit aliases, individual words. Expand names can be disabled. Original titles are retained. |
@@ -79,7 +87,7 @@ access permission. Other providers do not gain image requests via website links.
 | Requests | One metadata request at a time, at least 600 ms apart, at most six requests per batch, 12-second timeout, 4 MiB response limit, no redirects/cookies/authentication. Normal editing never opts into networking. |
 | Throttling | HTTP 429 stops that provider, preserves partial results and observes numeric Retry-After (at least 60 seconds). Without the header, wait 60 seconds; unrecognized/date-form hints pause that provider for the session. No automatic retry. Search can retry other failures. |
 | Cache | Poly Haven metadata in memory for ten minutes; no persistent network cache or downloaded artwork. |
-| Thumbnail bounds | Approved HTTPS image endpoints only; no redirects/auth/cookies. One image request at a time, at least 600 ms apart, 8-second timeout, 1 MiB encoded limit, dimensions checked before decoding (maximum 1024x1024), 96x96 display, eight cached images/errors in memory. Failures show a placeholder; 429 pauses image requests for this browser session. |
+| Thumbnail bounds | Approved HTTPS image endpoints only; no redirects/auth/cookies. One image request at a time, at least 600 ms apart, 8-second timeout, 1 MiB encoded limit, dimensions checked before decoding (maximum 1024x1024), aspect-preserving display up to 768 pixels on the longest side, eight cached images/errors in memory. Failures show a placeholder; 429 pauses image requests for this browser session. |
 | Cancellation | Search/filter changes, Cancel, disabling network, switching tabs and closing the wrapper stop obsolete work. Generation checks reject late responses. |
 | Local limits | 50,000 entries, 10,000 matching filenames, 32 directory levels; scan slices at most 128 entries / about 3 ms per frame. Errors and limits are reported. Slow filesystem calls themselves can still stall; arbitrary network-drive latency is not solved by this cooperative scanner. |
 
@@ -355,3 +363,119 @@ routing passes. Failed runs and private launcher receipts remain preserved.
 All actual private jobs/desktops closed; none reached the owner's foreground.
 No full HAS suite was rerun for this independent browser increment. See
 `docs/benchmarks/asset_discovery_native_paging_notices_2026-11-21.json`.
+
+## November 30: larger preview and optional website browser
+
+The draggable split gives most of the width to a right-hand preview pane.
+Source images retain their aspect ratio. Single-click selects; double-click or
+an explicit source action opens the default browser. A source without fetched
+listings still offers **Browse website here** after online access is enabled.
+
+**Browse website here** explicitly starts a Windows child-window WebView2 host.
+Back, Forward, Reload, Stop and Close website operate the normal website.
+The displayed address stays visible. **Use this page** keeps its current address
+and title in a separate, session-only Kept pages list, deduplicated and capped at
+100. These are website links with **Unknown** access, not fetched model results.
+Double-click a kept page to open its source externally. This action never invokes
+the Studio import callback. Unsupported destinations remain browsable but cannot
+be kept as a recognized provider link. SFMLab homepage/challenge links are not
+misrepresented as individual model listings.
+
+Site JavaScript runs normally within WebView2. Users handle any site login or
+access check themselves; Studio does not solve challenges, inject cookies from
+another browser, extract a protected catalogue, or fetch a page invisibly.
+Anubis may still refuse the embedded browser. SFMLab's [terms](https://sfmlab.com/about/tos/)
+restrict automated scraping; its current home response was an Anubis check.
+The source website and default-browser fallback remain available.
+
+**Focus preview** is a user-requested presentation adjustment for a recognized
+Sketchfab iframe only. It enlarges that iframe using a reversible local style.
+An unfamiliar page, login page or access check is left unchanged. It is not a
+general-purpose HTML stripper, and it does not extract page content. Browser
+controls outside the website always remain available to turn it off or close.
+
+The native host exposes no Studio objects or web-message bridge to page scripts.
+Its private loopback control connection requires a random per-launch handshake.
+Downloads, automatic popups, device/location/notification permission requests and
+external-application launches are blocked. HTTPS navigation remains normal.
+User-initiated new-window links stay in the same pane. A site whose sign-in needs
+separate popups may therefore require the default browser instead.
+The host exits when its connection or owning Studio process closes. Cancel,
+network opt-out, switching tabs and closing discovery close it; reopening Studio
+does not automatically reopen a website.
+
+Preparation uses the already installed WebView2 Runtime and an existing native
+compiler. No compiler, browser or application is installed:
+
+```powershell
+python -B tools/build_discovery_webview.py --fetch-sdk
+python -B tools/asset_discovery_demo.py
+```
+
+The build retrieves only the pinned Microsoft native SDK header, x64 loader and
+license into ignored `output/webview2-sdk`, checks the package SHA-256, then builds
+`has_webview_host.exe`. The installed LLVM-MinGW compiler is detected; elsewhere
+pass `--compiler` or set `HYBRID_CLANG`. This is a standard Godot build with no
+.NET packages. Generated executables, SDK files, browser profiles and captures
+are not committed. Runtime distribution must include the host, Microsoft loader
+and its license; `HYBRID_WEBVIEW_HOST` can point to that host beside the loader.
+Without preparation, a useful error leaves the default-browser action working.
+The separate profile is `user://discovery-web-profile`; it does not reuse the
+owner's Edge/Chrome profile. Normal site cookies/login sessions and browser cache
+may persist there. Website viewers fetch their own ordinary web resources;
+blocking file downloads does not turn off a website's image/WebGL resource loads.
+
+**Try 3D preview** is independent of the website browser. It explicitly fetches
+only a catalogue-declared Khronos binary GLB, at most 8 MiB, with no redirects,
+cookies or authentication. The existing geometry sanitizer mounts it in an
+isolated viewport; materials and animation are omitted. No model is written to
+disk or imported into the project. Cancellation/stale responses are discarded;
+429 pauses this preview source for the session. Other sources retain their
+image fallback. In particular, Sketchfab's [download API](https://sketchfab.com/developers/download-api/downloading-models)
+requires OAuth; the ordinary [embedded viewer](https://sketchfab.com/developers/viewer)
+is a separate browser-based route, not evidence of download permission.
+
+New directory choices and actual capabilities:
+
+| Source | Implemented discovery method and limits |
+| --- | --- |
+| [Khronos sample assets](https://github.com/KhronosGroup/glTF-Sample-Assets) | Fixed public JSON index, local name/tag matching and 100-result pool batches; declared glTF variants and supplied PNG/JPEG/WebP screenshots. Per-model README/license, not a character marketplace. |
+| [Niconi 3D / ニコニ立体](https://3d.nicovideo.jp/) | Japanese model community link only; current search/API/access unverified. |
+| [DeviantArt](https://www.deviantart.com/search) | Website query link; may include artwork or creator download links. API OAuth is not configured. |
+| [Kenney](https://kenney.nl/assets) | Source catalogue link with 3D asset packs; no fabricated individual-model cards or automatic pack extraction. |
+| [OpenGameArt](https://opengameart.org/art-search-advanced) | Website `keys` query; mixed media, individual license/files must be checked. No catalogue API configured. |
+
+Existing SFMLab, Steam Workshop, BOOTH and VRoid remain honest website-only
+providers. New links do not contribute to the approximately 100 fetched-result
+target. Unknown formats/access stay Unknown; no new ownership claim is inferred.
+
+Focused verification for this increment:
+
+```powershell
+python -B tests/verify_asset_discovery.py
+python -B tests/verify_asset_discovery.py --preview-browser
+python -B tests/verify_asset_discovery.py --embedded
+python -B tests/verify_asset_discovery_additions.py
+python -B tests/verify_asset_discovery.py --preview-live
+# Serial private Windows graphics only, after coordinating the GPU slot:
+python -B tests/verify_discovery_webview_native.py --live
+python -B tests/verify_asset_discovery.py --preview-browser --graphical
+```
+
+Current CPU controls pass: browser 109, preview interactions 33, embedded-pane
+connection/kept-link/lifecycle/layout controls 34, additions 136. The latter includes
+actual disposable Studio import guards in both themes. Injected transport is
+identified separately from live checks. Actual HTTP retrieved 151 Khronos
+metadata entries, eight Box-query matches and the public Box GLB; its safe
+headless geometry mount passed. Sketchfab returned 100 Touhou results and a real
+768x432 source image; its direct model request was refused locally with the OAuth
+explanation. This proves retrieval/structural checks, not native appearance.
+The first preview fixture exposed a split-offset mistake and an off-tree camera
+call; both were corrected. A live fixture initially observed image loading too
+early; waiting for deferred selection work produced actual image success.
+
+Native WebView2 rendering/input and new layout captures are **pending** the
+primary worker's private GPU release. The native fixture is prepared and parses;
+its headless guard intentionally exits before creating any window. No complete
+HAS suite was rerun for this increment, and no owner manual testing is required
+to continue. No additional `app.gd` or import-pipeline hook is needed.

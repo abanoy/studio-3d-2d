@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-30",
+  "base": "1e59f9fb446b63ce508fc41ca1192f91b8704a7c",
+  "branch": "worker/asset-discovery-preview-20261130",
+  "cpu": {
+    "browser": 109,
+    "preview": 33,
+    "embedded": 34,
+    "paging": 25,
+    "additions": 136
+  },
+  "native_webview": "pending explicit GPU slot release; prepared fixture parsed only",
+  "native_build": "existing LLVM-MinGW, pinned Microsoft SDK 1.0.2903.40; signed loader Valid; no installed tools/apps/.NET packages",
+  "sdk_package_sha256": "ef128016dd1e51c59178c827ed5b8aa3322c57afa8675d930f8109505542ad74",
+  "shared_application_edits": false,
+  "live": {
+    "cold_start_offline": true,
+    "failures": [],
+    "khronos": {
+      "image_loaded": true,
+      "image_message": "Thumbnail from source metadata.",
+      "message": "3D geometry preview. Materials and animation omitted; project unchanged.",
+      "model_loaded": true,
+      "no_model_before_action": true,
+      "rows": 8,
+      "source": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Box",
+      "status": "151 metadata entries. Sample assets; per-model license/credit and preview compatibility vary."
+    },
+    "opt_out_clears_preview": true,
+    "scope": "Actual provider metadata, one explicitly fetched public GLB and source images; browser opener intercepted. No model saved/imported/executed or credentials used.",
+    "sketchfab": {
+      "fallback": "Sketchfab model retrieval requires OAuth sign-in. Using source-image fallback.\nThumbnail from source metadata.",
+      "image_loaded": true,
+      "image_message": "Thumbnail from source metadata.",
+      "image_size": "(768.0, 432.0)",
+      "model_not_requested": true,
+      "rows": 100,
+      "status": "24 metadata entries. "
+    },
+    "source_opens_intercepted": [
+      "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Box"
+    ]
+  }
+}

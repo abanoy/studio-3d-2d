@@ -80,7 +80,7 @@ func fetch_more() -> void:
 	message = "Loading metadata… target about 100 new results."
 	changed.emit()
 	var sources: Array = []
-	for source in ["polyhaven", "sketchfab", "bowlroll"]:
+	for source in ["polyhaven", "sketchfab", "bowlroll", "khronos"]:
 		if website == "All" or website == source: sources.append(source)
 	# First round asks every enabled metadata provider; extra rounds fill toward 100.
 	var requests := 0
@@ -158,6 +158,7 @@ func _drain(source: String, budget: int) -> void:
 
 func _load(source: String, token: int) -> void:
 	var url := Providers.POLY_URL if source == "polyhaven" else Providers.BOWL_URL
+	if source == "khronos": url = Providers.KHRONOS_URL
 	var stream: Dictionary = {}
 	if source == "sketchfab":
 		for _i in _sketch_streams.size():
@@ -209,7 +210,7 @@ func _load(source: String, token: int) -> void:
 func _request(source: String, url: String, token: int) -> Dictionary:
 	# No redirects/cookies/auth. The only hosts are fixed API/feed endpoints and a
 	# validated same-endpoint Sketchfab cursor. Never request an item download URL.
-	if url not in [Providers.POLY_URL, Providers.BOWL_URL] and not Providers.safe_next(url): return {"error":"Rejected unexpected metadata endpoint."}
+	if url not in [Providers.POLY_URL, Providers.BOWL_URL, Providers.KHRONOS_URL] and not Providers.safe_next(url): return {"error":"Rejected unexpected metadata endpoint."}
 	while Time.get_ticks_msec() - _last_request < 600:
 		await get_tree().process_frame
 		if token != _generation: return {"error":"Cancelled."}

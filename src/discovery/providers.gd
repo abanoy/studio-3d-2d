@@ -4,6 +4,8 @@ const USER_AGENT := "HybridAnimationStudio-Discovery/0.1 (+https://github.com/ab
 const POLY_URL := "https://api.polyhaven.com/assets?type=models"
 const BOWL_URL := "https://bowlroll.net/file/tag/MikuMikuDance.rss"
 const SKETCH_URL := "https://api.sketchfab.com/v3/search?type=models&count=24"
+const KHRONOS_URL := "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/model-index.json"
+const KHRONOS_BASE := "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/"
 
 static func sketch_url(query: String) -> String:
 	return SKETCH_URL + ("&q=" + query.uri_encode() if not query.is_empty() else "")
@@ -19,11 +21,32 @@ static func parse(source: String, body: PackedByteArray) -> Dictionary:
 	if source == "bowlroll": return _bowl(body)
 	var json := JSON.new()
 	if json.parse(body.get_string_from_utf8()) != OK: return {"error":"Malformed JSON metadata."}
+	if source == "khronos": return _khronos(json.data)
 	if not json.data is Dictionary: return {"error":"Expected a JSON object."}
 	match source:
 		"polyhaven": return _poly(json.data)
 		"sketchfab": return _sketch(json.data)
 	return {"error":"Unsupported metadata provider."}
+
+static func _khronos(data) -> Dictionary:
+	if not data is Array or data.size() > 2000: return {"error":"Expected a bounded Khronos model array."}
+	var rows: Array = []
+	for value in data:
+		if not value is Dictionary or not value.get("name") is String or not value.get("variants") is Dictionary: continue
+		var name: String = value.name
+		if not RegEx.create_from_string("^[A-Za-z0-9_-]+$").search(name): continue
+		var row := _record(name, str(value.get("label", name)), "khronos", "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/" + name, name + _words(value.get("tags", [])))
+		row.formats = ["glTF"]; row.format_evidence = "glTF format is declared by the provider's variant index."; row.format_inferred = false
+		row.evidence = "Creator-published Khronos catalogue entry. Check the individual README for license/credit; no blanket usage rights are assumed."
+		var screenshot = value.get("screenshot", "")
+		if screenshot is String and screenshot in ["screenshot/screenshot.jpg", "screenshot/screenshot.png", "screenshot/screenshot_animated.webp"]: row.thumbnail_url = KHRONOS_BASE + name + "/" + screenshot
+		row.model_url = ""
+		if value.variants.get("glTF-Binary") == name + ".glb":
+			row.model_url = KHRONOS_BASE + name + "/glTF-Binary/" + name + ".glb"; row.access = ["Downloadable"]
+			row.evidence += " Public binary variant listed; Try 3D preview retrieves it explicitly within resource limits."
+		else: row.evidence += " No supported self-contained binary variant listed."
+		rows.append(row)
+	return {"rows":rows, "next":"", "warning":"Sample assets; per-model license/credit and preview compatibility vary."}
 
 static func _poly(data: Dictionary) -> Dictionary:
 	var rows: Array = []
@@ -62,9 +85,10 @@ static func _sketch(data: Dictionary) -> Dictionary:
 		var row := _record(value.uid, value.name, "sketchfab", value.viewerUrl, _words(value.get("tags", [])))
 		var thumbnails = value.get("thumbnails")
 		if thumbnails is Dictionary and thumbnails.get("images") is Array:
+			var best_area := 0.0
 			for candidate in thumbnails.images.slice(0, 20):
-				if candidate is Dictionary and candidate.get("url") is String and (candidate.get("width") is int or candidate.get("width") is float) and (candidate.get("height") is int or candidate.get("height") is float) and candidate.width > 0 and candidate.width <= 512 and candidate.height > 0 and candidate.height <= 512:
-					row.thumbnail_url = candidate.url; break
+				if candidate is Dictionary and candidate.get("url") is String and (candidate.get("width") is int or candidate.get("width") is float) and (candidate.get("height") is int or candidate.get("height") is float) and candidate.width > 0 and candidate.width <= 1024 and candidate.height > 0 and candidate.height <= 1024 and candidate.width * candidate.height > best_area:
+					row.thumbnail_url = candidate.url; best_area = candidate.width * candidate.height
 		row.access = ["Preview"]
 		row.evidence = "viewerUrl supplied by the model search API. Preview means a source-site 3D viewer."
 		if value.get("isDownloadable") is bool and value.isDownloadable:
