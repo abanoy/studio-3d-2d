@@ -57,6 +57,11 @@ func run() -> void:
 	check(Catalog.website_url("sfmlab", "初音ミク").contains("query=%"), "multilingual site query is encoded")
 	for unsafe in ["https://sfmlab.com/\tbad", "https://sfmlab.com/\nbad", "https://sfmlab.com/\\bad", "https://sfmlab.com.evil.invalid/", "file:///C:/private.glb"]:
 		check(not Catalog.safe_page(unsafe), "reject unsupported page " + unsafe)
+	for shop in ["https://yoyogi-mori.booth.pm/", "https://original-fixture.booth.pm/items/12345?query=%E5%88%9D%E9%9F%B3", "https://a.booth.pm", "https://SHOP.booth.pm/", "https://shop.booth.pm?query=miku#model", "https://" + "a".repeat(63) + ".booth.pm/"]:
+		check(Catalog.safe_page(shop) and Catalog.page_provider(shop) == "booth", "known platform creator-shop authority " + shop)
+		check(Catalog.website_url("booth", shop) == shop, "creator shop link preserved without keyword encoding")
+	for unsafe in ["http://shop.booth.pm/", "https://shop.booth.pm.evil.invalid/", "https://a.b.booth.pm/", "https://.booth.pm/", "https://-shop.booth.pm/", "https://shop-.booth.pm/", "https://shop.booth.pm:443/", "https://user@shop.booth.pm/", "https://shop.booth.pm@evil.invalid/", "https://%73hop.booth.pm/", "https://" + "a".repeat(64) + ".booth.pm/", "https://shop.booth.pm/\\bad", "https://shop.booth.pm/\nbad"]:
+		check(not Catalog.safe_page(unsafe) and Catalog.page_provider(unsafe).is_empty(), "reject malformed/spoofed creator-shop authority " + unsafe)
 	browser.tabs.current_tab = 1; browser.search.text = sfm; browser.run_search(); await settle()
 	check(starts == 0 and metadata_requests == 0, "pasted URL cannot opt into networking or reach metadata API")
 	browser.network.button_pressed = true; await settle()
@@ -85,6 +90,16 @@ func run() -> void:
 	check(commands.contains("navigate\t" + poly), "pasted Poly Haven URL is not URL-encoded as words")
 	commands = ""; browser.search.text = "https://unlisted.invalid/?query=touhou"; browser.run_search(); await settle()
 	check(not commands.contains("navigate\t") and browser._open_error.contains("not a supported"), "unsupported pasted URLs neither navigate nor become site keywords")
+	var shop := "https://original-fixture.booth.pm/items/12345"
+	commands = ""; before = metadata_requests; browser.search.text = shop; browser.search.text_submitted.emit(shop); await settle()
+	check(commands.contains("navigate\t" + shop) and browser._site_ids[browser.website.selected] == "booth", "pasted creator shop opens as BOOTH rather than rejected/encoded query")
+	peer.put_data(("page\t" + shop + "\tOriginal creator fixture\nloading\t0\n").to_utf8_buffer()); await settle()
+	check(not view.use_button.disabled, "Use this page available on a recognized creator-shop page")
+	commands = ""; view.use_button.pressed.emit(); await settle()
+	check(commands.contains("use"), "real Use this page control requests current creator page")
+	peer.put_data(("used\t" + shop + "\tOriginal creator fixture\n").to_utf8_buffer()); await settle()
+	check(browser.kept_pages.size() == 1 and browser.kept_pages[0].url == shop and browser.kept_pages[0].access == ["Unknown"], "creator-shop bookmark retains exact URL and Unknown access")
+	check(metadata_requests == before and browser.online.rows.is_empty(), "creator-shop browsing does not request metadata or invent model listings")
 	for control in [browser.search, view.address]:
 		await right_click(control)
 		check(control.get_menu().visible, "actual right click opens LineEdit context menu")

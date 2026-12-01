@@ -9158,3 +9158,26 @@ now genuine original Khronos-array metadata supplies the third working source.
 Core native website launch is intercepted even during graphical fixture runs.
 Pure historical RSS parser tests remain offline only; they do not authorize feeds.
 No new live retry/GPU/private assets/shared-app hooks;2runtime dirty files retained.
+
+## 2026-12-01 — Actual combined failure and isolated BOOTH link correction
+
+Read-only observed main Full1574/PID20036 atd5f1b835 terminate exit1 after16
+passing scopes. Completion proves1282sources/revision unchanged and18private
+jobs closed. New-scene packed save/reopen assertions failed; primary confirmed
+snapshot-status Windows permission error, not discovery. No duplicate Full or
+private graphics run started here. Own frozen47e branch/evidence preserved.
+
+Planner's verified creator shop exposed a real remaining browser gap: exact
+booth.pm recognition rejected ordinary <shop>.booth.pm pasted/kept links.
+Official BOOTH help115005850707 and231285048 establish creator shop subdomains.
+Separate worker/asset-discovery-booth-links-20261201 adds strict entire-authority
+single ASCII DNS-label recognition and BOOTH provider mapping. Credentials,
+ports, encoded hosts, deeper labels, bad DNS labels and lookalike suffixes fail.
+No existence/download/license assertion; kept links remain Unknown. Source change
+is only catalog.gd; no host/import/shared-app changes or live website requests.
+
+Focused navigation67/sites168 PASS: positive shop links/boundary cases, actual
+pasted-source selection, Use this page control and exact Unknown bookmark, no
+shop metadata/result fabrication. Model retrieval remains explicit. Existing
+2runtime files preserved unstaged. Research notes retain3additional Japanese
+homepages as leads, not additional integrated providers or invented APIs.

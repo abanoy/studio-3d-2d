@@ -1,6 +1,6 @@
 # Asset discovery browser
 
-Current continuation: `worker/asset-discovery-bowlroll-access-20261201`, in
+Current continuation: `worker/asset-discovery-booth-links-20261201`, in
 `D:/HAS/asset-browser/checkout-sites-20261201`, following the qualified portable
 browser increment `6857c78b`. The directory now has36 sources, including the20
 requested non-English homepages and three further researched indices/creator pages.
@@ -701,3 +701,11 @@ No hidden alternative feed, HTML scraping or thumbnail hotlinking replaces it.
 Historical RSS parsing fixtures remain offline compatibility tests only; renewed
 RSS reachability alone must not automatically re-enable collection. Core111,
 sites168, navigation37 and embedded40 pass after this correction.
+
+BOOTH creator-shop addresses such as `https://shop-name.booth.pm/` are now
+recognized for pasted navigation and Use this page, following official BOOTH
+shop-URL help. Matching is limited to one valid shop DNS label; malformed,
+credential-bearing, port-bearing, encoded or lookalike hosts are refused.
+Kept shop links have Unknown access and produce no catalogue/download claim.
+Current navigation67 and sites168 pass; this follow-up leaves provider count36,
+BowlRoll restrictions, native host and integration hooks unchanged.

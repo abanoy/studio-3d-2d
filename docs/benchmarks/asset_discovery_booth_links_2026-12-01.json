@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-01",
+  "branch": "worker/asset-discovery-booth-links-20261201",
+  "base": "47e6ee1fac6cc98f00e4bb0752fe01547ea6886c",
+  "scope": "Known provider URL identification/kept links only. No new API, download, inventory/rights, native rendering or live-shop access qualification.",
+  "primary_research_by": "Owner-authorized Planner",
+  "primary_sources": [
+    "https://booth.pixiv.help/hc/ja/articles/115005850707",
+    "https://booth.pixiv.help/hc/ja/articles/231285048"
+  ],
+  "implemented": [
+    "single valid ASCII shop DNS label immediately under booth.pm",
+    "whole authority validation rejects userinfo/ports/encoded hosts/deeper labels/lookalikes",
+    "shop root query/fragment parsed separately from authority",
+    "pasted shop URL selects BOOTH, Use this page retains exact URL with Unknown access"
+  ],
+  "tests": {
+    "navigation": {
+      "checks": 67,
+      "display_driver": "headless",
+      "failures": [],
+      "metadata_requests": 2,
+      "scope": "Production search/site/list/context-menu controls and authenticated host protocol fixture; native visibility requires separate private Windows check."
+    },
+    "sites": 168,
+    "shop_metadata_requests": 0
+  },
+  "native_tests_repeated": false,
+  "provider_count": 36,
+  "new_shared_hooks": 0,
+  "source_sha256": {
+    "src/discovery/catalog.gd": "aff587192b063edd2f0e08b93ff69f441284e81c72eb72113628286d3c24f33e",
+    "tests/asset_discovery_navigation.gd": "093328e739febdf0a6a96a3088b486cb7e4ea770af73a785c4b5916f5b4e6fce"
+  },
+  "preserved_unstaged": [
+    "__pycache__/run.cpython-313.pyc",
+    "output/studio-engine.log"
+  ],
+  "frozen_prior_branch": "worker/asset-discovery-bowlroll-access-20261201 remains47e6ee1f"
+}

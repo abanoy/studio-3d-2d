@@ -148,3 +148,37 @@ grant was established. See https://bowlroll.net/about/rules . The application no
 schedules no BowlRoll metadata requests and rejects the historical endpoint.
 Ordinary user-controlled website browsing/search remains available. No alternative
 API/feed, HTML extraction or thumbnail reuse permission is inferred.
+
+## BOOTH creator-shop links and further Japanese leads
+
+BOOTH's [official shop-announcement help](https://booth.pixiv.help/hc/ja/articles/115005850707)
+documents creator shops as `https://<shop>.booth.pm/`; its
+[subdomain-management help](https://booth.pixiv.help/hc/ja/articles/231285048)
+also describes shop subdomains. Such links now work with pasted addresses and
+Use this page. Recognition allows exactly one syntactically valid ASCII DNS
+shop label under `booth.pm`, with HTTPS and existing control-character rules;
+credentials, ports, encoded hosts, deeper subdomains and lookalike suffixes fail.
+This identifies the platform only. It does not prove that a shop exists or that
+any item can be downloaded, imported or used; kept links remain Unknown.
+Focused navigation67/sites168 pass with an authenticated host fixture. No new
+native rendering, site access or model download is claimed by this URL fix.
+
+Further Planner-researched primary homepages, **not additional integrated providers**:
+
+* [VirtualCast Store](https://virtualcast.jp/store/) is a live Japanese creator
+  marketplace with user/official stores and search controls. The
+  [official2023 integration announcement](https://blog.virtualcast.jp/blog/2023/03/website-integration/)
+  moved THE SEED ONLINE into this service. Use the current homepage; do not
+  mechanically rewrite old detail paths or assume old redirects still work.
+  Search submission/API, thumbnail reuse and per-item download rights are unverified.
+* [QUAPPA-EL](https://www.quappael.com/) is a Japanese creator's own MMD-model
+  distribution site, with character/prop categories and terms/Q&A links. Per-item
+  suitability, access, terms and current formats must be checked at the source.
+* [YOYOGI MORI](https://yoyogimori.com/) is an original Japanese avatar/fashion
+  brand. This domain has **no hyphen**. Its linked
+  [BOOTH shop](https://yoyogi-mori.booth.pm/) did not expose usable product cards
+  during research; current inventory, access and purchase/download availability
+  remain unqualified. It is an original-brand lead, not another general model API.
+
+Planner inspected the public primary pages without retrieving models or images.
+No API/thumbnail permission or blanket usage rights follow from these homepages.

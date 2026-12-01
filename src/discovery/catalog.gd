@@ -105,6 +105,7 @@ static func safe_page(url: String) -> bool:
 	if url.length() > 8192 or url.contains("\\"): return false
 	for char in url:
 		if char.unicode_at(0) <= 32 or char.unicode_at(0) == 127: return false
+	if _booth_shop(url): return true
 	if url.begins_with("https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/"):
 		return RegEx.create_from_string("^https://github\\.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/[A-Za-z0-9_-]+$").search(url) != null
 	for host in ["polyhaven.com", "sketchfab.com", "bowlroll.net", "steamcommunity.com", "sfmlab.com", "booth.pm", "hub.vroid.com", "github.khronos.org", "3d.nicovideo.jp", "www.deviantart.com", "kenney.nl", "opengameart.org"]:
@@ -112,6 +113,13 @@ static func safe_page(url: String) -> bool:
 	for source in PROVIDERS:
 		if source.has("home") and _homepage_source_matches(source, url): return true
 	return false
+
+static func _booth_shop(url: String) -> bool:
+	if not url.begins_with("https://"): return false
+	# BOOTH documents creator shops as <shop-name>.booth.pm. Match the entire
+	# authority, so credentials, ports, encoded hosts and lookalike suffixes fail.
+	var host := url.get_slice("/", 2).get_slice("?", 0).get_slice("#", 0).to_lower()
+	return RegEx.create_from_string("^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.booth\\.pm$").search(host) != null
 
 static func _homepage_source_matches(source: Dictionary, url: String) -> bool:
 	var home: String = source.home
@@ -153,6 +161,7 @@ static func page_query(url: String) -> String:
 
 static func page_provider(url: String) -> String:
 	if not safe_page(url): return ""
+	if _booth_shop(url): return "booth"
 	for source in PROVIDERS:
 		if source.has("home") and _homepage_source_matches(source, url): return source.id
 	var host := url.get_slice("/", 2)
