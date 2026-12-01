@@ -77,7 +77,9 @@ func open_url(url: String) -> bool:
 	var handle := DisplayServer.window_get_native_handle(DisplayServer.WINDOW_HANDLE, window_id)
 	# Wait for the handshake before navigating so rapid site changes during startup
 	# visit only the most recent requested destination.
-	var arguments := PackedStringArray([str(handle), str(OS.get_process_id()), str(_server.get_local_port()), _token, loader, profile, ""])
+	# Godot/Windows can omit an empty process argument; use a nonempty marker so
+	# optional fixture/runtime arguments cannot shift into the initial URL slot.
+	var arguments := PackedStringArray([str(handle), str(OS.get_process_id()), str(_server.get_local_port()), _token, loader, profile, "about:blank"])
 	if not test_origin.is_empty(): arguments.append(test_origin)
 	process_id = launcher.call(host, arguments) if launcher.is_valid() else OS.create_process(host, arguments, false)
 	if process_id < 0:

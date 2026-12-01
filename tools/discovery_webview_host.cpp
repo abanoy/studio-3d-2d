@@ -222,7 +222,7 @@ static HRESULT controller_created(HRESULT result, ICoreWebView2Controller* value
     if (SUCCEEDED(web->get_Settings(&settings))) { settings->put_AreDevToolsEnabled(FALSE); settings->put_IsStatusBarEnabled(FALSE); settings->put_AreHostObjectsAllowed(FALSE); settings->put_IsWebMessageEnabled(FALSE); settings->Release(); }
     controller->put_IsVisible(FALSE);
     ready = true; emit("ready");
-    if (!initial_url.empty()) web->Navigate(initial_url.c_str());
+    if (!initial_url.empty() && initial_url != L"about:blank") web->Navigate(initial_url.c_str());
     return S_OK;
 }
 int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int) {

@@ -9022,3 +9022,27 @@ was installed. Native fixture is prepared/parses, but new graphical behavior is
 PENDING explicit serial GPU release: primary's restarted Full owns the slot and
 queued this follow-up afterward. No graphics launched for this increment and no
 old native pass promoted to current qualification. No manual owner test requested.
+
+### December 1 native navigation and popup verification completed
+
+Primary explicitly assigned the private GPU slot after its Full run ended.
+First session58447 failed3 controls at startup; native Windows dropped an empty
+Godot process argument and shifted the optional local fixture origin. Replaced
+that argument with an explicit about:blank marker, skipped by the host until
+authenticated pending navigation. Rebuilt only the separate ignored navigation
+helper. Corrected session21090 passes28 native controls; its actual private job
+and desktop closed, no foreground child, and the GPU slot was explicitly released.
+
+Actual right-click search/address menus and the website dropdown were exercised.
+Win32 visibility acknowledgements verify native child hide/show without reload;
+popup captures inspected. Full-width list-off, real parent bounds, pasted links,
+site redirects, ordinary Enter query, no metadata retrieval and offline host exit
+pass. Live Poly Haven /all?s=touhou loaded its All Assets title. The provided
+SFMLab query retained furry/nsfw2 parameters but displayed Anubis verification;
+do not claim model-search success or an Anubis bypass for that request. Earlier
+successful SFMLab Home/project rendering is a separate historical observation.
+
+Navigation37 and embedded40 CPU controls pass after the startup fix. Failure and
+success archives/receipts are preserved; original tracked runtime log/pyc remain
+unstaged. Documentation/evidence now distinguish actual native routing/menu
+verification from site-specific access. No new shared Studio hooks or main edits.

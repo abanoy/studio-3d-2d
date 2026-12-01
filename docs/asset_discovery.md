@@ -582,7 +582,28 @@ provider dropdowns, direct source URLs, query transfer, rapid startup changes,
 invalid-address refusal, full-width website mode and offline guards. Injected
 host transport is explicitly separate from real Win32 visibility. The native host
 builds, and the focused native fixture parses and exits at its headless guard.
-New native visibility/search checks remain **pending** the primary worker's
-explicit GPU release after its restarted Full run. Historical November 30 native
-passes do not qualify these new changes. Runtime-modified tracked log/bytecode
-files found at task start remain untouched and excluded from the commit.
+After the primary's explicit GPU release, the focused private Windows run passed
+**28 native checks** in session21090. Actual search/address right clicks and the
+website dropdown were exercised; Win32 child visibility acknowledgements prove
+the browser hides while the menus are open and returns without a source reload.
+Popup captures were inspected. List-off fills the window width and stays within
+the actual Windows client bounds. Pasted URLs, selected-site redirects, plain
+Enter searches, no metadata requests in website mode and network-off host exit
+passed. No owner desktop was activated; its job and desktop closed, and the GPU
+slot was explicitly returned to the primary worker.
+
+The first native attempt (session58447) failed startup: Godot/Windows omitted an
+empty launch argument, shifting the optional test-origin argument. The production
+launch now supplies an explicit `about:blank` marker, which the host skips until
+the authenticated latest destination arrives. That failure and both private
+receipts are retained. Follow-up navigation37 and embedded40 CPU checks pass.
+
+Live routing observations are deliberately separate from catalogue availability:
+Poly Haven `/all?s=touhou` loaded **All Assets • Poly Haven**. The exact supplied
+SFMLab query and its `furry=2&nsfw=2` parameters were retained, but that request
+displayed **Making sure you're not a bot!**. This verifies routing and presentation,
+not successful SFMLab search results or bypassing Anubis. Normal source-site
+verification stays with the user. Historical November 30 native passes remain
+separate. Runtime-modified tracked log/bytecode files found at task start remain
+untouched and excluded from the commit. Current evidence is recorded in
+`docs/benchmarks/asset_discovery_navigation_2026-12-01.json`.

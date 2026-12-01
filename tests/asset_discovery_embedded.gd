@@ -46,7 +46,7 @@ func run() -> void:
 	check(starts == 0, "online opt-in alone does not create a browser")
 	browser.web_button.pressed.emit(); await settle()
 	check(starts == 1 and view.running and view.visible, "explicit Browse website here launches the child host")
-	check(arguments[6].is_empty() and view._pending_url == "https://sfmlab.com/" and arguments[3].length() == 64, "host waits for authenticated latest destination with unpredictable handshake")
+	check(arguments[6] == "about:blank" and view._pending_url == "https://sfmlab.com/" and arguments[3].length() == 64, "host waits for authenticated latest destination with unpredictable handshake")
 	check(not arguments[5].contains("Edge/User Data") and arguments[5].ends_with("discovery-web-profile"), "app profile is independent of owner browser")
 	check(browser.preview.visible == false, "website replaces the native image in the right pane")
 	check(view.use_button.disabled, "Use this page unavailable before handshake and readiness")

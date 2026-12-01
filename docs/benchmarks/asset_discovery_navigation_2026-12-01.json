@@ -18,17 +18,63 @@
     "preview": 33,
     "paging": 25
   },
-  "native_status": "pending primary explicit serial GPU release after restarted Full; no graphics run for this increment",
-  "native_preparation": "new host built in ignored output/webview2-navigation using existing compiler/runtime; fixture parses and exits at headless guard",
+  "native_status": "PASS28 on private Windows desktop; session21090 terminal/reaped; GPU explicitly released",
+  "native_preparation": "separate ignored output/webview2-navigation host rebuilt after explicit about:blank startup marker fix",
   "source_sha256": {
     "src/discovery/browser.gd": "7a8d6b48f84e451385fe018ac3919d578a279ce24044cfc1b9f57f575e18c05d",
     "src/discovery/catalog.gd": "95f8c748d4ea2d2d8c0ee3cff1ec96422609628dbd873696328a84ceb88bb97a",
-    "src/discovery/embedded_web.gd": "ca7751ba8b70aec73b93ffb25db19ad832be4fe761a6f56549c4bb3f06e6580a",
-    "tools/discovery_webview_host.cpp": "89fc945feb2c77cb1b3d0cce4be455c91e07ebe113a0ae617d06a0ae22f00c0f"
+    "src/discovery/embedded_web.gd": "c10b0f09c26829da9c5c61eb266757886f1da012850ab94cbe421deb07d2af30",
+    "tools/discovery_webview_host.cpp": "f527ae40f9e03a5c371a1902dc6b4dd1c4caf3f10f16abfd3e8e9a6b25ce8b7d"
   },
   "preserved_unstaged_runtime_files": [
     "__pycache__/run.cpython-313.pyc",
     "output/studio-engine.log"
   ],
-  "new_shared_application_hooks": 0
+  "new_shared_application_hooks": 0,
+  "native_report": {
+    "captures": "C:/a/Programming/cloudflare/has-asset-discovery-preview-20261130/output/discovery-webview-native-28128",
+    "checks": 28,
+    "failures": [],
+    "observations": {
+      "host_pid": 17880,
+      "native_pointer_26": "{\"clicked\": true, \"target\": {\"hwnd\": 5769982, \"class\": \"Chrome_RenderWidgetHostHWND\", \"rect\": [1020, 551, 2260, 1072]}, \"desktop\": \"HAS_Test_003d69b8ce0c44fca6ab0ec1885a8f72\", \"parent_client\": [1020, 270, 2260, 1130], \"expected\": [1020, 551, 2260, 1072], \"fits\": true, \"aligned\": true}\r\n",
+      "polyhaven_search": {
+        "message": "Browse normally, then choose Use this page. This keeps a link with Unknown access.",
+        "title": "All Assets • Poly Haven",
+        "url": "https://polyhaven.com/all?s=touhou"
+      },
+      "sfmlab_search": {
+        "message": "Browse normally, then choose Use this page. This keeps a link with Unknown access.",
+        "title": "Making sure you're not a bot!",
+        "url": "https://sfmlab.com/?query=touhou&furry=2&nsfw=2"
+      },
+      "start_message": "Browse normally, then choose Use this page. This keeps a link with Unknown access."
+    },
+    "scope": "Real installed Windows WebView2 child, private desktop rendering/clicks. Original localhost fixture plus public viewer Play only when explicitly requested.",
+    "local_fixture_requests": [
+      "/",
+      "/favicon.ico"
+    ]
+  },
+  "native_receipt": {
+    "format": "studio_private_desktop_1",
+    "desktop": "HAS_Test_003d69b8ce0c44fca6ab0ec1885a8f72",
+    "desktop_switch_requested": false,
+    "private_window_seen": true,
+    "child_desktop_confirmed": true,
+    "maximum_owned_windows": 9,
+    "foreground_child_observed": false,
+    "exit": 0,
+    "child_pid": 28128,
+    "job_closed": true,
+    "desktop_closed": true,
+    "seconds": 6.448
+  },
+  "failure_preserved": {
+    "session": 58447,
+    "checks": 3,
+    "failure": "Godot/Windows omitted empty argv initial URL, shifting optional fixture origin; replaced by explicit about:blank marker",
+    "receipt": "output/private-desktop/asset_discovery_webview_native_3dee6dfc3ffd475da0201e35de4a5da6.json"
+  },
+  "site_access_limit": "SFMLab exact supplied search URL displayed Anubis verification, not qualified model-search success. Poly Haven search page loaded normally. No bypass attempted."
 }

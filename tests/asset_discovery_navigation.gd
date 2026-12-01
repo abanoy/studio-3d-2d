@@ -62,7 +62,7 @@ func run() -> void:
 	browser.network.button_pressed = true; await settle()
 	check(starts == 0, "network toggle alone does not navigate")
 	browser.run_search(); await settle()
-	check(starts == 1 and arguments[6].is_empty(), "Search starts website with deferred first navigation")
+	check(starts == 1 and arguments[6] == "about:blank", "Search starts website with deferred first navigation")
 	check(browser._site_ids[browser.website.selected] == "sfmlab", "pasted source URL selects its actual website")
 	check(view._pending_url == sfm and metadata_requests == 0, "full supplied URL stays intact, not sent to model search")
 	await choose("polyhaven")
