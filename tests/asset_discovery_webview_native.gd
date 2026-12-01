@@ -93,6 +93,8 @@ func run() -> void:
 	if not loaded: await finish(); return
 	check(view.current_title == "Original catalogue", "native document title returned")
 	await capture("neon-catalogue")
+	if OS.get_environment("HYBRID_WEBVIEW_NAVIGATION_ONLY") == "1":
+		await navigation_popups(view); return
 	if OS.get_environment("HYBRID_WEBVIEW_VIEWER_ONLY") == "1":
 		await viewer_play(view); return
 	check(native_click(view), "targeted pointer reaches Chromium child on private desktop")
@@ -203,6 +205,65 @@ func viewer_play(view) -> void:
 	var end := Time.get_ticks_msec() + 5000
 	while OS.is_process_running(pid) and Time.get_ticks_msec() < end: await process_frame
 	check(not OS.is_process_running(pid), "provider viewer closes cleanly")
+	await finish()
+
+func wait_visibility(view, expected: bool) -> bool:
+	var deadline := Time.get_ticks_msec() + 2000
+	while Time.get_ticks_msec() < deadline:
+		await process_frame
+		if view.native_visible == expected: return true
+	return false
+
+func wait_website(view, site: String, query: String) -> bool:
+	var deadline := Time.get_ticks_msec() + 15000
+	while Time.get_ticks_msec() < deadline:
+		await process_frame
+		if not view.loading and browser.Catalog.page_provider(view.current_url) == site and browser.Catalog.page_query(view.current_url) == query: return true
+	return false
+
+func navigation_popups(view) -> void:
+	check(await wait_visibility(view, true), "native child starts actually visible")
+	root.gui_embed_subwindows = true
+	for control in [browser.search, view.address]:
+		var point: Vector2 = control.get_global_rect().get_center()
+		for pressed in [true, false]:
+			var event := InputEventMouseButton.new(); event.button_index = MOUSE_BUTTON_RIGHT; event.position = point; event.global_position = point; event.pressed = pressed
+			root.push_input(event, true); await process_frame
+		await settle()
+		check(control.get_menu().visible, "real right-click menu is open")
+		check(await wait_visibility(view, false), "Win32 native child hides beneath context menu")
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png(folder.path_join("popup-" + str(checks) + ".png"))
+		control.get_menu().hide(); await settle()
+		check(await wait_visibility(view, true), "native website returns after context menu")
+		check(view.current_url == origin + "/", "popup did not navigate/reload source")
+	browser.website.get_popup().popup(); await settle()
+	check(await wait_visibility(view, false), "Win32 native child also hides for site dropdown")
+	browser.website.get_popup().hide(); await settle()
+	check(await wait_visibility(view, true), "website returns after site dropdown")
+	if OS.get_environment("HYBRID_WEBVIEW_LIVE") == "1":
+		await click(browser.listings)
+		check(not browser.listings.button_pressed and not browser.results_pane.visible, "actual Show listings control expands website mode")
+		var sfm := "https://sfmlab.com/?query=touhou&furry=2&nsfw=2"
+		browser.search.text = sfm; await click(browser.search_button)
+		check(await wait_website(view, "sfmlab", "touhou"), "native pasted SFMLab query opens actual website search")
+		check(view.current_url.contains("furry=2") and view.current_url.contains("nsfw=2"), "explicit pasted source filter choices retained")
+		observations.sfmlab_search = {"url":view.current_url, "title":view.current_title, "message":view.message}
+		var index: int = browser._site_ids.find("polyhaven")
+		browser.website.select(index); browser.website.item_selected.emit(index)
+		check(await wait_website(view, "polyhaven", "touhou"), "native active browser follows chosen website with existing query")
+		observations.polyhaven_search = {"url":view.current_url, "title":view.current_title, "message":view.message}
+		browser.search.text = "wood chair"; browser.search.text_submitted.emit("wood chair")
+		check(await wait_website(view, "polyhaven", "wood chair"), "Enter submits ordinary words into active website search")
+		check(browser.online.rows.is_empty() and not browser.online.loading, "website-only mode did not start model metadata requests")
+		var native_transform: Transform2D = view.surface.get_viewport().get_screen_transform() * view.surface.get_global_transform_with_canvas()
+		check(view.surface.size.x * native_transform.get_scale().x > root.size.x * 0.85, "website uses almost full width when list is off")
+		check(native_click(view), "expanded website stays aligned inside actual parent")
+	var pid: int = view.process_id
+	browser.network.button_pressed = false; await settle()
+	var deadline := Time.get_ticks_msec() + 5000
+	while OS.is_process_running(pid) and Time.get_ticks_msec() < deadline: await process_frame
+	check(not OS.is_process_running(pid) and not view.running, "network opt-out closes native website after navigation")
 	await finish()
 
 func finish() -> void:

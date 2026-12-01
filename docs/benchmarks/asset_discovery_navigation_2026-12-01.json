@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-01",
+  "branch": "worker/asset-discovery-navigation-20261130",
+  "base": "d698219bc0c478b0cb72d7462da291e29e89e0d1",
+  "implemented": [
+    "direct source URL routing, preserving explicit parameters",
+    "website-mode Search and Enter",
+    "active site switching with query transfer",
+    "latest destination queued until native readiness",
+    "Show listings off expands website without metadata calls",
+    "generic Godot context/dropdown popup detection; temporary native child hiding",
+    "actual Win32 child-visibility acknowledgement"
+  ],
+  "cpu": {
+    "navigation": 37,
+    "embedded": 40,
+    "browser": 109,
+    "preview": 33,
+    "paging": 25
+  },
+  "native_status": "pending primary explicit serial GPU release after restarted Full; no graphics run for this increment",
+  "native_preparation": "new host built in ignored output/webview2-navigation using existing compiler/runtime; fixture parses and exits at headless guard",
+  "source_sha256": {
+    "src/discovery/browser.gd": "7a8d6b48f84e451385fe018ac3919d578a279ce24044cfc1b9f57f575e18c05d",
+    "src/discovery/catalog.gd": "95f8c748d4ea2d2d8c0ee3cff1ec96422609628dbd873696328a84ceb88bb97a",
+    "src/discovery/embedded_web.gd": "ca7751ba8b70aec73b93ffb25db19ad832be4fe761a6f56549c4bb3f06e6580a",
+    "tools/discovery_webview_host.cpp": "89fc945feb2c77cb1b3d0cce4be455c91e07ebe113a0ae617d06a0ae22f00c0f"
+  },
+  "preserved_unstaged_runtime_files": [
+    "__pycache__/run.cpython-313.pyc",
+    "output/studio-engine.log"
+  ],
+  "new_shared_application_hooks": 0
+}

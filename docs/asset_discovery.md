@@ -516,3 +516,73 @@ Safe evidence is in
 generated SDK/host files and browser profiles remain outside Git. No complete
 HAS suite was rerun for this increment. No owner manual test or additional
 `app.gd`/import-pipeline hook is needed.
+
+## December 1: website search and popup follow-up
+
+On `worker/asset-discovery-navigation-20261130`, **Search** and Enter navigate
+the active website pane as well as updating fetched listings when shown.
+Website-only providers open their normal search after explicit online opt-in.
+**Show listings** starts on; turning it off expands the website pane and stops
+model-metadata requests. Enabling networking after explicitly choosing list-off
+mode honors that website choice. This toggle is session-only; networking still
+starts off. Choosing All websites returns to mixed-list mode.
+
+Pasting a supported HTTPS source address into Search opens that exact address;
+it is never encoded as a model-name query or sent to a metadata API. The matching
+website filter is selected when its source is unambiguous. User-supplied URL
+parameters are retained, including the supplied SFMLab example:
+
+```text
+https://sfmlab.com/?query=touhou&furry=2&nsfw=2
+https://polyhaven.com/all?s=touhou
+```
+
+Plain SFMLab searches use `?query=`, and Poly Haven website searches use
+`/all?s=`; the latter website can include non-model asset types. These are normal
+website pages, not new catalogue APIs. Content-filter parameters are not invented
+or forced into plain searches. An unsupported URL reports an error and is not
+silently sent elsewhere as keywords. Addresses up to 8192 characters fit the
+search field; ordinary provider-name queries retain their existing 200-character
+limit. Whitespace/control characters and backslashes are rejected in source URLs.
+
+Choosing another website redirects the existing pane and carries over only the
+search words. If the input was a source search URL, its `query`/`s`/`q` terms are
+used; a model permalink without search terms opens the next site's directory.
+The previous URL is not pasted into that website's search field. Site changes
+during native-browser startup retain only the latest destination, sent after
+authentication/readiness; an obsolete startup URL is not fetched first. Search
+navigation also resets the old model's Focus state.
+
+Godot-embedded context menus and dropdowns are detected in both discovery and
+the containing window. The native browser temporarily hides while those menus
+are open, then returns without reloading or losing the current page. This fixes
+the native-child-window stacking conflict rather than allowing menus behind it.
+Explicit dialog overlays remain covered too. The native host now reports actual
+Win32 child visibility for focused verification.
+
+Build the corrected helper into a separate ignored directory when an earlier
+browser or Studio process might still be running:
+
+```powershell
+python -B tools/build_discovery_webview.py --output-dir output/webview2-navigation
+# Native focused checks, only after obtaining the serial private graphics slot:
+python -B tests/verify_discovery_webview_native.py --live --navigation-only
+# Headless controls:
+python -B tests/verify_asset_discovery.py --navigation
+```
+
+The native runner selects that separate host automatically for navigation-only
+checks. For an interactive demo, set `HYBRID_WEBVIEW_HOST` to its full
+`has_webview_host.exe` path before launching the existing demo. No running
+application, previous host, loader, original project or installed tool is replaced.
+
+Actual follow-up CPU checks pass: navigation37, existing embedded40, browser109,
+preview33 and paging25. Navigation controls include real Godot right-click menus,
+provider dropdowns, direct source URLs, query transfer, rapid startup changes,
+invalid-address refusal, full-width website mode and offline guards. Injected
+host transport is explicitly separate from real Win32 visibility. The native host
+builds, and the focused native fixture parses and exits at its headless guard.
+New native visibility/search checks remain **pending** the primary worker's
+explicit GPU release after its restarted Full run. Historical November 30 native
+passes do not qualify these new changes. Runtime-modified tracked log/bytecode
+files found at task start remain untouched and excluded from the commit.

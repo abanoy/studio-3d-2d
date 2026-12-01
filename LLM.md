@@ -8993,3 +8993,32 @@ successor publication is recorded in the final handoff. No shared application
 source or extra Studio hook is needed; the optional native host must be built
 with the documented pinned SDK recipe. Generated binaries, profiles and captures
 stay outside Git; provider access and popup-based login remain source-dependent.
+
+## 2026-12-01 — Discovery website navigation and menu stacking follow-up
+
+Owner reports website searches treating source hyperlinks as query words,
+right-click/menu contents hidden behind the native website, and website choices
+not redirecting the active pane. Continued d698 on separate
+worker/asset-discovery-navigation-20261130 in the same owned checkout. Preserved
+the pre-existing runtime-modified tracked __pycache__/run.cpython-313.pyc and
+output/studio-engine.log; neither is part of source work. No primary/shared
+application, renderer, model, world or import edits.
+
+Implemented before verification: Search/Enter routes supported pasted HTTPS URLs
+directly and keeps their parameters; no URL-shaped metadata query is issued.
+Plain SFMLab ?query and Poly Haven /all?s use the owner's supplied search methods.
+Active site changes transfer search words and redirect the same pane; startup
+changes queue the latest destination until authenticated readiness. Show listings
+off expands website mode without metadata requests, preserves network opt-in and
+is session-only. Invalid/control-character addresses are refused. Navigation
+resets obsolete Focus state. Generic Godot Popup/AcceptDialog detection covers
+search/address context menus and site dropdowns; the native child hides while a
+menu is open, with an actual Win32 visibility acknowledgement for focused tests.
+
+CPU navigation37, embedded40, browser109, preview33 and paging25 pass. The native
+source builds into separate output/webview2-navigation to avoid replacing any
+earlier running helper/loader. No compiler, browser, application or .NET package
+was installed. Native fixture is prepared/parses, but new graphical behavior is
+PENDING explicit serial GPU release: primary's restarted Full owns the slot and
+queued this follow-up afterward. No graphics launched for this increment and no
+old native pass promoted to current qualification. No manual owner test requested.

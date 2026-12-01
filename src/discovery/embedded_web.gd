@@ -28,6 +28,8 @@ var _last_bounds := ""
 var _focus_requested := false
 var _focus_source := ""
 var _navigation_error := false
+var _pending_url := ""
+var native_visible := false
 
 func _ready() -> void:
 	size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -59,7 +61,7 @@ func open_url(url: String) -> bool:
 	if not _supported_page(url):
 		message = "Choose a supported source website."; return false
 	if running:
-		visible = true; send("navigate\t" + url); return true
+		visible = true; _queue_navigation(url); return true
 	if DisplayServer.get_name() != "Windows" and not launcher.is_valid():
 		message = "Embedded websites require Windows and WebView2. Open the source in your default browser."; return false
 	var host := OS.get_environment("HYBRID_WEBVIEW_HOST")
@@ -73,7 +75,9 @@ func open_url(url: String) -> bool:
 	var profile := profile_override if not profile_override.is_empty() else ProjectSettings.globalize_path("user://discovery-web-profile")
 	var window_id := native_window_id()
 	var handle := DisplayServer.window_get_native_handle(DisplayServer.WINDOW_HANDLE, window_id)
-	var arguments := PackedStringArray([str(handle), str(OS.get_process_id()), str(_server.get_local_port()), _token, loader, profile, url])
+	# Wait for the handshake before navigating so rapid site changes during startup
+	# visit only the most recent requested destination.
+	var arguments := PackedStringArray([str(handle), str(OS.get_process_id()), str(_server.get_local_port()), _token, loader, profile, ""])
 	if not test_origin.is_empty(): arguments.append(test_origin)
 	process_id = launcher.call(host, arguments) if launcher.is_valid() else OS.create_process(host, arguments, false)
 	if process_id < 0:
@@ -81,8 +85,15 @@ func open_url(url: String) -> bool:
 	running = true; visible = true; browser_ready = false; loading = true
 	_authenticated = false; _started = Time.get_ticks_msec(); _input.clear(); _last_bounds = ""
 	current_url = ""; current_title = ""; address.text = url
+	_pending_url = url
 	message = "Starting the website browser. Site login and access checks remain with the source."
 	return true
+
+func _queue_navigation(url: String) -> void:
+	_focus_source = ""; _focus_requested = false; focus_button.set_pressed_no_signal(false)
+	_pending_url = url; loading = true; address.text = url
+	if browser_ready:
+		send("navigate\t" + _pending_url); _pending_url = ""
 
 func send(command: String) -> void:
 	if not _authenticated or not is_instance_valid(_peer): return
@@ -142,7 +153,10 @@ func _receive(line: String) -> void:
 			_peer.disconnect_from_host(); _peer = null; _input.clear()
 		return
 	match parts[0]:
-		"ready": browser_ready = true; message = "Browse normally, then choose Use this page. This keeps a link, not a verified model download."
+		"ready":
+			browser_ready = true; message = "Browse normally, then choose Use this page. This keeps a link, not a verified model download."
+			if not _pending_url.is_empty(): send("navigate\t" + _pending_url); _pending_url = ""
+		"visibility": native_visible = parts.size() > 1 and parts[1] == "1"
 		"loading":
 			loading = parts.size() > 1 and parts[1] == "1"
 			if loading: _navigation_error = false; message = "Loading website… Normal source-site access checks apply."
@@ -164,13 +178,23 @@ func _update_bounds() -> void:
 	# Match the viewport-to-native transform used by Studio's other native UI.
 	var transform := surface.get_viewport().get_screen_transform() * surface.get_global_transform_with_canvas()
 	var extent := surface.size * transform.get_scale()
-	var show_native := is_visible_in_tree() and get_window().visible
+	var show_native := is_visible_in_tree() and get_window().visible and not has_open_popup()
 	# Native child windows sit above Godot-drawn popups. Hide while a dialog is up.
 	for node in get_tree().get_nodes_in_group("discovery_native_overlay"):
 		if is_instance_valid(node) and node.visible: show_native = false
 	var bounds := "bounds\t%d\t%d\t%d\t%d\t%d" % [transform.origin.x, transform.origin.y, extent.x, extent.y, int(show_native)]
 	if bounds != _last_bounds:
 		_last_bounds = bounds; send(bounds)
+
+func has_open_popup() -> bool:
+	# Context menus are PopupMenu windows, including those created by LineEdit.
+	# They are not members of our explicit dialog group. Check both the discovery
+	# viewport and the containing native window for Godot-embedded popups.
+	var windows: Array = [get_tree().root, get_window()]
+	for window in windows:
+		for popup in window.get_embedded_subwindows():
+			if popup != get_window() and popup.visible and (popup is Popup or popup is AcceptDialog): return true
+	return false
 
 func close() -> void:
 	var was_running := running
@@ -180,6 +204,7 @@ func close() -> void:
 	_authenticated = false; _input.clear(); _token = ""; process_id = -1
 	_focus_requested = false
 	_focus_source = ""
+	_pending_url = ""; native_visible = false
 	if is_instance_valid(focus_button): focus_button.set_pressed_no_signal(false)
 	if was_running: closed.emit()
 

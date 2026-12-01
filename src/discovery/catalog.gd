@@ -55,14 +55,18 @@ static func provider(id: String) -> Dictionary:
 	return {}
 
 static func website_url(id: String, query: String) -> String:
+	query = query.strip_edges()
+	if looks_like_url(query):
+		if safe_page(query) and page_provider(query) == id: return query
+		query = page_query(query) if safe_page(query) else ""
 	var q := query.left(200).uri_encode()
 	match id:
-		"polyhaven": return "https://polyhaven.com/models" + ("?search=" + q if not q.is_empty() else "")
+		"polyhaven": return "https://polyhaven.com/all" + ("?s=" + q if not q.is_empty() else "")
 		"sketchfab": return "https://sketchfab.com/search?type=models&q=" + q
 		"bowlroll": return "https://bowlroll.net/file/keyword/" + q if not q.is_empty() else "https://bowlroll.net/file/"
 		"steam_sfm": return "https://steamcommunity.com/workshop/browse/?appid=1840&searchtext=" + q
 		"steam_gmod": return "https://steamcommunity.com/workshop/browse/?appid=4000&searchtext=" + q
-		"sfmlab": return "https://sfmlab.com/" # Search form is protected; do not invent its query syntax.
+		"sfmlab": return "https://sfmlab.com/" + ("?query=" + q if not q.is_empty() else "") # Owner-supplied normal website search URL; no scraping.
 		"booth": return "https://booth.pm/en/search/" + q if not q.is_empty() else "https://booth.pm/en/browse/3D%20Models"
 		"vroid": return "https://hub.vroid.com/en/" # OAuth API only; use the website search UI.
 		"khronos": return "https://github.khronos.org/glTF-Assets/"
@@ -73,11 +77,34 @@ static func website_url(id: String, query: String) -> String:
 	return ""
 
 static func safe_page(url: String) -> bool:
+	if url.length() > 8192 or url.contains("\\"): return false
+	for char in url:
+		if char.unicode_at(0) <= 32 or char.unicode_at(0) == 127: return false
 	if url.begins_with("https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/"):
 		return RegEx.create_from_string("^https://github\\.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/[A-Za-z0-9_-]+$").search(url) != null
 	for host in ["polyhaven.com", "sketchfab.com", "bowlroll.net", "steamcommunity.com", "sfmlab.com", "booth.pm", "hub.vroid.com", "github.khronos.org", "3d.nicovideo.jp", "www.deviantart.com", "kenney.nl", "opengameart.org"]:
 		if url.begins_with("https://" + host + "/") and not url.contains("\n") and not url.contains("\r"): return true
 	return false
+
+static func looks_like_url(text: String) -> bool:
+	return text.begins_with("www.") or RegEx.create_from_string("^[A-Za-z][A-Za-z0-9+.-]*:").search(text) != null
+
+static func page_query(url: String) -> String:
+	if not safe_page(url) or not url.contains("?"): return ""
+	for part in url.get_slice("?", 1).get_slice("#", 0).split("&"):
+		if part.get_slice("=", 0) in ["query", "s", "q", "searchtext", "keys", "search"]:
+			return part.substr(part.find("=") + 1).replace("+", " ").uri_decode().left(200) if part.contains("=") else ""
+	return ""
+
+static func page_provider(url: String) -> String:
+	if not safe_page(url): return ""
+	var host := url.get_slice("/", 2)
+	if host == "steamcommunity.com":
+		for part in url.get_slice("?", 1).get_slice("#", 0).split("&"):
+			if part == "appid=4000": return "steam_gmod"
+			if part == "appid=1840": return "steam_sfm"
+		return "" # A shared item URL alone does not establish its application.
+	return {"polyhaven.com":"polyhaven", "sketchfab.com":"sketchfab", "bowlroll.net":"bowlroll", "sfmlab.com":"sfmlab", "booth.pm":"booth", "hub.vroid.com":"vroid", "github.khronos.org":"khronos", "github.com":"khronos", "3d.nicovideo.jp":"niconico", "www.deviantart.com":"deviantart", "kenney.nl":"kenney", "opengameart.org":"opengameart"}.get(host, "")
 
 static func embedded_viewer(url: String) -> String:
 	# Official public viewer route, derived only from a recognized model URL.

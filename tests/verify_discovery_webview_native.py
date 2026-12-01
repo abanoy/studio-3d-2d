@@ -55,17 +55,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--live", action="store_true")
     parser.add_argument("--viewer-only", action="store_true", help="Only the original-page startup and public viewer Play/render check")
+    parser.add_argument("--navigation-only", action="store_true", help="Only popup visibility and website Search/navigation follow-up")
     args = parser.parse_args()
     if args.viewer_only and not args.live:
         parser.error("--viewer-only requires explicit --live")
+    if args.viewer_only and args.navigation_only:
+        parser.error("Choose one focused scope")
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Pages)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     env = os.environ.copy()
     env["HYBRID_WEBVIEW_FIXTURE"] = f"http://127.0.0.1:{server.server_port}"
     env["HYBRID_WEBVIEW_LIVE"] = "1" if args.live else "0"
     env["HYBRID_WEBVIEW_VIEWER_ONLY"] = "1" if args.viewer_only else "0"
+    env["HYBRID_WEBVIEW_NAVIGATION_ONLY"] = "1" if args.navigation_only else "0"
+    if args.navigation_only:
+        env["HYBRID_WEBVIEW_HOST"] = str(ROOT / "output/webview2-navigation/has_webview_host.exe")
     env["HYBRID_WEBVIEW_TEST_PYTHON"] = sys.executable
-    if args.live:
+    if args.live and not args.navigation_only:
         try:
             request = urllib.request.Request("https://api.sketchfab.com/v3/search?type=models&q=cardboard%20box&count=1",
                                              headers={"Accept": "application/json", "User-Agent": "HybridAnimationStudio discovery-preview-check"})

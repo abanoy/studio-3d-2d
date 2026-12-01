@@ -79,6 +79,8 @@ var web_view: VBoxContainer
 var web_button: Button
 var kept_pages: Array = [] # Session links, separate from fetched model listings.
 var kept_list: ItemList
+var listings: CheckButton
+var results_pane: VBoxContainer
 
 func _ready() -> void:
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -102,14 +104,14 @@ func _ready() -> void:
 	tabs = TabBar.new(); tabs.add_tab("Local"); tabs.add_tab("Online"); add_child(tabs)
 	tabs.tab_changed.connect(_tab_changed)
 	var filters := HBoxContainer.new(); add_child(filters)
-	search = LineEdit.new(); search.placeholder_text = "Search filenames or model names"; search.max_length = 200
+	search = LineEdit.new(); search.placeholder_text = "Search names or paste a source page URL"; search.max_length = 8192
 	search.size_flags_horizontal = Control.SIZE_EXPAND_FILL; filters.add_child(search)
 	search.text_submitted.connect(func(_text): run_search())
 	search.text_changed.connect(func(_text):
 		if tabs.current_tab == 0: _schedule_refresh())
 	website = OptionButton.new(); website.add_item("All websites"); filters.add_child(website)
 	for source in Catalog.PROVIDERS: website.add_item(source.name); _site_ids.append(source.id)
-	website.item_selected.connect(func(_index): run_search())
+	website.item_selected.connect(_website_changed)
 	format_filter = OptionButton.new(); filters.add_child(format_filter)
 	for value in Catalog.FORMATS: format_filter.add_item("All formats" if value == "All" else value)
 	format_filter.tooltip_text = "Metadata/filename labels, not verified import compatibility. Source MDL does not establish SFM or GMod compatibility."
@@ -119,24 +121,30 @@ func _ready() -> void:
 	choose_button = _button(controls, "Choose directory…", func(): picker.popup_centered(Vector2i(800, 540)))
 	clear_button = _button(controls, "Clear directories", func(): directories.clear(); local.start([]); save_preferences(); _schedule_refresh())
 	network = CheckButton.new(); network.text = "Enable online access"; controls.add_child(network)
-	network.toggled.connect(func(enabled): _batch_generation += 1; online.set_network(enabled); _update_thumbnail(); _schedule_refresh())
+	network.toggled.connect(func(enabled):
+		_batch_generation += 1; _open_error = ""; online.set_network(enabled)
+		if enabled and is_instance_valid(listings) and not listings.button_pressed: run_search()
+		_update_thumbnail(); _schedule_refresh())
 	expand = CheckButton.new(); expand.text = "Expand names"; expand.button_pressed = true; controls.add_child(expand)
 	expand.tooltip_text = "Full name, reordered words, documented aliases and individual keywords. No translation service."
 	expand.toggled.connect(func(_enabled): run_search())
 	cancel_button = _button(controls, "Cancel", cancel)
 	more_button = _button(controls, "Load another batch", _next_batch)
-	website_button = _button(controls, "Open website search", func(): open_page(Catalog.website_url(_site_ids[website.selected], search.text)))
+	website_button = _button(controls, "Open website search", func(): open_page(_website_target()))
 	website_button.tooltip_text = "Choose a website filter, then open its search page in your default browser."
 	thumbnails = CheckButton.new(); thumbnails.text = "Thumbnail preview"; controls.add_child(thumbnails)
 	thumbnails.tooltip_text = "Optional selected-item image only. At most 1 MiB per image; no model files. Online access must also be enabled."
 	thumbnails.toggled.connect(func(_value): _update_thumbnail())
+	listings = CheckButton.new(); listings.text = "Show listings"; listings.button_pressed = true; controls.add_child(listings)
+	listings.tooltip_text = "Turn off the fetched list to browse the selected website in the full preview area. Search and Enter navigate that website; online access remains optional."
+	listings.toggled.connect(func(_value): run_search(); _schedule_refresh())
 	directory_label = _label(); add_child(directory_label)
 	disclosure = _label(); disclosure.add_theme_font_size_override("font_size", 12); add_child(disclosure)
 	status = _label(); add_child(status)
 	activity = ProgressBar.new(); activity.indeterminate = true; activity.show_percentage = false
 	activity.custom_minimum_size.y = 6; add_child(activity)
 	content_split = HSplitContainer.new(); content_split.size_flags_vertical = Control.SIZE_EXPAND_FILL; add_child(content_split)
-	var results_pane := VBoxContainer.new(); results_pane.custom_minimum_size.x = 380; results_pane.size_flags_horizontal = Control.SIZE_EXPAND_FILL; content_split.add_child(results_pane)
+	results_pane = VBoxContainer.new(); results_pane.custom_minimum_size.x = 380; results_pane.size_flags_horizontal = Control.SIZE_EXPAND_FILL; content_split.add_child(results_pane)
 	preview_pane = VBoxContainer.new(); preview_pane.custom_minimum_size.x = 300; preview_pane.size_flags_horizontal = Control.SIZE_EXPAND_FILL; content_split.add_child(preview_pane)
 	preview_title = _label(); preview_title.text = "Preview"; preview_title.add_theme_font_size_override("font_size", 18); preview_pane.add_child(preview_title)
 	content_split.resized.connect(func():
@@ -252,6 +260,7 @@ func _tab_changed(index: int) -> void:
 	website.visible = is_online; network.visible = is_online; expand.visible = is_online; more_button.visible = is_online
 	website_button.visible = is_online
 	thumbnails.visible = is_online
+	listings.visible = is_online
 	choose_button.visible = not is_online; clear_button.visible = not is_online; use_button.visible = not is_online
 	preview_button.get_parent().visible = not is_online
 	directory_label.visible = not is_online
@@ -271,7 +280,48 @@ func run_search() -> void:
 	if tabs.current_tab == 0:
 		_schedule_refresh()
 	else:
-		online.search(search.text, _site_ids[website.selected], Catalog.FORMATS[format_filter.selected], expand.button_pressed)
+		var query := search.text.strip_edges()
+		if Catalog.looks_like_url(query):
+			online.cancel(); online.rows.clear(); online.has_more = false; online.variants.clear(); online.tried.clear(); online.statuses.clear()
+			if not Catalog.safe_page(query):
+				_open_error = "This address is not a supported HTTPS source page. It was not sent as a search query."
+			else:
+				var source := Catalog.page_provider(query)
+				if source in _site_ids: website.select(_site_ids.find(source))
+				_navigate_website(query)
+			online.message = "Website address selected; no model metadata was fetched from the address."
+			save_preferences(); _schedule_refresh(); return
+		var site: String = _site_ids[website.selected]
+		var website_mode: bool = web_view.running or not listings.button_pressed or Catalog.provider(site).get("mode", "") == "Website only"
+		if listings.button_pressed:
+			online.search(query, site, Catalog.FORMATS[format_filter.selected], expand.button_pressed)
+		else:
+			online.cancel(); online.message = "Website browsing. Fetched listings are hidden; website filters stay on the source page."
+		if website_mode:
+			if site == "All":
+				_open_error = "Choose a website to browse here."
+			else: _navigate_website(Catalog.website_url(site, query))
+		_schedule_refresh()
+
+func _website_changed(_index: int) -> void:
+	if _restoring: return
+	# A pasted source address takes precedence on Search, but explicitly choosing
+	# another site transfers only its search words, never the old URL as keywords.
+	if Catalog.looks_like_url(search.text.strip_edges()): search.text = Catalog.page_query(search.text.strip_edges())
+	if _site_ids[website.selected] == "All":
+		listings.set_pressed_no_signal(true); web_view.close()
+	run_search()
+
+func _website_target() -> String:
+	var query := search.text.strip_edges()
+	return query if Catalog.safe_page(query) else Catalog.website_url(_site_ids[website.selected], query)
+
+func _navigate_website(url: String) -> void:
+	if not online.network_enabled:
+		_open_error = "Enable online access to browse a website here."; return
+	if not web_view.open_url(url): _open_error = web_view.message
+	else:
+		_open_error = ""; model_fetch.cancel(); _clear_model(); thumbnail.set_enabled(false)
 
 func cancel() -> void:
 	if is_instance_valid(web_view): web_view.close()
@@ -313,7 +363,7 @@ func _scroll_intent(event: InputEvent, scrollbar_input := false) -> void:
 func _check_scroll_batch(generation: int) -> void:
 	_batch_check_pending = false
 	if generation != _batch_generation or not is_inside_tree() or not is_instance_valid(_scrollbar): return
-	if tabs.current_tab != 1 or not online.network_enabled or online.loading or not online.has_more or online.rows.is_empty(): return
+	if tabs.current_tab != 1 or not listings.button_pressed or not online.network_enabled or online.loading or not online.has_more or online.rows.is_empty(): return
 	var bottom := _scrollbar.max_value - _scrollbar.page
 	# Only explicit scrolling reaches here. Rendering, theme changes and restoring
 	# an anchor must never chain requests merely because the list fits the viewport.
@@ -351,6 +401,7 @@ func _refresh() -> void:
 	var is_online := tabs.current_tab == 1
 	var query := search.text.strip_edges()
 	var choices := Catalog.variations(query, expand.button_pressed if is_online else false)
+	if is_online and Catalog.safe_page(query): choices = [query]
 	visible_rows = _current_visible_rows()
 	_reconcile_selection(visible_rows)
 	var signature := str(visible_rows) + str(is_online)
@@ -392,7 +443,8 @@ func _refresh() -> void:
 	cancel_button.disabled = not (online.loading or local.loading or thumbnail.loading or model_fetch.loading)
 	activity.visible = (online.loading or model_fetch.loading or thumbnail.loading) if is_online else local.loading
 	more_button.disabled = online.loading or not online.has_more or not online.network_enabled
-	website_button.disabled = website.selected == 0
+	website_button.disabled = website.selected == 0 and not Catalog.safe_page(search.text.strip_edges())
+	results_pane.visible = not is_online or listings.button_pressed
 	if not _open_error.is_empty(): status.text += "\n" + _open_error
 	if not _settings_error.is_empty(): status.text += "\n" + _settings_error
 	search_button.disabled = false
@@ -422,7 +474,7 @@ func _refresh() -> void:
 	var old_variant := link_variant.selected
 	link_variant.clear()
 	for choice in choices if not choices.is_empty() else [""]:
-		link_variant.add_item("Website query: " + (choice if not choice.is_empty() else "directory home"))
+		link_variant.add_item("Website query: " + (str(choice).left(200) if not choice.is_empty() else "directory home"))
 		link_variant.set_item_metadata(link_variant.item_count - 1, choice)
 	link_variant.select(clampi(old_variant, 0, link_variant.item_count - 1))
 
@@ -481,10 +533,8 @@ func _browse_website() -> void:
 	_reconcile_selection(_current_visible_rows())
 	if tabs.current_tab != 1 or not online.network_enabled: return
 	var url := str(selected.get("url", ""))
-	if url.is_empty(): url = Catalog.website_url(_site_ids[website.selected], search.text)
-	if not web_view.open_url(url): _open_error = web_view.message
-	else:
-		_open_error = ""; model_fetch.cancel(); _clear_model(); thumbnail.set_enabled(false)
+	if url.is_empty(): url = _website_target()
+	_navigate_website(url)
 	_schedule_refresh()
 
 func _keep_web_page(url: String, title: String) -> void:

@@ -112,6 +112,7 @@ static void bounds(int x, int y, int width, int height, bool visible) {
     RECT rect; GetClientRect(child, &rect);
     controller->put_Bounds(rect); controller->NotifyParentWindowPositionChanged();
     controller->put_IsVisible(visible); ShowWindow(child, visible ? SW_SHOWNA : SW_HIDE);
+    emit(std::string("visibility\t") + (IsWindowVisible(child) ? "1" : "0"));
 }
 static void command(const std::string& line) {
     if (line == "close") { closing = true; return; }

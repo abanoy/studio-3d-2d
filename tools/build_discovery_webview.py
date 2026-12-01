@@ -27,6 +27,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fetch-sdk", action="store_true")
     parser.add_argument("--compiler", default=os.environ.get("HYBRID_CLANG", ""))
+    parser.add_argument("--output-dir", type=Path, default=SDK, help="Separate ignored build folder, useful while an earlier host is running")
     args = parser.parse_args()
     SDK.mkdir(parents=True, exist_ok=True)
     if args.fetch_sdk:
@@ -65,12 +66,19 @@ def main():
         compiler = str(existing)
     if not compiler:
         parser.error("An existing LLVM-MinGW compiler is required; no compiler is installed automatically")
+    target = args.output_dir.resolve()
+    if not target.is_relative_to((ROOT / "output").resolve()):
+        parser.error("Keep generated browser builds inside this checkout's output folder")
+    target.mkdir(parents=True, exist_ok=True)
+    if target != SDK.resolve():
+        for name in ("WebView2Loader.dll", "LICENSE.txt"):
+            if (SDK / name).is_file(): shutil.copyfile(SDK / name, target / name)
     command = [compiler, str(ROOT / "tools/discovery_webview_host.cpp"), "-I", str(SDK),
                "-std=c++17", "-fms-extensions", "-municode", "-mwindows", "-static",
                "-lws2_32", "-lole32", "-luuid", "-lshell32", "-luser32", "-lshlwapi",
-               "-o", str(SDK / "has_webview_host.exe")]
+               "-o", str(target / "has_webview_host.exe")]
     subprocess.run(command, check=True, cwd=ROOT)
-    print("Built optional native website host:", SDK / "has_webview_host.exe")
+    print("Built optional native website host:", target / "has_webview_host.exe")
     print("Reuses the installed WebView2 Runtime. No application or tool was installed.")
 
 
