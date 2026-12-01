@@ -79,6 +79,13 @@ static func safe_page(url: String) -> bool:
 		if url.begins_with("https://" + host + "/") and not url.contains("\n") and not url.contains("\r"): return true
 	return false
 
+static func embedded_viewer(url: String) -> String:
+	# Official public viewer route, derived only from a recognized model URL.
+	# This is navigation in the visible browser, not the authenticated download API.
+	var match_row := RegEx.create_from_string("^https://sketchfab\\.com/3d-models/[^/?#]+-([0-9a-f]{32})(?:[?#].*)?$").search(url)
+	if match_row and safe_page(url): return "https://sketchfab.com/models/" + match_row.get_string(1) + "/embed"
+	return ""
+
 static func formats(text: String) -> Array:
 	var value := normalize(text)
 	var out: Array = []

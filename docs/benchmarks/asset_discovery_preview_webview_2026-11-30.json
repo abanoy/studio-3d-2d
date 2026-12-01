@@ -5,11 +5,11 @@
   "cpu": {
     "browser": 109,
     "preview": 33,
-    "embedded": 34,
+    "embedded": 40,
     "paging": 25,
     "additions": 136
   },
-  "native_webview": "pending explicit GPU slot release; prepared fixture parsed only",
+  "native_webview": "PASS: actual native input/rendering, Studio wrapper modes, provider page and Play; visually inspected",
   "native_build": "existing LLVM-MinGW, pinned Microsoft SDK 1.0.2903.40; signed loader Valid; no installed tools/apps/.NET packages",
   "sdk_package_sha256": "ef128016dd1e51c59178c827ed5b8aa3322c57afa8675d930f8109505542ad74",
   "shared_application_edits": false,
@@ -40,5 +40,131 @@
     "source_opens_intercepted": [
       "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Box"
     ]
-  }
+  },
+  "native": {
+    "browser": {
+      "checks": 46,
+      "failures": [],
+      "archive": "output\\discovery-webview-run-1796099340730260900\\report.json",
+      "observations": {
+        "host_pid": 2704,
+        "native_pointer_36": "{\"clicked\": true, \"target\": {\"hwnd\": 41289414, \"class\": \"Chrome_RenderWidgetHostHWND\", \"rect\": [1656, 642, 2308, 1053]}, \"desktop\": \"HAS_Test_a5037df705dc4513863e861b3e51e8bb\", \"parent_client\": [1120, 310, 2320, 1130], \"expected\": [1656, 642, 2308, 1053], \"fits\": true, \"aligned\": true}\r\n",
+        "native_pointer_42": "{\"clicked\": true, \"target\": {\"hwnd\": 2034304, \"class\": \"Chrome_RenderWidgetHostHWND\", \"rect\": [1456, 566, 1903, 848]}, \"desktop\": \"HAS_Test_a5037df705dc4513863e861b3e51e8bb\", \"parent_client\": [1020, 270, 1980, 970], \"expected\": [1456, 566, 1903, 848], \"fits\": true, \"aligned\": true}\r\n",
+        "native_pointer_8": "{\"clicked\": true, \"target\": {\"hwnd\": 10160580, \"class\": \"Chrome_RenderWidgetHostHWND\", \"rect\": [1570, 551, 2259, 1072]}, \"desktop\": \"HAS_Test_a5037df705dc4513863e861b3e51e8bb\", \"parent_client\": [1020, 270, 2260, 1130], \"expected\": [1570, 551, 2259, 1072], \"fits\": true, \"aligned\": true}\r\n",
+        "sfmlab": {
+          "loading": false,
+          "message": "Browse normally, then choose Use this page. This keeps a link with Unknown access.",
+          "scope": "Visible normal website navigation only. No automated challenge solving, DOM extraction, login or download.",
+          "title": "SFMLab • Home",
+          "url": "https://sfmlab.com/"
+        },
+        "sfmlab_project": {
+          "loaded": true,
+          "message": "Browse normally, then choose Use this page. This keeps a link with Unknown access.",
+          "scope": "Known public Portal 2 project page, normal visible navigation; no catalogue extraction.",
+          "title": "SFMLab • [Portal 2] Humanoinds turrets, co-op bots, cores and glados",
+          "url": "https://sfmlab.com/project/40653ee7-7a96-4c7a-8a82-23570000607b/"
+        },
+        "sketchfab_focus": {
+          "api_source": "https://sketchfab.com/3d-models/none-726067b21dcc439895aec9c3d2410881",
+          "canonical_source": "https://sketchfab.com/3d-models/none-726067b21dcc439895aec9c3d2410881",
+          "focused_route_loaded": true,
+          "message": "Browse normally, then choose Use this page. This keeps a link with Unknown access.",
+          "title": "Cat in a Box - 3D model by amunozs [726067b] - Sketchfab",
+          "viewer": "https://sketchfab.com/models/726067b21dcc439895aec9c3d2410881/embed"
+        },
+        "start_message": "Browse normally, then choose Use this page. This keeps a link with Unknown access."
+      },
+      "receipt": {
+        "format": "studio_private_desktop_1",
+        "desktop": "HAS_Test_a5037df705dc4513863e861b3e51e8bb",
+        "desktop_switch_requested": false,
+        "private_window_seen": true,
+        "child_desktop_confirmed": true,
+        "maximum_owned_windows": 10,
+        "foreground_child_observed": false,
+        "exit": 0,
+        "child_pid": 19728,
+        "job_closed": true,
+        "desktop_closed": true,
+        "seconds": 28.854
+      }
+    },
+    "provider_play": {
+      "checks": 13,
+      "failures": [],
+      "archive": "output\\discovery-webview-run-1796099448847278800\\report.json",
+      "observations": {
+        "host_pid": 28312,
+        "native_pointer_10": "{\"clicked\": true, \"target\": {\"hwnd\": 10815190, \"class\": \"Chrome_RenderWidgetHostHWND\", \"rect\": [1570, 551, 2259, 1072]}, \"desktop\": \"HAS_Test_865356ea92954fcf96840e4e1c317867\", \"parent_client\": [1020, 270, 2260, 1130], \"expected\": [1570, 551, 2259, 1072], \"fits\": true, \"aligned\": true}\r\n",
+        "sketchfab_play": {
+          "capture": "C:/a/Programming/cloudflare/has-asset-discovery-preview-20261130/output/discovery-webview-native-28756/sketchfab-play.png",
+          "scope": "Normal provider Play clicked through the native child; rendered pixels require visual inspection. No model-file download, account, DOM extraction or challenge bypass.",
+          "source": "https://sketchfab.com/3d-models/none-726067b21dcc439895aec9c3d2410881",
+          "title": "Cat in a Box - 3D model by amunozs [726067b] - Sketchfab",
+          "url": "https://sketchfab.com/models/726067b21dcc439895aec9c3d2410881/embed"
+        },
+        "start_message": "Browse normally, then choose Use this page. This keeps a link with Unknown access."
+      },
+      "visual_inspection": "Actual Cat in a Box model rendered after native Play; initial poster Play overlay replaced by interactive rotate guidance.",
+      "receipt": {
+        "format": "studio_private_desktop_1",
+        "desktop": "HAS_Test_865356ea92954fcf96840e4e1c317867",
+        "desktop_switch_requested": false,
+        "private_window_seen": true,
+        "child_desktop_confirmed": true,
+        "maximum_owned_windows": 9,
+        "foreground_child_observed": false,
+        "exit": 0,
+        "child_pid": 28756,
+        "job_closed": true,
+        "desktop_closed": true,
+        "seconds": 13.486
+      }
+    },
+    "model_image_preview": {
+      "checks": 37,
+      "failures": [],
+      "captures_inspected": [
+        "neon-geometry",
+        "neon-image",
+        "light-image",
+        "dark-image"
+      ],
+      "receipt": {
+        "format": "studio_private_desktop_1",
+        "desktop": "HAS_Test_e36b8a0cb0d240bb956b178895f9ead2",
+        "desktop_switch_requested": false,
+        "private_window_seen": true,
+        "child_desktop_confirmed": true,
+        "maximum_owned_windows": 9,
+        "foreground_child_observed": false,
+        "exit": 0,
+        "child_pid": 31676,
+        "job_closed": true,
+        "desktop_closed": true,
+        "seconds": 6.701
+      }
+    },
+    "gpu_slot_released": true,
+    "capture_limit": "Godot textures exclude native HWND children. Explicitly named composites use separate authentic captures aligned at verified Windows bounds; no screenshot binaries are committed."
+  },
+  "prior_findings": [
+    "Native child initially omitted Godot stretch and mixed screen/client origins. Capture review found it; strengthened Windows bounds assertion failed before correction. Session39442 retained.",
+    "Sketchfab canonical/placeholder URL return assertion failed once; source identity/address recording corrected. Failed46-check archive preserved.",
+    "Reserved ready property and native-test type inference parse errors corrected; private failure receipts preserved.",
+    "Small-window CPU assertion mixed canvas/physical coordinates; corrected fixture, not claimed as product fix."
+  ],
+  "source_sha256": {
+    "src/discovery/catalog.gd": "56b72e6e954c7c3c44e871fca83e298afc7521096a921f2ffbf704c01b97ed0c",
+    "src/discovery/embedded_web.gd": "c18d1839a21ec7b218b4324b87886c7e78cb248d333f41421b0613b3dcf26581",
+    "tools/discovery_webview_host.cpp": "c5e80ef02fe8b55d77262ede107c71278c5904ba794f1434c3cc71a49549205c"
+  },
+  "limits": [
+    "Windows-only optional native host build; no browser/compiler/.NET installation",
+    "Site access/login/popup requirements vary; no scraping or Anubis bypass",
+    "Kept pages are session links, not individual-model metadata or verified downloads",
+    "No full HAS suite rerun or main/shared application-file changes",
+    "Public screenshots/profiles/generated binaries stay out of Git"
+  ]
 }

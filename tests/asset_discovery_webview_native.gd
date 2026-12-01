@@ -1,6 +1,7 @@
 extends SceneTree
 const Browser = preload("res://src/discovery/browser.gd")
 const StudioTheme = preload("res://src/studio_theme.gd")
+const DiscoveryWindow = preload("res://src/discovery/window.gd")
 var browser
 var checks := 0
 var failures: Array = []
@@ -27,6 +28,15 @@ func wait_page(expected: String, seconds := 20.0) -> bool:
 		if browser.web_view.browser_ready and not browser.web_view.loading and browser.web_view.current_url == expected: return true
 	return false
 
+func native_click(view, relative := Vector2(35, 80)) -> bool:
+	var transform: Transform2D = view.surface.get_viewport().get_screen_transform() * view.surface.get_global_transform_with_canvas()
+	var point: Vector2 = transform.origin + relative
+	var extent: Vector2 = view.surface.size * transform.get_scale()
+	var output: Array = []
+	var result := OS.execute(OS.get_environment("HYBRID_WEBVIEW_TEST_PYTHON"), PackedStringArray([ProjectSettings.globalize_path("res://tests/discovery_webview_pointer.py"), str(DisplayServer.window_get_native_handle(DisplayServer.WINDOW_HANDLE, view.native_window_id())), str(OS.get_process_id()), str(int(point.x)), str(int(point.y)), str(int(transform.origin.x)), str(int(transform.origin.y)), str(int(extent.x)), str(int(extent.y))]), output, true, false)
+	observations["native_pointer_" + str(checks)] = "".join(output)
+	return result == 0
+
 func click(control: Control) -> void:
 	var point := control.get_global_rect().get_center()
 	for pressed in [true, false]:
@@ -43,12 +53,25 @@ func capture(name: String) -> void:
 	var image := Image.new()
 	check(image.load(path) == OK, "real WebView2 capture " + name)
 	if not image.is_empty():
-		check(image.get_width() > 250 and image.get_height() >= 230, "native website has usable pixel area " + name)
+		check(image.get_width() > 250 and image.get_height() >= 150, "native website has usable pixel area " + name)
+		var transform: Transform2D = browser.web_view.surface.get_viewport().get_screen_transform() * browser.web_view.surface.get_global_transform_with_canvas()
+		var physical_size: Vector2 = browser.web_view.surface.size * transform.get_scale()
+		check(abs(image.get_width() - int(physical_size.x)) <= 1 and abs(image.get_height() - int(physical_size.y)) <= 1, "native capture matches scaled pane bounds " + name)
 		var color := image.get_pixel(image.get_width() - 8, image.get_height() - 8)
 		var expected := Color("12263b")
 		check(absf(color.r - expected.r) + absf(color.g - expected.g) + absf(color.b - expected.b) < 0.06, "original website pixels actually rendered " + name)
 	await RenderingServer.frame_post_draw
-	root.get_texture().get_image().save_png(folder.path_join(name + "-godot.png"))
+	var ui_image := root.get_texture().get_image()
+	ui_image.save_png(folder.path_join(name + "-godot.png"))
+	# A labelled review composite, not a claim that a Godot texture contains HWNDs.
+	if not image.is_empty():
+		var native_transform: Transform2D = browser.web_view.surface.get_viewport().get_screen_transform() * browser.web_view.surface.get_global_transform_with_canvas()
+		var root_transform := root.get_screen_transform()
+		var local_position := native_transform.origin - root_transform.origin
+		var composite := ui_image.duplicate()
+		image.convert(composite.get_format())
+		composite.blit_rect(image, Rect2i(Vector2i.ZERO, image.get_size()), Vector2i(local_position))
+		composite.save_png(folder.path_join(name + "-composite.png"))
 
 func run() -> void:
 	if DisplayServer.get_name() != "Windows": printerr("Requires private Windows graphics"); quit(2); return
@@ -70,11 +93,9 @@ func run() -> void:
 	if not loaded: await finish(); return
 	check(view.current_title == "Original catalogue", "native document title returned")
 	await capture("neon-catalogue")
-	var point: Vector2 = view.surface.get_screen_transform().origin + Vector2(35, 80) * view.surface.get_screen_transform().get_scale()
-	var output: Array = []
-	var result := OS.execute(OS.get_environment("HYBRID_WEBVIEW_TEST_PYTHON"), PackedStringArray([ProjectSettings.globalize_path("res://tests/discovery_webview_pointer.py"), str(DisplayServer.window_get_native_handle(DisplayServer.WINDOW_HANDLE)), str(OS.get_process_id()), str(int(point.x)), str(int(point.y))]), output, true, false)
-	observations.native_pointer = "".join(output)
-	check(result == 0, "targeted pointer reaches Chromium child on private desktop")
+	if OS.get_environment("HYBRID_WEBVIEW_VIEWER_ONLY") == "1":
+		await viewer_play(view); return
+	check(native_click(view), "targeted pointer reaches Chromium child on private desktop")
 	check(await wait_page(origin + "/model"), "actual website link click navigates the model page")
 	check(view.current_title == "Original model 日本語", "native multilingual title preserved")
 	await click(view.use_button)
@@ -103,16 +124,89 @@ func run() -> void:
 		if view.current_url.begins_with("https://sfmlab.com/") and not view.loading:
 			await click(view.use_button); await create_timer(0.3).timeout
 			check(browser.kept_pages.size() == 1 and browser.kept_pages[0].access == ["Unknown"], "live source page kept honestly as Unknown link")
+		var project_page := "https://sfmlab.com/project/40653ee7-7a96-4c7a-8a82-23570000607b/"
+		view.send("navigate\t" + project_page)
+		var project_loaded := await wait_page(project_page, 15)
+		observations.sfmlab_project = {"url":view.current_url, "title":view.current_title, "loaded":project_loaded, "message":view.message, "scope":"Known public Portal 2 project page, normal visible navigation; no catalogue extraction."}
+		if project_loaded:
+			var prior: int = browser.kept_pages.size()
+			await click(view.use_button); await create_timer(0.2).timeout
+			check(browser.kept_pages.size() == prior + 1 and browser.kept_pages[-1].url == project_page, "real SFMLab project URL retained by explicit Use")
+		var model_page := OS.get_environment("HYBRID_WEBVIEW_SKETCHFAB_URL")
+		var embed_url: String = browser.Catalog.embedded_viewer(model_page)
+		if not embed_url.is_empty():
+			view.send("navigate\t" + model_page)
+			var source_deadline := Time.get_ticks_msec() + 15000
+			while Time.get_ticks_msec() < source_deadline:
+				await process_frame
+				if not view.loading and browser.Catalog.embedded_viewer(view.current_url) == embed_url: break
+			var canonical_source: String = view.current_url # Sketchfab replaces API's "none" slug.
+			await click(view.focus_button)
+			var focused := await wait_page(embed_url, 15)
+			observations.sketchfab_focus = {"api_source":model_page, "canonical_source":canonical_source, "viewer":view.current_url, "title":view.current_title, "focused_route_loaded":focused, "message":view.message}
+			check(focused, "real Sketchfab Focus uses its official embedded viewer")
+			await create_timer(2).timeout
+			view.send("capture\tsketchfab-viewer.png"); await create_timer(0.5).timeout
+			await click(view.focus_button)
+			check(await wait_page(canonical_source, 15), "real Sketchfab Focus off returns to canonical source")
+		else: observations.sketchfab_focus = {"limitation":OS.get_environment("HYBRID_WEBVIEW_SKETCHFAB_LIMIT")}
 	var pid: int = view.process_id
 	view.send("navigate\t" + origin + "/slow"); browser.cancel(); await settle()
 	var deadline := Time.get_ticks_msec() + 5000
 	while OS.is_process_running(pid) and Time.get_ticks_msec() < deadline: await process_frame
 	check(not OS.is_process_running(pid), "Cancel reaps native host during pending request")
 	check(not view.running and not view.visible, "Cancel restores native preview controls")
+	# Exercise the real Studio wrapper, both native and embedded Godot windows.
+	var first_browser = browser
+	first_browser.visible = false
+	for embedded in [false, true]:
+		root.gui_embed_subwindows = embedded
+		var window := DiscoveryWindow.open(root, Callable(), {"preferences_path":""})
+		browser = window.get_meta("discovery_panel"); await settle()
+		browser.tabs.current_tab = 1; browser.network.button_pressed = true; await settle()
+		var child_view = browser.web_view; child_view.test_origin = origin; child_view.profile_override = folder.path_join("wrapper-profile-" + str(embedded))
+		check(child_view.open_url(origin + "/"), "start real DiscoveryWindow browser embedded=" + str(embedded))
+		browser._schedule_refresh()
+		var child_loaded := await wait_page(origin + "/")
+		check(child_loaded, "DiscoveryWindow native browser loads embedded=" + str(embedded))
+		if child_loaded:
+			check(native_click(child_view), "DiscoveryWindow native bounds/click embedded=" + str(embedded))
+			check(await wait_page(origin + "/model"), "DiscoveryWindow real link navigation embedded=" + str(embedded))
+		var child_pid: int = child_view.process_id
+		window.close_requested.emit(); await settle()
+		var close_deadline := Time.get_ticks_msec() + 4000
+		while OS.is_process_running(child_pid) and Time.get_ticks_msec() < close_deadline: await process_frame
+		check(not OS.is_process_running(child_pid), "DiscoveryWindow close reaps browser embedded=" + str(embedded))
+		check(not is_instance_valid(window), "DiscoveryWindow closes without changing the scene embedded=" + str(embedded))
+	browser = first_browser
+	await finish()
+
+func viewer_play(view) -> void:
+	var source := OS.get_environment("HYBRID_WEBVIEW_SKETCHFAB_URL")
+	var embed_url: String = browser.Catalog.embedded_viewer(source)
+	check(not embed_url.is_empty(), "real provider metadata supplies recognized model viewer")
+	if embed_url.is_empty(): await finish(); return
+	view.send("navigate\t" + embed_url)
+	check(await wait_page(embed_url, 20), "public provider viewer loads normally")
+	await create_timer(2).timeout
+	var transform: Transform2D = view.surface.get_viewport().get_screen_transform() * view.surface.get_global_transform_with_canvas()
+	check(native_click(view, view.surface.size * transform.get_scale() * 0.5), "native click on provider Play")
+	await create_timer(8).timeout
+	view.send("capture\tsketchfab-play.png")
+	var path := folder.path_join("sketchfab-play.png")
+	var deadline := Time.get_ticks_msec() + 5000
+	while not FileAccess.file_exists(path) and Time.get_ticks_msec() < deadline: await process_frame
+	await create_timer(0.2).timeout
+	var image := Image.new(); check(image.load(path) == OK and not image.is_empty(), "native provider render captured after Play")
+	observations.sketchfab_play = {"source":source, "url":view.current_url, "title":view.current_title, "capture":path, "scope":"Normal provider Play clicked through the native child; rendered pixels require visual inspection. No model-file download, account, DOM extraction or challenge bypass."}
+	var pid: int = view.process_id; browser.cancel(); await settle()
+	var end := Time.get_ticks_msec() + 5000
+	while OS.is_process_running(pid) and Time.get_ticks_msec() < end: await process_frame
+	check(not OS.is_process_running(pid), "provider viewer closes cleanly")
 	await finish()
 
 func finish() -> void:
 	browser.queue_free(); await settle()
-	var report := {"checks":checks, "failures":failures, "observations":observations, "captures":folder, "scope":"Real installed Windows WebView2 child, private desktop rendering/clicks, original localhost fixture. Live site only if explicitly requested."}
+	var report := {"checks":checks, "failures":failures, "observations":observations, "captures":folder, "scope":"Real installed Windows WebView2 child, private desktop rendering/clicks. Original localhost fixture plus public viewer Play only when explicitly requested."}
 	var file := FileAccess.open("res://output/asset-discovery-webview-native.json", FileAccess.WRITE); file.store_string(JSON.stringify(report, "  ")); file.close()
 	print(JSON.stringify(report)); quit(0 if failures.is_empty() else 1)

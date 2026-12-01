@@ -26,6 +26,8 @@ var _authenticated := false
 var _started := 0
 var _last_bounds := ""
 var _focus_requested := false
+var _focus_source := ""
+var _navigation_error := false
 
 func _ready() -> void:
 	size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -38,12 +40,20 @@ func _ready() -> void:
 	var close_button := Button.new(); close_button.text = "Close website"; controls.add_child(close_button)
 	close_button.pressed.connect(close)
 	focus_button = CheckButton.new(); focus_button.text = "Focus preview"; controls.add_child(focus_button)
-	focus_button.tooltip_text = "Optional layout cleanup for a recognized embedded Sketchfab viewer. Other pages keep their normal layout; sign-in and access checks are unchanged."
-	focus_button.toggled.connect(func(value): _focus_requested = value; send("focus\t" + str(int(value))))
+	focus_button.tooltip_text = "Open Sketchfab's official public embedded viewer, or enlarge a recognized Sketchfab iframe. Other websites keep their normal layout and access checks."
+	focus_button.toggled.connect(_set_focus)
 	address = LineEdit.new(); address.editable = false; address.placeholder_text = "Current website address"; add_child(address)
+	_style_address()
 	surface = Control.new(); surface.custom_minimum_size = Vector2(260, 240); surface.size_flags_vertical = Control.SIZE_EXPAND_FILL; add_child(surface)
 	note = Label.new(); note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; note.add_theme_font_size_override("font_size", 12); add_child(note)
 	visible = false
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_THEME_CHANGED and is_instance_valid(address): _style_address()
+
+func _style_address() -> void:
+	address.add_theme_color_override("font_uneditable_color", get_theme_color("font_color", "LineEdit"))
+	address.add_theme_stylebox_override("read_only", get_theme_stylebox("normal", "LineEdit"))
 
 func open_url(url: String) -> bool:
 	if not _supported_page(url):
@@ -61,7 +71,7 @@ func open_url(url: String) -> bool:
 		message = "Could not create the local browser connection."; return false
 	_token = Crypto.new().generate_random_bytes(32).hex_encode()
 	var profile := profile_override if not profile_override.is_empty() else ProjectSettings.globalize_path("user://discovery-web-profile")
-	var window_id := get_window().get_window_id()
+	var window_id := native_window_id()
 	var handle := DisplayServer.window_get_native_handle(DisplayServer.WINDOW_HANDLE, window_id)
 	var arguments := PackedStringArray([str(handle), str(OS.get_process_id()), str(_server.get_local_port()), _token, loader, profile, url])
 	if not test_origin.is_empty(): arguments.append(test_origin)
@@ -78,6 +88,22 @@ func send(command: String) -> void:
 	if not _authenticated or not is_instance_valid(_peer): return
 	if command.contains("\n") or command.contains("\r"): return
 	_peer.put_data((command + "\n").to_utf8_buffer())
+
+func native_window_id() -> int:
+	var window := get_window()
+	while window.is_embedded() and window.get_parent() != null:
+		window = window.get_parent().get_window()
+	return window.get_window_id()
+
+func _set_focus(value: bool) -> void:
+	_focus_requested = value
+	var viewer := Catalog.embedded_viewer(current_url)
+	if value and not viewer.is_empty():
+		_focus_source = current_url; send("navigate\t" + viewer)
+		message = "Opening this model's official public embedded viewer. Normal source-site access checks apply."
+	elif not value and not _focus_source.is_empty():
+		var source := _focus_source; _focus_source = ""; send("navigate\t" + source)
+	else: send("focus\t" + str(int(value)))
 
 func _process(_delta: float) -> void:
 	if running:
@@ -119,7 +145,9 @@ func _receive(line: String) -> void:
 		"ready": browser_ready = true; message = "Browse normally, then choose Use this page. This keeps a link, not a verified model download."
 		"loading":
 			loading = parts.size() > 1 and parts[1] == "1"
-			if not loading and _focus_requested: send("focus\t1")
+			if loading: _navigation_error = false; message = "Loading website… Normal source-site access checks apply."
+			elif not _navigation_error: message = "Browse normally, then choose Use this page. This keeps a link with Unknown access."
+			if not loading and _focus_requested and _focus_source.is_empty(): send("focus\t1")
 		"page":
 			if parts.size() >= 3:
 				current_url = parts[1]; current_title = parts[2]; address.text = current_url
@@ -127,12 +155,14 @@ func _receive(line: String) -> void:
 			if parts.size() >= 3 and not loading and _supported_page(parts[1]) and parts[1] == current_url:
 				page_used.emit(parts[1], parts[2].left(512))
 		"error":
-			if parts.size() > 1: message = parts[1]
+			if parts.size() > 1: _navigation_error = true; message = parts[1]
 		"focus":
 			if parts.size() > 1: message = parts[1]
 
 func _update_bounds() -> void:
-	var transform := surface.get_screen_transform()
+	# CanvasItem.get_screen_transform omits root stretch for embedded windows.
+	# Match the viewport-to-native transform used by Studio's other native UI.
+	var transform := surface.get_viewport().get_screen_transform() * surface.get_global_transform_with_canvas()
 	var extent := surface.size * transform.get_scale()
 	var show_native := is_visible_in_tree() and get_window().visible
 	# Native child windows sit above Godot-drawn popups. Hide while a dialog is up.
@@ -149,6 +179,7 @@ func close() -> void:
 	_peer = null; _server.stop(); browser_ready = false; loading = false; running = false; visible = false
 	_authenticated = false; _input.clear(); _token = ""; process_id = -1
 	_focus_requested = false
+	_focus_source = ""
 	if is_instance_valid(focus_button): focus_button.set_pressed_no_signal(false)
 	if was_running: closed.emit()
 

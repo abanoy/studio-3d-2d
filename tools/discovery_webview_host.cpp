@@ -106,8 +106,9 @@ static void navigate(const std::string& url) {
 }
 static void bounds(int x, int y, int width, int height, bool visible) {
     if (!child || !controller) return;
-    POINT point{x, y}; ScreenToClient(parent_window, &point);
-    MoveWindow(child, point.x, point.y, std::clamp(width, 1, 12000), std::clamp(height, 1, 12000), TRUE);
+    // Coordinates are already in the native parent's client space. Using screen
+    // coordinates here double-subtracted the window position under Godot stretch.
+    MoveWindow(child, x, y, std::clamp(width, 1, 12000), std::clamp(height, 1, 12000), TRUE);
     RECT rect; GetClientRect(child, &rect);
     controller->put_Bounds(rect); controller->NotifyParentWindowPositionChanged();
     controller->put_IsVisible(visible); ShowWindow(child, visible ? SW_SHOWNA : SW_HIDE);
@@ -159,6 +160,10 @@ static void command(const std::string& line) {
 }
 static void tick() {
     if (!IsWindow(parent_window) || !parent_process || WaitForSingleObject(parent_process, 0) != WAIT_TIMEOUT) closing = true;
+    static RECT last_parent{}; RECT parent_rect{};
+    if (controller && GetWindowRect(parent_window, &parent_rect) && !EqualRect(&last_parent, &parent_rect)) {
+        last_parent = parent_rect; controller->NotifyParentWindowPositionChanged();
+    }
     if (!outgoing.empty()) {
         int n = send(channel, outgoing.data(), (int)outgoing.size(), 0);
         if (n > 0) outgoing.erase(0, n);

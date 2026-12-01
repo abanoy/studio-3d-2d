@@ -388,11 +388,14 @@ Anubis may still refuse the embedded browser. SFMLab's [terms](https://sfmlab.co
 restrict automated scraping; its current home response was an Anubis check.
 The source website and default-browser fallback remain available.
 
-**Focus preview** is a user-requested presentation adjustment for a recognized
-Sketchfab iframe only. It enlarges that iframe using a reversible local style.
-An unfamiliar page, login page or access check is left unchanged. It is not a
-general-purpose HTML stripper, and it does not extract page content. Browser
-controls outside the website always remain available to turn it off or close.
+**Focus preview** opens the official public Sketchfab embedded viewer when the
+current model URL identifies one. Turning it off returns to the original source
+page, including its normal canonical redirect. Alternatively, a recognized
+Sketchfab iframe can be enlarged using a reversible local style. An unfamiliar
+website, login page or access check is left unchanged. This is not a general HTML
+stripper and does not extract page content. Controls outside the website remain
+available to turn focus off or close. Some provider viewers need their own Play
+button before interactive 3D starts; this normal action was tested too.
 
 The native host exposes no Studio objects or web-message bridge to page scripts.
 Its private loopback control connection requires a random per-launch handshake.
@@ -459,11 +462,12 @@ python -B tests/verify_asset_discovery_additions.py
 python -B tests/verify_asset_discovery.py --preview-live
 # Serial private Windows graphics only, after coordinating the GPU slot:
 python -B tests/verify_discovery_webview_native.py --live
+python -B tests/verify_discovery_webview_native.py --live --viewer-only
 python -B tests/verify_asset_discovery.py --preview-browser --graphical
 ```
 
 Current CPU controls pass: browser 109, preview interactions 33, embedded-pane
-connection/kept-link/lifecycle/layout controls 34, additions 136. The latter includes
+connection/kept-link/lifecycle/layout/focus controls 40, additions 136. The latter includes
 actual disposable Studio import guards in both themes. Injected transport is
 identified separately from live checks. Actual HTTP retrieved 151 Khronos
 metadata entries, eight Box-query matches and the public Box GLB; its safe
@@ -474,8 +478,41 @@ The first preview fixture exposed a split-offset mistake and an off-tree camera
 call; both were corrected. A live fixture initially observed image loading too
 early; waiting for deferred selection work produced actual image success.
 
-Native WebView2 rendering/input and new layout captures are **pending** the
-primary worker's private GPU release. The native fixture is prepared and parses;
-its headless guard intentionally exits before creating any window. No complete
-HAS suite was rerun for this increment, and no owner manual testing is required
-to continue. No additional `app.gd` or import-pipeline hook is needed.
+After the primary explicitly released the GPU slot, private Windows checks
+passed **46 native browser controls**, **13 focused provider Play/render controls**
+and **37 graphical model/image preview controls**. Actual Chromium-child clicks,
+Use this page, Back/Forward, attachment-download cancellation, a non-HTTPS link,
+pending-request cancellation/host exit, and the real DiscoveryWindow wrapper in
+both native and Godot-embedded modes were exercised. Native window bounds are
+checked against the real Windows parent client area, not only Godot coordinates.
+Neon and both Classic layouts were inspected, including 960x700. Root Godot
+captures exclude native child windows; review composites are explicitly named
+`*-composite.png`, combining the separate authentic Godot and WebView captures
+at the verified physical bounds. They are not presented as direct screen grabs.
+
+Normal WebView2 navigation reached **SFMLab Home** and its public **[Portal 2]
+Humanoinds turrets, co-op bots, cores and glados** project page; explicit Use kept
+the exact project URL as an Unknown-access link. No login, Anubis modification,
+catalogue scrape or model-file retrieval was used. Sketchfab's official focused
+viewer loaded a public **Cat in a Box** model; a targeted native Play click
+produced an inspected 3D render, beyond its initial poster image. This does not
+guarantee future access to every provider, account or item.
+
+Capture review exposed and fixed a real native-positioning bug: CanvasItem's
+screen transform omitted root stretch in this setup, and the host also treated
+client coordinates as absolute screen coordinates. The fix uses the viewport's
+native transform and parent-client bounds. A stronger assertion correctly failed
+before that correction. Another failed fixture compared Sketchfab's placeholder
+API URL with a later canonical URL; it now follows the actual source identity and
+records the address before focus. A reserved-property parse failure and a test
+type-inference error were also corrected; failed receipts/captures are preserved.
+
+All private jobs/desktops closed with no foreground child, and the GPU slot was
+explicitly released. Native runs were serial: authoritative sessions 59887
+(browser46), 53191 (Play13), and the graphical preview receipt
+`asset_discovery_preview_browser_dc289da098c94b82a73e64e6902a072a.json` (37).
+Safe evidence is in
+`docs/benchmarks/asset_discovery_preview_webview_2026-11-30.json`; captures,
+generated SDK/host files and browser profiles remain outside Git. No complete
+HAS suite was rerun for this increment. No owner manual test or additional
+`app.gd`/import-pipeline hook is needed.

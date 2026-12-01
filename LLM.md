@@ -8955,3 +8955,41 @@ release. Primary confirmed this short qualification is queued first after Full;
 no graphics have been launched by this worker. Do not promote headless checks to
 native appearance or claim that SFMLab's Anubis has been passed. No complete HAS
 suite rerun, owner manual test, main merge/push or private artwork publication.
+
+### November 30 native follow-through (supersedes pending status above)
+
+Primary explicitly released the private GPU slot. Serial native qualification
+completed and all owned jobs/desktops closed, with no foreground child. The slot
+was explicitly returned to primary. Browser session59887 passes46, focused public
+viewer Play/render session53191 passes13, graphical model/image preview passes37
+(private receipt dc289da098c94b82a73e64e6902a072a). Actual source-page clicks, Use,
+Back/Forward, download blocking, cancellation/host exit, and the real Studio
+DiscoveryWindow wrapper both native and embedded were exercised. Inspected Neon,
+Classic light/dark and small-window captures; native WebView/Godot composites
+are clearly named, with independent Windows client-bounds assertions.
+
+Capture review found the native child positioned incorrectly under root stretch:
+use viewport-to-native transform and parent-client coordinates, not CanvasItem's
+unscaled transform followed by ScreenToClient. The strengthened bounds test
+failed before the correction, then passed. Native and embedded wrapper close
+both reap the host cleanly. Read-only source-address contrast is corrected for
+Classic using its normal field style. Failed receipts/captures remain preserved.
+
+Normal WebView2 loaded SFMLab Home and the real Portal2 project page
+40653ee7-7a96-4c7a-8a82-23570000607b; explicit Use retained that exact page URL with
+Unknown access. No protected catalogue scraping, model-file download, login or
+Anubis modification was performed. Focus preview now uses Sketchfab's official
+public embed route for recognized model IDs and returns to its original source.
+Actual native Play produced an inspected rendered Cat in a Box model, beyond
+the initial poster. A fixture's canonical-URL comparison failed once and was
+corrected to follow the actual source address. Later focused Play did not repeat
+unrelated native scopes. Current CPUembedded40 and preview33 pass after fixes;
+browser109/paging25/additions136 remain their earlier scoped passes.
+
+CPU checkpoint679c2edb10c4369447ec6f900ec44d7e99f0ec74 was pushed only to
+worker/asset-discovery-preview-20261130 and independently retrieved from public
+raw GitHub: all22 changed source/test/doc files match,995961bytes. Corrected native
+successor publication is recorded in the final handoff. No shared application
+source or extra Studio hook is needed; the optional native host must be built
+with the documented pinned SDK recipe. Generated binaries, profiles and captures
+stay outside Git; provider access and popup-based login remain source-dependent.

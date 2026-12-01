@@ -84,6 +84,18 @@ func run() -> void:
 	check(view.use_button.disabled, "file URLs cannot be retained")
 	await send_line("error\tSite unavailable; use default browser")
 	check(view.note.text.contains("unavailable"), "provider failures remain visible")
+	var source := "https://sketchfab.com/3d-models/original-fixture-0123456789abcdef0123456789abcdef"
+	await send_line("page\t" + source + "\tOriginal viewer fixture")
+	peer.poll()
+	if peer.get_available_bytes() > 0: peer.get_data(peer.get_available_bytes())
+	view.focus_button.button_pressed = true; await settle(); peer.poll()
+	var sent := peer.get_utf8_string(peer.get_available_bytes())
+	check(sent.contains("navigate\thttps://sketchfab.com/models/0123456789abcdef0123456789abcdef/embed"), "Focus preview uses the official public model viewer route")
+	view.focus_button.button_pressed = false; await settle(); peer.poll()
+	sent = peer.get_utf8_string(peer.get_available_bytes())
+	check(sent.contains("navigate\t" + source), "Focus preview off restores the original model page")
+	for unsafe in ["https://sketchfab.com.evil.invalid/3d-models/x-0123456789abcdef0123456789abcdef", "https://sfmlab.com/project/0123456789abcdef0123456789abcdef/", "https://sketchfab.com/login", "https://sketchfab.com/3d-models/unknown"]:
+		check(browser.Catalog.embedded_viewer(unsafe).is_empty(), "no invented viewer route for " + unsafe)
 	for style in ["neon", "light", "dark"]:
 		StudioTheme.set_style(style); root.theme = StudioTheme.make_theme(); root.size = Vector2i(960, 700); await settle()
 		var canvas_size := root.get_visible_rect().size # Canvas stretch differs from physical window pixels.
