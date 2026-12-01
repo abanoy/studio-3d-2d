@@ -9061,7 +9061,11 @@ Expanded menus/provider details scroll. Initial three headless menu height failu
 954/840/840 revealed Godot4.6 discards max_size when width0 is below its minimum.
 Both-axis960x480 fixes actual original height assertions; no relaxed final check.
 Focused headless results:129sites/37navigation/40embedded/109browser/33preview pass.
-Native menu qualification queued while primary acceptance owns private GPU.
+Following explicit primary graphics assignment, D: private graphical session24389
+passed129 site-menu/control checks on Windows Compatibility (Intel Arc), including
+actual menu bounds in three themes. Zero metadata calls; host protocol fixture,
+not live site/native WebView rendering. Receipt confirms job/desktop closed and
+no owner focus. Graphics slot explicitly released; source remains fcfccdd4.
 
 Source directory documents further primary-page research (Chinese MMD-YBK,
 Japanese sizu creator distributions, Japanese model index, Jinxxy/VRCMods) and

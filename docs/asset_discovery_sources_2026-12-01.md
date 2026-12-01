@@ -98,8 +98,12 @@ the menu's positive minimum width: Godot4.6 discards that entire window limit.
 Setting both axes to valid limits (960×480) fixes all three original assertions;
 the final headless fixture passes129 checks with zero metadata requests. See
 [Godot's limit validation](https://github.com/godotengine/godot/blob/4.6-stable/scene/main/window.cpp#L441).
-The initial failures are preserved in the evidence summary. Actual graphical
-rendering remains a separate coordinated private-desktop check.
+The initial failures are preserved in the evidence summary. The subsequent
+private Windows run (session24389) passed129 checks, including actual rendered
+menu bounds in Neon/Classic light/Classic dark. Its job and desktop closed; no
+owner focus was taken and the graphics slot was returned. Website navigation
+uses an authenticated transport fixture here: no live-site/WebView availability
+claim is made.
 
 No new Studio hooks are required: adopt `catalog.gd` and `browser.gd` over the
 qualified cf556c13 navigation increment. Existing toolbar/menu and shutdown hooks,

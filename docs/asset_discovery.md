@@ -619,5 +619,7 @@ catalogues, creator restrictions and geospatial-only scope.
 
 See [the complete source directory and further character-model scouting](asset_discovery_sources_2026-12-01.md).
 Focused headless controls pass129sites/37navigation/40embedded/109browser/33preview.
-No new shared Studio hook or native host change is required. Current graphical
-verification is separate from these CPU checks.
+No new shared Studio hook or native host change is required. The subsequent
+private Windows site-menu run passed129 checks (session24389), including actual
+menu bounds in three themes; job/desktop closed without owner focus. This uses
+a host fixture and does not qualify live homepage access.

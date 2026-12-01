@@ -29,7 +29,7 @@
     ],
     "cause": "Godot4.6 rejects max_size(0,480) when min_width>0; fixed max_size(960,480); all original height assertions pass"
   },
-  "native_status": "Queued; primary acceptance owns graphics. No new native or live homepage render qualification. Prior cf556c13 native28 historical only.",
+  "native_status": "PASS129 Windows private-desktop site-menu/controls; job/desktop closed; graphics slot explicitly released. No live homepage or native WebView availability claim.",
   "new_shared_hooks": 0,
   "model_files_downloaded": 0,
   "source_sha256": {
@@ -41,5 +41,34 @@
   "preserved_unstaged": [
     "__pycache__/run.cpython-313.pyc",
     "output/studio-engine.log"
-  ]
+  ],
+  "graphical": {
+    "source_commit": "fcfccdd480b96225f24d7740871be04fdf616066",
+    "exec_session": 24389,
+    "report": {
+      "checks": 129,
+      "display_driver": "Windows",
+      "failures": [],
+      "metadata_requests": 0,
+      "providers_added": 20,
+      "scope": "Production33-site directory/controls with authenticated native-host fixture, all20 exact homepage routes, permalink/Unknown labels, preference I/O and three theme layouts. No live website availability or native-render claim."
+    },
+    "private_receipt_path": "D:\\HAS\\asset-browser\\checkout-sites-20261201\\output\\private-desktop\\asset_discovery_sites_b1ce4be1ad8542f1893383146856fba6.json",
+    "private_receipt": {
+      "format": "studio_private_desktop_1",
+      "desktop": "HAS_Test_890d144a21cd49e0add33a749f6e9f62",
+      "desktop_switch_requested": false,
+      "private_window_seen": true,
+      "child_desktop_confirmed": true,
+      "maximum_owned_windows": 9,
+      "foreground_child_observed": false,
+      "exit": 0,
+      "child_pid": 8196,
+      "job_closed": true,
+      "desktop_closed": true,
+      "seconds": 8.887
+    },
+    "scope": "Actual Windows-rendered Godot controls/menu bounds across three themes; authenticated host transport fixture, not live provider/WebView rendering."
+  },
+  "verified_D_workspace": "D:/HAS/asset-browser/checkout-sites-20261201"
 }
