@@ -5,6 +5,7 @@ static func settings(video: Dictionary) -> Dictionary:
 
 static func error(value: Variant) -> String:
 	if not value is Dictionary or not value.get("enabled") is bool:return "Invalid offline lighting settings."
+	if value.get("backend","cycles") not in ["cycles","godot"]:return "Choose Cycles CPU or Godot native path tracing."
 	for field in ["samples","bounces"]:
 		var n=value.get(field)
 		if not (n is int or n is float) or not is_finite(float(n)) or float(n)!=floor(float(n)):return "Offline samples and bounces must be whole numbers."

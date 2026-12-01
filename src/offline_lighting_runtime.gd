@@ -1,6 +1,8 @@
 extends RefCounted
 const Document=preload("res://src/offline_lighting_document.gd")
 const Snapshot=preload("res://src/offline_scene_snapshot.gd")
+const Native=preload("res://src/native_trace_runtime.gd")
+var native:=Native.new()
 var pid:=-1
 var cancelled:=false
 var error:=""
@@ -8,14 +10,19 @@ var folder:=""
 
 func cancel() -> void:
 	cancelled=true
+	native.cancel()
 	if pid>0 and OS.is_process_running(pid):OS.kill(pid)
 
 func render(renderer: Node) -> Image:
-	if pid>0:error="An offline frame is already rendering. Cancel it before starting another.";return null
+	if pid>0 or native.busy:error="An offline frame is already rendering. Cancel it before starting another.";return null
 	error="";cancelled=false
 	var config:=Document.settings(renderer.video_settings)
 	error=Document.error(config)
 	if not error.is_empty():return null
+	if config.get("backend","cycles")=="godot":
+		var image: Image=await native.render(renderer,config)
+		error=native.error
+		return image
 	var blender:=OS.get_environment("HYBRID_BLENDER")
 	if blender.is_empty():blender="C:/Program Files/Blender Foundation/Blender 5.1/blender.exe"
 	if not FileAccess.file_exists(blender):error="CPU path tracing needs an existing Blender installation. Set HYBRID_BLENDER to blender.exe; Studio does not install tools.";return null

@@ -1,0 +1,102 @@
+{
+  "status": "first runnable increment; goal remains active",
+  "current_source": {
+    "src/native_trace_scene.gd": "492ffd46b9bc81de02e63b3109e6940758049f152a743c3a2cb4656a46cf514b",
+    "src/native_trace_runtime.gd": "2adce06fb484be7eeb43df94cd09073a9aeb042678f721e179e708f96a867800",
+    "src/native_trace.glsl": "b49a72ae901b7164bdaebe587d7e23432a78ced4b028ad5f6f822c8173e53896",
+    "src/offline_lighting_document.gd": "a9285ccd8f9e26e9f81777640bb59ce65eede02f366df0b1c4a49863f30cba4f",
+    "src/offline_lighting_runtime.gd": "b21cc3b94f21241a53a5116eb0ca97165ffe440f79de1b13564e48df0cec144b",
+    "src/offline_lighting_editor.gd": "44e5bf06594a96dae1a73c6fe9d3f860a73866220eaf64d836a78fce19bccb17",
+    "project.godot": "49bc322561b60a1ac68407d281a0468ed992858c4c7b4cc780138e3ad3f6c33d",
+    "run.py": "e6a6bfbb24b133a1772cbceaff75d614153964319afd3f42f3dd7277b6383ef9"
+  },
+  "cpu_scene": {
+    "checks": 9,
+    "failures": 0
+  },
+  "settings_writer": {
+    "checks": 12,
+    "failures": 0
+  },
+  "settings_cold_reader": {
+    "checks": 4,
+    "failures": 0
+  },
+  "initial_private_compute": {
+    "checks": 8,
+    "failures": 0,
+    "device": "Intel Arc 140V",
+    "renderer": "Forward+ Vulkan",
+    "size": [
+      192,
+      144
+    ],
+    "samples": 32,
+    "bounces": [
+      0,
+      4
+    ],
+    "milliseconds": [
+      9287,
+      8810
+    ],
+    "job_closed": true,
+    "desktop_closed": true,
+    "foreground_child_observed": false,
+    "scope": "Earlier kernel/scheduler; subsequent tile/alpha/normal/shadow/clip edits are NOT graphics-qualified",
+    "source_tree_pin": "working tree at initial run, not independently pinned"
+  },
+  "imported_scene_preparation": {
+    "miku": {
+      "error": "",
+      "triangles": 86628,
+      "materials": 120,
+      "texture_layers": 7,
+      "bvh_nodes": 32767,
+      "build_ms": 10846,
+      "source_sha256": "ce146b3f699151208a06d16daf22424073eae938f105197d47259599e46ee04b"
+    },
+    "junko": {
+      "error": "",
+      "triangles": 128151,
+      "materials": 138,
+      "texture_layers": 23,
+      "bvh_nodes": 65535,
+      "build_ms": 18319,
+      "source_sha256": "43a5363e60a128d4f092d4c972008b867f535306890883f87af8b980f5ec055b"
+    }
+  },
+  "pending": [
+    "Current native shader graphics regression",
+    "Real imported native images",
+    "Native final preview",
+    "Native animated movie and cel composition",
+    "Native cold image equality",
+    "Native cancellation/resource closure"
+  ],
+  "private_clean_cycles_renders": {
+    "Junko": {
+      "samples": 1024,
+      "bounces": 8,
+      "size": [
+        1280,
+        720
+      ],
+      "seconds": 916.5627704,
+      "denoising": false,
+      "sha256": "f14afd5930b574b5966b5f8ded567fedbc7bfa8288744abb1404600dff64e377"
+    },
+    "Miku": {
+      "samples": 1024,
+      "bounces": 8,
+      "size": [
+        1280,
+        720
+      ],
+      "seconds": 1285.864789799998,
+      "denoising": false,
+      "sha256": "64ee620b79b59ce58350eccdfe822b1e0b900afbbf8f84cf1319834fc03f6730",
+      "source_project_hash_and_nsmtime_unchanged": true
+    }
+  }
+}

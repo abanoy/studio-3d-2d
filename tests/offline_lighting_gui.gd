@@ -21,7 +21,7 @@ func run() -> void:
 		var editor: Node=app.scene_lighting_editor;editor.open();editor.add_light("directional")
 		var before: Image=await app.renderer.capture(app.keys,[],0,true)
 		check(before!=null,"Native raster capture before offline render")
-		await click_visible(editor,find_button(editor.dialog,"Offline CPU path tracing (slow)"))
+		await click_visible(editor,find_button(editor.dialog,"Offline path tracing (slow)"))
 		var offline=editor.offline_editor
 		await click_visible(editor,offline.enabled)
 		offline.samples.get_line_edit().text="8";offline.samples.get_line_edit().text_changed.emit("8")

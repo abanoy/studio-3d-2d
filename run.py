@@ -130,7 +130,9 @@ def command(script=None, headless=False, extra=(), quiet=False, project=None):
 def main(quiet=False):
     parser = argparse.ArgumentParser()
     parser.add_argument("project", nargs="?", help="Open this .has project at startup")
-    parser.add_argument("--forward-plus", action="store_true", help="Optional higher-quality renderer for room reflections; Compatibility remains the default")
+    renderer = parser.add_mutually_exclusive_group()
+    renderer.add_argument("--forward-plus", action="store_true", help="Use Forward+ (the default desktop renderer)")
+    renderer.add_argument("--compatibility", action="store_true", help="Use the legacy Compatibility renderer explicitly")
     parser.add_argument("--test", choices=["unit", "spikes", "editor", "legacy", "ui", "recovery", "recovery-write", "pose", "source", "source-browser"])
     options = parser.parse_args()
     if options.test and options.project:
@@ -159,6 +161,9 @@ def main(quiet=False):
         if options.forward_plus:
             offset = args.index("--path")
             args[offset:offset] = ["--rendering-method", "forward_plus"]
+        elif options.compatibility:
+            offset = args.index("--path")
+            args[offset:offset] = ["--rendering-method", "gl_compatibility"]
         if options.test:
             if "--" not in args: args.append("--")
             args.append("--demo-room")
