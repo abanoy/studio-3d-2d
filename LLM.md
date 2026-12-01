@@ -9143,3 +9143,18 @@ cancel released HTTP/loading; source opener intercepted. BowlRoll returned HTML
 instead of RSS and UI reported the limitation, preserving other results. No new
 website-only source/API scraped, no models fetched, no graphics/full-suite run.
 Planner asked to research only currently published permitted feed routes.
+
+BowlRoll access correction: Planner retrieved current official terms/rules
+Article8(1)2, restricting mechanical data collection without administrator
+permission, and found no currently advertised RSS grant on home/help/listing.
+Own branch worker/asset-discovery-bowlroll-access-20261201 from7d59 immediately
+sets Website only, removes BowlRoll from scheduling and retired endpoint allowlist,
+and rejects its source before HTTP/transport. No alternative feed guessed, no
+HTML scrape or re-enable flag. Ordinary explicit website browsing remains.
+Core111/sites168/navigation37/embedded40 pass. Core asserts zero BowlRoll requests
+for mixed/search selection and rejection before transport/HTTP. Original core
+three-provider diversity assertion stays: old fixture had relied on BowlRoll;
+now genuine original Khronos-array metadata supplies the third working source.
+Core native website launch is intercepted even during graphical fixture runs.
+Pure historical RSS parser tests remain offline only; they do not authorize feeds.
+No new live retry/GPU/private assets/shared-app hooks;2runtime dirty files retained.

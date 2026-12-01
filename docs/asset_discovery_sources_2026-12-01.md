@@ -140,3 +140,11 @@ Focused current results: **168 headless site/control checks**, zero metadata
 requests/imports, plus navigation37. The earlier129-check private Windows menu
 result covers the earlier33-source version; it is not relabeled as a36-source
 graphical result. Browser/host/window code is unchanged in this source increment.
+
+BowlRoll is now website-only, superseding any historical RSS-mode descriptions.
+Planner's primary-source check found current official terms Article8(1)2 restrict
+mechanical collection without administrator permission, and no advertised feed
+grant was established. See https://bowlroll.net/about/rules . The application now
+schedules no BowlRoll metadata requests and rejects the historical endpoint.
+Ordinary user-controlled website browsing/search remains available. No alternative
+API/feed, HTML extraction or thumbnail reuse permission is inferred.

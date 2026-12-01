@@ -442,7 +442,7 @@ func _refresh() -> void:
 		disclosure.text += "\nScroll to the bottom for another batch, or use Load another batch."
 		disclosure.text += "\nQuery variations: " + (", ".join(online.variants) if not online.variants.is_empty() else "discovery feed")
 		if not online.tried.is_empty(): disclosure.text += "\nAPI queries sent: " + "; ".join(online.tried)
-		disclosure.text += "\nPoly Haven and BowlRoll match these variations against fetched metadata; BowlRoll covers recent feed entries only."
+		disclosure.text += "\nPoly Haven matches these variations against fetched metadata. BowlRoll is website-only; no automatic metadata collection."
 	else: disclosure.text = "Browsing lists filename extensions. GLB geometry preview is explicit and does not edit the project or start a converter. Source MDL compatibility is Unknown."
 	cancel_button.disabled = not (online.loading or local.loading or thumbnail.loading or model_fetch.loading)
 	activity.visible = (online.loading or model_fetch.loading or thumbnail.loading) if is_online else local.loading

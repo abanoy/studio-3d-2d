@@ -4,7 +4,7 @@ const FORMATS := ["All", "MMD", "SFM", "VRM", "GMod", "glTF", "FBX", "OBJ", "Ble
 const PROVIDERS := [
 	{"id":"polyhaven", "name":"Poly Haven", "mode":"API", "note":"Public model metadata; cached in memory for 10 minutes. File format and access stay Unknown without item evidence."},
 	{"id":"sketchfab", "name":"Sketchfab", "mode":"API", "note":"Public search API, 24 per request. Access may be blocked; no account or download API is used."},
-	{"id":"bowlroll", "name":"BowlRoll", "mode":"Feed", "note":"Japanese MikuMikuDance RSS feed only; recent entries, not a full-site search. May contain motions or other non-model files. Use website search for the full directory."},
+	{"id":"bowlroll", "name":"BowlRoll", "mode":"Website only", "note":"Japanese MMD distribution website. Current terms restrict automatic collection without administrator permission; no current published feed grant established. Browse/search on the website. Studio sends no automatic metadata or thumbnail requests."},
 	{"id":"steam_sfm", "name":"Steam Workshop (SFM)", "mode":"Website only", "note":"Official QueryFiles API needs a key. Open website search; no scraping, subscriptions or ownership assumptions."},
 	{"id":"steam_gmod", "name":"Steam Workshop (GMod)", "mode":"Website only", "note":"Official QueryFiles API needs a key. Access and retrieval depend on the app/item; check its source page."},
 	{"id":"sfmlab", "name":"SFMLab", "mode":"Website only", "note":"Terms restrict scraping; Anubis protection observed. Search in your browser. API catalogue access has not been established."},

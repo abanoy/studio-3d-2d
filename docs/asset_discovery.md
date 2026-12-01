@@ -1,10 +1,12 @@
 # Asset discovery browser
 
-Current continuation: `worker/asset-discovery-community-sources-20261201`, in
+Current continuation: `worker/asset-discovery-bowlroll-access-20261201`, in
 `D:/HAS/asset-browser/checkout-sites-20261201`, following the qualified portable
 browser increment `6857c78b`. The directory now has36 sources, including the20
 requested non-English homepages and three further researched indices/creator pages.
-Current headless checks pass core109/sites168/navigation37, plus actual public
+Current headless checks pass core111/sites168/navigation37/embedded40. BowlRoll
+is now website-only: current terms require administrator permission for automatic
+collection, and no published syndication grant was established. Prior actual public
 metadata100→200, English55/Japanese22 and in-flight cancellation. Native menu129
 and portable-browser18 retain their earlier explicit source scopes below.
 New browser profile/cache stays beside the checkout in ignored output; no new
@@ -687,3 +689,15 @@ cancellation released HTTP/loading. BowlRoll returned HTML rather than RSS and
 was reported unavailable; its entries are not counted as successful feed results.
 This is public metadata/one explicit thumbnail evidence, not new-source scraping,
 model download, verified file formats/rights or native model appearance.
+
+BowlRoll access correction supersedes the historical feed descriptions above.
+[Current official terms](https://bowlroll.net/about/rules), Article8 paragraph1
+item2, restrict mechanical data collection without administrator permission.
+Planner found no current published RSS grant on the official home/help/listing.
+BowlRoll is therefore **Website only**. Mixed searches and selecting BowlRoll
+send zero automatic metadata requests; the old endpoint is rejected before
+transport/HTTP creation. Source pages/search still open explicitly in the browser.
+No hidden alternative feed, HTML scraping or thumbnail hotlinking replaces it.
+Historical RSS parsing fixtures remain offline compatibility tests only; renewed
+RSS reachability alone must not automatically re-enable collection. Core111,
+sites168, navigation37 and embedded40 pass after this correction.

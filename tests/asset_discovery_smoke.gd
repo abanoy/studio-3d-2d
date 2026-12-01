@@ -127,6 +127,10 @@ func fake_transport(source: String, url: String, _token: int) -> Dictionary:
 	if request_mode == "malformed" and source == "sketchfab": return {"status":200, "body":"{broken".to_utf8_buffer()}
 	if request_mode == "timeout": return {"error":"Network timeout; provider unavailable."}
 	if request_mode == "throttled": return {"status":429, "headers":["Retry-After: 120"], "body":"Rate limit".to_utf8_buffer()}
+	if source == "khronos":
+		var rows: Array = []
+		for index in 120: rows.append({"name":"OriginalFixture%d" % index, "variants":{"glTF-Binary":"original.glb"}})
+		return {"status":200, "body":bytes(rows)}
 	if source == "polyhaven": return {"status":200, "body":bytes(poly_fixture())}
 	if source == "bowlroll": return {"status":200, "body":bowl_fixture()}
 	return {"status":200, "body":bytes(sketch_fixture(url))}
@@ -172,6 +176,8 @@ func _run() -> void:
 	browser = Browser.new(); browser.preferences_path = ""; margin.add_child(browser)
 	browser.online.transport = fake_transport
 	browser.page_opener = func(url): opened.append(url); return OK
+	# This metadata fixture never launches a real website, including in GPU runs.
+	browser.web_view.launcher = func(_host, _arguments): return -1
 	browser.local_file_selected.connect(func(path): used.append(path))
 	await settle()
 	check(browser.tabs.get_tab_title(0) == "Local" and browser.tabs.get_tab_title(1) == "Online", "separate Local/Online tabs")
@@ -276,7 +282,14 @@ func _run() -> void:
 	check(not browser.visible_rows.is_empty() and browser.visible_rows[0].title == "Hatsune Miku", "exact original title ranks ahead of expansions")
 	check(browser.disclosure.text.contains("初音ミク") and browser.disclosure.text.contains("API queries sent"), "expanded searches and actual API queries disclosed")
 	browser.website.select(3); browser.website.item_selected.emit(3); await wait_idle()
-	check(browser.visible_rows.size() == 25 and browser.online.rows[0].provider == "bowlroll", "website filter resets pagination to BowlRoll feed")
+	check(browser.visible_rows.is_empty() and not browser.online.has_more and Catalog.provider("bowlroll").mode == "Website only", "BowlRoll selection resets pagination without automatic collection")
+	var bowl_requests := 0
+	for request in requests:
+		if request.source == "bowlroll": bowl_requests += 1
+	check(bowl_requests == 0, "mixed discovery and BowlRoll selection send zero BowlRoll metadata requests")
+	var count_before := requests.size()
+	var blocked: Dictionary = await browser.online._request("bowlroll", Providers.BOWL_URL, browser.online._generation)
+	check(blocked.has("error") and requests.size() == count_before and not is_instance_valid(browser.online._http), "retired BowlRoll endpoint rejected before transport or HTTP creation")
 	browser.format_filter.select(Catalog.FORMATS.find("VRM")); browser.format_filter.item_selected.emit(browser.format_filter.selected); await wait_idle()
 	check(browser.visible_rows.is_empty(), "combined website and format filters can honestly return no listings")
 	browser.website.select(4); browser.website.item_selected.emit(4); await wait_idle()

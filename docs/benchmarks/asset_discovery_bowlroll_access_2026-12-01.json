@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-01",
+  "branch": "worker/asset-discovery-bowlroll-access-20261201",
+  "base": "7d59dbd00a801d43ab0d1da20866ffc94187ee79",
+  "reason": "Planner primary-source research: current terms Article8 paragraph1 item2 restrict automatic data collection without administrator permission. No currently advertised RSS grant found. Current historical URL returned HTML in prior live check.",
+  "primary_sources": [
+    "https://bowlroll.net/about/rules",
+    "https://bowlroll.net/",
+    "https://bowlroll.net/help/index",
+    "https://bowlroll.net/file/index"
+  ],
+  "implemented": [
+    "BowlRoll Website only label and visible disclosure",
+    "removed BowlRoll from mixed/selected automatic request scheduling",
+    "retired RSS endpoint removed from request allowlist",
+    "BowlRoll source explicitly rejected before HTTP/transport",
+    "ordinary explicit website browsing/search remains"
+  ],
+  "tests": {
+    "core": {
+      "browser_opens_intercepted": 3,
+      "checks": 111,
+      "display_driver": "headless",
+      "failures": [],
+      "requests": 22,
+      "scope": "Production UI, filesystem scan and metadata fixtures; rendered layout captures only when graphical. No live-provider or native-model appearance claim."
+    },
+    "sites": 168,
+    "navigation": 37,
+    "embedded": 40,
+    "BowlRoll_metadata_requests": 0
+  },
+  "fixture_correction": "Core previously counted BowlRoll as third fixture source; now supplies genuine original Khronos-array fixture so three-provider diversity remains asserted. Native website creation intercepted even in graphical metadata-fixture runs.",
+  "current_live_network_retry": false,
+  "scope": "Focused production controls and intercepted metadata transport; no new native/site availability claim. Prior source7130 live100to200 was supplied by three other sources, not BowlRoll.",
+  "new_shared_hooks": 0,
+  "source_sha256": {
+    "src/discovery/catalog.gd": "1f0929b2b21ac1db11c137e895bc40794693f396697b76faab898bab7b15d58a",
+    "src/discovery/service.gd": "c9e90c05fe464d6182e9f460315f480a9319867517a5e17c4728c6e350a1b8a9",
+    "src/discovery/browser.gd": "3fea79949bc750002d56b492457224789b372712a9704e9c57450481dc6e6133",
+    "tests/asset_discovery_smoke.gd": "4f529c4cbaba11a6507f8201838a8f76c853964ede774f1074062c8db88532a4"
+  },
+  "preserved_unstaged": [
+    "__pycache__/run.cpython-313.pyc",
+    "output/studio-engine.log"
+  ]
+}
