@@ -1,0 +1,443 @@
+{
+  "scope": "Review evidence only; no manifest refresh, test rerun, main edit or new Wind qualification. Does not approve app.gd or other mismatch paths.",
+  "base": "1e59f9fb446b63ce508fc41ca1192f91b8704a7c",
+  "delivered": "10abb5be56b717f1e91f7fbcbb04ac4e6212e714",
+  "frozen_full": "D:\\HAS\\main\\full-5c0b-20261201",
+  "all_six_guard_rows_exactly_base_1e59": true,
+  "all_six_current_frozen_full_exactly_delivered10abb": true,
+  "guard_manifests": {
+    "wind_review_port_files.json": {
+      "path": "D:\\HAS\\main\\full-5c0b-20261201\\tests\\wind_review_port_files.json",
+      "sha256": "84d612b70ebb904f93f6fffaf4b3c70aa3936ea778282d82af46c2653fac2439",
+      "rows": {
+        "src/discovery/browser.gd": {
+          "path": "src/discovery/browser.gd",
+          "category": "runtime",
+          "sha256": "41dd41028669060fd1cc682245bfc9687b2ccb5e730495b6deabc2a716cbc683",
+          "lf_sha256": "41dd41028669060fd1cc682245bfc9687b2ccb5e730495b6deabc2a716cbc683"
+        },
+        "src/discovery/catalog.gd": {
+          "path": "src/discovery/catalog.gd",
+          "category": "runtime",
+          "sha256": "0a6c2174e1adc694dee7d4777c9fb0c7201efdef4fd6b6fcea0f67bcb04ee2e8",
+          "lf_sha256": "0a6c2174e1adc694dee7d4777c9fb0c7201efdef4fd6b6fcea0f67bcb04ee2e8"
+        },
+        "src/discovery/local_preview.gd": {
+          "path": "src/discovery/local_preview.gd",
+          "category": "runtime",
+          "sha256": "21c789b7173765d3c2a4f5c3f60da5edf1506749c3307978f28f8586a9f96e89",
+          "lf_sha256": "21c789b7173765d3c2a4f5c3f60da5edf1506749c3307978f28f8586a9f96e89"
+        },
+        "src/discovery/providers.gd": {
+          "path": "src/discovery/providers.gd",
+          "category": "runtime",
+          "sha256": "021994ed3c151e220c7b670c9a3f39626c666ac58f74102cff46620b77cf3456",
+          "lf_sha256": "021994ed3c151e220c7b670c9a3f39626c666ac58f74102cff46620b77cf3456"
+        },
+        "src/discovery/service.gd": {
+          "path": "src/discovery/service.gd",
+          "category": "runtime",
+          "sha256": "0b24918a337632875f20d2aac64f5e7306c384c6ace15681226186ee60964985",
+          "lf_sha256": "0b24918a337632875f20d2aac64f5e7306c384c6ace15681226186ee60964985"
+        },
+        "src/discovery/thumbnail.gd": {
+          "path": "src/discovery/thumbnail.gd",
+          "category": "runtime",
+          "sha256": "e1571bc3daa8306f4e1872fd13e142dc9cae8a403adbeb4ec825c71a0b3df925",
+          "lf_sha256": "e1571bc3daa8306f4e1872fd13e142dc9cae8a403adbeb4ec825c71a0b3df925"
+        }
+      }
+    },
+    "helper_preview_port_files.json": {
+      "path": "D:\\HAS\\main\\full-5c0b-20261201\\tests\\helper_preview_port_files.json",
+      "sha256": "3083f47232050835729b2b2d2c9e989461a9a11f1501cc5c602c12b284f88ee7",
+      "rows": {
+        "src/discovery/browser.gd": {
+          "path": "src/discovery/browser.gd",
+          "category": "runtime",
+          "sha256": "41dd41028669060fd1cc682245bfc9687b2ccb5e730495b6deabc2a716cbc683",
+          "lf_sha256": "41dd41028669060fd1cc682245bfc9687b2ccb5e730495b6deabc2a716cbc683"
+        },
+        "src/discovery/catalog.gd": {
+          "path": "src/discovery/catalog.gd",
+          "category": "runtime",
+          "sha256": "0a6c2174e1adc694dee7d4777c9fb0c7201efdef4fd6b6fcea0f67bcb04ee2e8",
+          "lf_sha256": "0a6c2174e1adc694dee7d4777c9fb0c7201efdef4fd6b6fcea0f67bcb04ee2e8"
+        },
+        "src/discovery/local_preview.gd": {
+          "path": "src/discovery/local_preview.gd",
+          "category": "runtime",
+          "sha256": "21c789b7173765d3c2a4f5c3f60da5edf1506749c3307978f28f8586a9f96e89",
+          "lf_sha256": "21c789b7173765d3c2a4f5c3f60da5edf1506749c3307978f28f8586a9f96e89"
+        },
+        "src/discovery/providers.gd": {
+          "path": "src/discovery/providers.gd",
+          "category": "runtime",
+          "sha256": "021994ed3c151e220c7b670c9a3f39626c666ac58f74102cff46620b77cf3456",
+          "lf_sha256": "021994ed3c151e220c7b670c9a3f39626c666ac58f74102cff46620b77cf3456"
+        },
+        "src/discovery/service.gd": {
+          "path": "src/discovery/service.gd",
+          "category": "runtime",
+          "sha256": "0b24918a337632875f20d2aac64f5e7306c384c6ace15681226186ee60964985",
+          "lf_sha256": "0b24918a337632875f20d2aac64f5e7306c384c6ace15681226186ee60964985"
+        },
+        "src/discovery/thumbnail.gd": {
+          "path": "src/discovery/thumbnail.gd",
+          "category": "runtime",
+          "sha256": "e1571bc3daa8306f4e1872fd13e142dc9cae8a403adbeb4ec825c71a0b3df925",
+          "lf_sha256": "e1571bc3daa8306f4e1872fd13e142dc9cae8a403adbeb4ec825c71a0b3df925"
+        }
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "src/discovery/browser.gd",
+      "scope": "Right HSplit preview pane; single-select/double-open; explicit geometry/website controls; URL search/site switching/list-off; provider menu/details bounds; homepage and BowlRoll disclosures. No shared app/renderer edit.",
+      "guard_base_sha256": "41dd41028669060fd1cc682245bfc9687b2ccb5e730495b6deabc2a716cbc683",
+      "delivered_sha256": "3fea79949bc750002d56b492457224789b372712a9704e9c57450481dc6e6133",
+      "delivered_lf_sha256": "3fea79949bc750002d56b492457224789b372712a9704e9c57450481dc6e6133",
+      "frozen_full_exact": true,
+      "both_guard_bases_match_1e59": {
+        "wind_review_port_files.json": true,
+        "helper_preview_port_files.json": true
+      },
+      "unchanged_since_qualified_d698": false,
+      "change_spans": [
+        {
+          "commit": "d698219bc0c478b0cb72d7462da291e29e89e0d1",
+          "name": "preview",
+          "from": "1e59f9fb446b63ce508fc41ca1192f91b8704a7c",
+          "hunks": [
+            "@@ -4,0 +5 @@ signal source_page_opened(url: String)",
+            "@@ -66,0 +68,14 @@ var dismissed_notices := {}",
+            "@@ -73,0 +89,3 @@ func _ready() -> void:",
+            "@@ -74,0 +93 @@ func _ready() -> void:",
+            "@@ -118,0 +138,7 @@ func _ready() -> void:",
+            "@@ -122,2 +148,2 @@ func _ready() -> void:",
+            "@@ -130 +156 @@ func _ready() -> void:",
+            "@@ -136,5 +162,19 @@ func _ready() -> void:",
+            "@@ -162,0 +203 @@ func _ready() -> void:",
+            "@@ -235,0 +277 @@ func cancel() -> void:",
+            "@@ -238,0 +281 @@ func cancel() -> void:",
+            "@@ -329 +372 @@ func _refresh() -> void:",
+            "@@ -342 +385 @@ func _refresh() -> void:",
+            "@@ -349,2 +392,2 @@ func _refresh() -> void:",
+            "@@ -360,0 +404,7 @@ func _refresh() -> void:",
+            "@@ -364 +414,2 @@ func _refresh() -> void:",
+            "@@ -365,0 +417 @@ func _refresh() -> void:",
+            "@@ -387,3 +439,65 @@ func _update_thumbnail() -> void:",
+            "@@ -441,0 +556 @@ func _exit_tree() -> void:",
+            "@@ -444,0 +560 @@ func _exit_tree() -> void:"
+          ]
+        },
+        {
+          "commit": "cf556c13e9d315481157fc41d609b044c4e1fc8e",
+          "name": "navigation",
+          "from": "d698219bc0c478b0cb72d7462da291e29e89e0d1",
+          "hunks": [
+            "@@ -81,0 +82,2 @@ var kept_list: ItemList",
+            "@@ -105 +107 @@ func _ready() -> void:",
+            "@@ -112 +114 @@ func _ready() -> void:",
+            "@@ -122 +124,4 @@ func _ready() -> void:",
+            "@@ -128 +133 @@ func _ready() -> void:",
+            "@@ -132,0 +138,3 @@ func _ready() -> void:",
+            "@@ -139 +147 @@ func _ready() -> void:",
+            "@@ -254,0 +263 @@ func _tab_changed(index: int) -> void:",
+            "@@ -274 +283,42 @@ func run_search() -> void:",
+            "@@ -316 +366 @@ func _check_scroll_batch(generation: int) -> void:",
+            "@@ -353,0 +404 @@ func _refresh() -> void:",
+            "@@ -395 +446,2 @@ func _refresh() -> void:",
+            "@@ -425 +477 @@ func _refresh() -> void:",
+            "@@ -484,4 +536,2 @@ func _browse_website() -> void:"
+          ]
+        },
+        {
+          "commit": "fcfccdd480b96225f24d7740871be04fdf616066",
+          "name": "sites",
+          "from": "cf556c13e9d315481157fc41d609b044c4e1fc8e",
+          "hunks": [
+            "@@ -113,0 +114,3 @@ func _ready() -> void:",
+            "@@ -195,2 +198,3 @@ func _ready() -> void:",
+            "@@ -469,0 +474,2 @@ func _refresh() -> void:"
+          ]
+        },
+        {
+          "commit": "47e6ee1fac6cc98f00e4bb0752fe01547ea6886c",
+          "name": "BowlRoll",
+          "from": "7130afff281c574f44752ae29602d7dd1e776b8c",
+          "hunks": [
+            "@@ -445 +445 @@ func _refresh() -> void:"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/discovery/catalog.gd",
+      "scope": "Khronos plus website directory; verified source URL/provider/viewer mapping; pasted-query transfer and percent decoding; scoped shared-host guards; BowlRoll Website only; strict single-label BOOTH shops. No availability/license inference.",
+      "guard_base_sha256": "0a6c2174e1adc694dee7d4777c9fb0c7201efdef4fd6b6fcea0f67bcb04ee2e8",
+      "delivered_sha256": "aff587192b063edd2f0e08b93ff69f441284e81c72eb72113628286d3c24f33e",
+      "delivered_lf_sha256": "aff587192b063edd2f0e08b93ff69f441284e81c72eb72113628286d3c24f33e",
+      "frozen_full_exact": true,
+      "both_guard_bases_match_1e59": {
+        "wind_review_port_files.json": true,
+        "helper_preview_port_files.json": true
+      },
+      "unchanged_since_qualified_d698": false,
+      "change_spans": [
+        {
+          "commit": "d698219bc0c478b0cb72d7462da291e29e89e0d1",
+          "name": "preview",
+          "from": "1e59f9fb446b63ce508fc41ca1192f91b8704a7c",
+          "hunks": [
+            "@@ -12 +12,6 @@ const PROVIDERS := [",
+            "@@ -62,0 +68,5 @@ static func website_url(id: String, query: String) -> String:",
+            "@@ -66 +76,3 @@ static func safe_page(url: String) -> bool:",
+            "@@ -69,0 +82,7 @@ static func safe_page(url: String) -> bool:"
+          ]
+        },
+        {
+          "commit": "cf556c13e9d315481157fc41d609b044c4e1fc8e",
+          "name": "navigation",
+          "from": "d698219bc0c478b0cb72d7462da291e29e89e0d1",
+          "hunks": [
+            "@@ -57,0 +58,4 @@ static func website_url(id: String, query: String) -> String:",
+            "@@ -60 +64 @@ static func website_url(id: String, query: String) -> String:",
+            "@@ -65 +69 @@ static func website_url(id: String, query: String) -> String:",
+            "@@ -75,0 +80,3 @@ static func safe_page(url: String) -> bool:",
+            "@@ -81,0 +89,20 @@ static func safe_page(url: String) -> bool:"
+          ]
+        },
+        {
+          "commit": "fcfccdd480b96225f24d7740871be04fdf616066",
+          "name": "sites",
+          "from": "cf556c13e9d315481157fc41d609b044c4e1fc8e",
+          "hunks": [
+            "@@ -17 +17,21 @@ const PROVIDERS := [",
+            "@@ -62,0 +83,2 @@ static func website_url(id: String, query: String) -> String:",
+            "@@ -86,0 +109,10 @@ static func safe_page(url: String) -> bool:",
+            "@@ -100,0 +133,2 @@ static func page_provider(url: String) -> String:"
+          ]
+        },
+        {
+          "commit": "7130afff281c574f44752ae29602d7dd1e776b8c",
+          "name": "community",
+          "from": "fcfccdd480b96225f24d7740871be04fdf616066",
+          "hunks": [
+            "@@ -37 +37,4 @@ const PROVIDERS := [",
+            "@@ -115 +118,9 @@ static func _homepage_source_matches(source: Dictionary, url: String) -> bool:",
+            "@@ -123,0 +135,12 @@ static func looks_like_url(text: String) -> bool:",
+            "@@ -128 +151 @@ static func page_query(url: String) -> String:"
+          ]
+        },
+        {
+          "commit": "47e6ee1fac6cc98f00e4bb0752fe01547ea6886c",
+          "name": "BowlRoll",
+          "from": "7130afff281c574f44752ae29602d7dd1e776b8c",
+          "hunks": [
+            "@@ -7 +7 @@ const PROVIDERS := ["
+          ]
+        },
+        {
+          "commit": "10abb5be56b717f1e91f7fbcbb04ac4e6212e714",
+          "name": "BOOTH",
+          "from": "47e6ee1fac6cc98f00e4bb0752fe01547ea6886c",
+          "hunks": [
+            "@@ -107,0 +108 @@ static func safe_page(url: String) -> bool:",
+            "@@ -115,0 +117,7 @@ static func safe_page(url: String) -> bool:",
+            "@@ -155,0 +164 @@ static func page_provider(url: String) -> String:"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/discovery/local_preview.gd",
+      "scope": "Reuse bounded prepare_bytes and _content for inline GLB geometry while preserving local window preview. Geometry-only,8MiB cap and original sanitizer retained; camera look_at_from_position avoids unparented-camera error. No project import.",
+      "guard_base_sha256": "21c789b7173765d3c2a4f5c3f60da5edf1506749c3307978f28f8586a9f96e89",
+      "delivered_sha256": "6edd1cc505a0e7c9a4d3c5d6ce42f12b0e87fbc116863fc9f1bf93e716c67501",
+      "delivered_lf_sha256": "6edd1cc505a0e7c9a4d3c5d6ce42f12b0e87fbc116863fc9f1bf93e716c67501",
+      "frozen_full_exact": true,
+      "both_guard_bases_match_1e59": {
+        "wind_review_port_files.json": true,
+        "helper_preview_port_files.json": true
+      },
+      "unchanged_since_qualified_d698": true,
+      "change_spans": [
+        {
+          "commit": "d698219bc0c478b0cb72d7462da291e29e89e0d1",
+          "name": "preview",
+          "from": "1e59f9fb446b63ce508fc41ca1192f91b8704a7c",
+          "hunks": [
+            "@@ -13,0 +14,4 @@ static func prepare(path: String) -> Dictionary:",
+            "@@ -101 +105,15 @@ static func open(owner: Node, path: String) -> Dictionary:",
+            "@@ -118,4 +136,2 @@ static func open(owner: Node, path: String) -> Dictionary:",
+            "@@ -132 +148 @@ static func open(owner: Node, path: String) -> Dictionary:",
+            "@@ -134,3 +150,2 @@ static func open(owner: Node, path: String) -> Dictionary:"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/discovery/providers.gd",
+      "scope": "Bounded Khronos index parser and fixed model/source URLs; explicit declared binary variant only; larger valid Sketchfab thumbnail choice<=1024px. API access labels remain evidence-based; no authenticated download API.",
+      "guard_base_sha256": "021994ed3c151e220c7b670c9a3f39626c666ac58f74102cff46620b77cf3456",
+      "delivered_sha256": "b3cbc5df865d31c8af7baa45af31463f3fe7abffe8fe8dbc8f75fcb79496481b",
+      "delivered_lf_sha256": "b3cbc5df865d31c8af7baa45af31463f3fe7abffe8fe8dbc8f75fcb79496481b",
+      "frozen_full_exact": true,
+      "both_guard_bases_match_1e59": {
+        "wind_review_port_files.json": true,
+        "helper_preview_port_files.json": true
+      },
+      "unchanged_since_qualified_d698": true,
+      "change_spans": [
+        {
+          "commit": "d698219bc0c478b0cb72d7462da291e29e89e0d1",
+          "name": "preview",
+          "from": "1e59f9fb446b63ce508fc41ca1192f91b8704a7c",
+          "hunks": [
+            "@@ -6,0 +7,2 @@ const SKETCH_URL := \"https://api.sketchfab.com/v3/search?type=models&count=24\"",
+            "@@ -21,0 +24 @@ static func parse(source: String, body: PackedByteArray) -> Dictionary:",
+            "@@ -27,0 +31,20 @@ static func parse(source: String, body: PackedByteArray) -> Dictionary:",
+            "@@ -64,0 +88 @@ static func _sketch(data: Dictionary) -> Dictionary:",
+            "@@ -66,2 +90,2 @@ static func _sketch(data: Dictionary) -> Dictionary:"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/discovery/service.gd",
+      "scope": "Add fixed Khronos metadata endpoint to bounded batch scheduler; subsequently remove BowlRoll scheduling/endpoint permission and reject BowlRoll before HTTP/transport. Existing cancellation/limits remain.",
+      "guard_base_sha256": "0b24918a337632875f20d2aac64f5e7306c384c6ace15681226186ee60964985",
+      "delivered_sha256": "c9e90c05fe464d6182e9f460315f480a9319867517a5e17c4728c6e350a1b8a9",
+      "delivered_lf_sha256": "c9e90c05fe464d6182e9f460315f480a9319867517a5e17c4728c6e350a1b8a9",
+      "frozen_full_exact": true,
+      "both_guard_bases_match_1e59": {
+        "wind_review_port_files.json": true,
+        "helper_preview_port_files.json": true
+      },
+      "unchanged_since_qualified_d698": false,
+      "change_spans": [
+        {
+          "commit": "d698219bc0c478b0cb72d7462da291e29e89e0d1",
+          "name": "preview",
+          "from": "1e59f9fb446b63ce508fc41ca1192f91b8704a7c",
+          "hunks": [
+            "@@ -83 +83 @@ func fetch_more() -> void:",
+            "@@ -160,0 +161 @@ func _load(source: String, token: int) -> void:",
+            "@@ -212 +213 @@ func _request(source: String, url: String, token: int) -> Dictionary:"
+          ]
+        },
+        {
+          "commit": "47e6ee1fac6cc98f00e4bb0752fe01547ea6886c",
+          "name": "BowlRoll",
+          "from": "7130afff281c574f44752ae29602d7dd1e776b8c",
+          "hunks": [
+            "@@ -83 +83 @@ func fetch_more() -> void:",
+            "@@ -160,2 +160,4 @@ func _load(source: String, token: int) -> void:",
+            "@@ -213 +215,2 @@ func _request(source: String, url: String, token: int) -> Dictionary:"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/discovery/thumbnail.gd",
+      "scope": "Exact Khronos screenshot URL allowance; aspect-preserving<=768px preview instead of96px square. Existing1MiB body/1024px header/dimension/type guards retained.",
+      "guard_base_sha256": "e1571bc3daa8306f4e1872fd13e142dc9cae8a403adbeb4ec825c71a0b3df925",
+      "delivered_sha256": "fcf5bdb159a4b53dce622ba2a5b13660b140eaf071df8ec54885c672ccc85f91",
+      "delivered_lf_sha256": "fcf5bdb159a4b53dce622ba2a5b13660b140eaf071df8ec54885c672ccc85f91",
+      "frozen_full_exact": true,
+      "both_guard_bases_match_1e59": {
+        "wind_review_port_files.json": true,
+        "helper_preview_port_files.json": true
+      },
+      "unchanged_since_qualified_d698": true,
+      "change_spans": [
+        {
+          "commit": "d698219bc0c478b0cb72d7462da291e29e89e0d1",
+          "name": "preview",
+          "from": "1e59f9fb446b63ce508fc41ca1192f91b8704a7c",
+          "hunks": [
+            "@@ -20,0 +21,2 @@ static func safe_url(url: String) -> bool:",
+            "@@ -56 +58,2 @@ static func decode(body: PackedByteArray) -> Dictionary:"
+          ]
+        }
+      ]
+    }
+  ],
+  "qualified_milestones": [
+    {
+      "name": "preview",
+      "commit": "d698219bc0c478b0cb72d7462da291e29e89e0d1"
+    },
+    {
+      "name": "navigation",
+      "commit": "cf556c13e9d315481157fc41d609b044c4e1fc8e"
+    },
+    {
+      "name": "sites",
+      "commit": "fcfccdd480b96225f24d7740871be04fdf616066"
+    },
+    {
+      "name": "community",
+      "commit": "7130afff281c574f44752ae29602d7dd1e776b8c"
+    },
+    {
+      "name": "BowlRoll",
+      "commit": "47e6ee1fac6cc98f00e4bb0752fe01547ea6886c"
+    },
+    {
+      "name": "BOOTH",
+      "commit": "10abb5be56b717f1e91f7fbcbb04ac4e6212e714"
+    }
+  ],
+  "retained_evidence": [
+    {
+      "commit": "d698219b",
+      "record": "docs/benchmarks/asset_discovery_preview_webview_2026-11-30.json",
+      "coverage": "CPU109browser/33preview/136additions; actual private native37model-image/46browser/13Play; original local HTML plus explicitly requested public model/viewer/image. Current local_preview/providers/thumbnail exactd698. Historical SFMLab success not current availability."
+    },
+    {
+      "commit": "cf556c13",
+      "record": "docs/benchmarks/asset_discovery_navigation_2026-12-01.json",
+      "coverage": "37CPU navigation;28private native Search/site-switch/popup visibility; startup empty-argument failure fixed. Actual PolyHaven search loaded; SFMLab query showed Anubis, not search success."
+    },
+    {
+      "commit": "fcfccdd4/c56a687a",
+      "record": "docs/benchmarks/asset_discovery_sites_2026-12-01.json",
+      "coverage": "129CPU and129private Windows menu/controls for33sources; initial menu height failures retained/fixed. Not a36-source native pass."
+    },
+    {
+      "commit": "4436c799/6857c78b",
+      "record": "docs/benchmarks/asset_discovery_portable_2026-12-01.json",
+      "coverage": "32runtime paths;18actual private default-host/D-profile pixels/pointer/reopen. Capture readiness failure retained/fixed. Production changes in embedded_web/new runtime_paths, not these six files."
+    },
+    {
+      "commit": "7130afff/7d59dbd0",
+      "record": "docs/benchmarks/asset_discovery_community_sources_2026-12-01.json",
+      "coverage": "168CPU sites/real preference reopen;109core/37navigation; actual live100to200unique,EN55/JA22/MMD8,thumbnail/cancel11.27s. BowlRoll returned HTML; zero successful feed entries."
+    },
+    {
+      "commit": "47e6ee1f",
+      "record": "docs/benchmarks/asset_discovery_bowlroll_access_2026-12-01.json",
+      "coverage": "111core/168sites/37navigation/40embedded; zero BowlRoll scheduling/transport and rejected legacy endpoint. Original generated Khronos fixture retains three-provider diversity."
+    },
+    {
+      "commit": "10abb5be",
+      "record": "docs/benchmarks/asset_discovery_booth_links_2026-12-01.json",
+      "coverage": "67navigation/168sites; actual pasted shop selection/Use control/Unknown bookmark via authenticated fixture; strict authority boundaries; no live shop/API/download claim."
+    }
+  ],
+  "review_patch": {
+    "path": "D:\\HAS\\asset-browser\\checkout-sites-20261201\\output\\discovery-port-provenance\\base1e59-to10abb-six-files.patch",
+    "sha256": "1e430ed73ddb4308a36a5cff01936d55519b8f26f85b740819c74f41529f9ffb",
+    "bytes": 59399
+  },
+  "new_dependencies": [
+    "src/discovery/embedded_web.gd",
+    "src/discovery/model_preview_fetch.gd",
+    "src/discovery/web_runtime_paths.gd",
+    "tools/discovery_webview_host.cpp"
+  ],
+  "boundary": "Optional discovery UI; network/profile/preview actions require explicit opening/opt-in. No edits to shared app/renderer/model/source_import/world files in these increments."
+}

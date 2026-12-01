@@ -9181,3 +9181,19 @@ pasted-source selection, Use this page control and exact Unknown bookmark, no
 shop metadata/result fabrication. Model retrieval remains explicit. Existing
 2runtime files preserved unstaged. Research notes retain3additional Japanese
 homepages as leads, not additional integrated providers or invented APIs.
+
+## 2026-12-01 — Requested discovery port provenance handoff
+
+Planner requested CPU-only provenance for six discovery mismatches while primary
+reviews Wind/helper guards. No runtime/test/GPU/manifest changes. Exact public
+base1e59/d698/cf Git objects fetched into independent D Git for comparison.
+Both frozen5c0b guard manifests' six expected discovery rows exactly match1e59
+Git blobs. All six frozenFull files match delivered10abb; local_preview/providers/
+thumbnail are unchanged since qualifiedd698. Compact Markdown/JSON records link
+every changed hunk to qualified commits and retained focused/native/live scopes,
+including47e BowlRoll Website only and10abb strict BOOTH shop recognition.
+Complete scoped six-file patch retained under own ignored D output,59399B,
+sha1e430ed73ddb4308a36a5cff01936d55519b8f26f85b740819c74f41529f9ffb.
+No blanket guard refresh/approval for app.gd or other paths is implied. Main owns
+those separate reviews; actual prior Full remains failed. Runtime source10abb
+and original two runtime modifications preserved.
