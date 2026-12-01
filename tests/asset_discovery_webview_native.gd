@@ -45,14 +45,17 @@ func click(control: Control) -> void:
 	await settle()
 
 func capture(name: String) -> void:
-	browser.web_view.send("capture\t" + name + ".png")
-	var path := folder.path_join(name + ".png")
+	var portable := OS.get_environment("HYBRID_WEBVIEW_PORTABLE_ONLY") == "1"
+	var capture_name := name + ("-%d" % OS.get_process_id() if portable else "") + ".png"
+	browser.web_view.send("capture\t" + capture_name)
+	var path := ProjectSettings.globalize_path("res://output").path_join(capture_name) if portable else folder.path_join(capture_name)
 	var end := Time.get_ticks_msec() + 5000
 	while not FileAccess.file_exists(path) and Time.get_ticks_msec() < end: await process_frame
 	await create_timer(0.15).timeout
 	var image := Image.new()
 	check(image.load(path) == OK, "real WebView2 capture " + name)
 	if not image.is_empty():
+		if portable: image.save_png(folder.path_join(name + ".png"))
 		check(image.get_width() > 250 and image.get_height() >= 150, "native website has usable pixel area " + name)
 		var transform: Transform2D = browser.web_view.surface.get_viewport().get_screen_transform() * browser.web_view.surface.get_global_transform_with_canvas()
 		var physical_size: Vector2 = browser.web_view.surface.size * transform.get_scale()
@@ -82,7 +85,8 @@ func run() -> void:
 	var margin := MarginContainer.new(); margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); root.add_child(margin)
 	browser = Browser.new(); browser.preferences_path = ""; margin.add_child(browser); await settle()
 	browser.tabs.current_tab = 1; browser.website.select(browser._site_ids.find("sfmlab")); browser.network.button_pressed = true; await settle()
-	var view = browser.web_view; view.test_origin = origin; view.profile_override = folder.path_join("profile")
+	var view = browser.web_view; view.test_origin = origin
+	if OS.get_environment("HYBRID_WEBVIEW_PORTABLE_ONLY") != "1": view.profile_override = folder.path_join("profile")
 	view.page_used.connect(func(url, title): used.append([url, title]))
 	check(not view.running, "no browser before explicit open")
 	check(view.open_url(origin + "/"), "start real installed WebView2 host")
@@ -93,6 +97,8 @@ func run() -> void:
 	if not loaded: await finish(); return
 	check(view.current_title == "Original catalogue", "native document title returned")
 	await capture("neon-catalogue")
+	if OS.get_environment("HYBRID_WEBVIEW_PORTABLE_ONLY") == "1":
+		await portable_reopen(view); return
 	if OS.get_environment("HYBRID_WEBVIEW_NAVIGATION_ONLY") == "1":
 		await navigation_popups(view); return
 	if OS.get_environment("HYBRID_WEBVIEW_VIEWER_ONLY") == "1":
@@ -264,6 +270,27 @@ func navigation_popups(view) -> void:
 	var deadline := Time.get_ticks_msec() + 5000
 	while OS.is_process_running(pid) and Time.get_ticks_msec() < deadline: await process_frame
 	check(not OS.is_process_running(pid) and not view.running, "network opt-out closes native website after navigation")
+	await finish()
+
+func portable_reopen(view) -> void:
+	var profile := ProjectSettings.globalize_path("res://output/discovery-web-profile")
+	observations.profile = profile
+	observations.host_configuration = OS.get_environment("HYBRID_WEBVIEW_HOST")
+	check(DirAccess.dir_exists_absolute(profile), "default profile created under current project output")
+	check(view.profile_override.is_empty() and OS.get_environment("HYBRID_WEBVIEW_PROFILE").is_empty(), "no profile override masks production default")
+	check(OS.get_environment("HYBRID_WEBVIEW_HOST").is_empty(), "prepared runtime starts without a host environment override")
+	check(not DirAccess.get_directories_at(profile).is_empty(), "real WebView2 populated project-local profile")
+	check(native_click(view), "default-path host accepts private native pointer")
+	check(await wait_page(origin + "/model"), "default-path browser follows original model link")
+	var old_pid: int = view.process_id
+	view.close()
+	var end := Time.get_ticks_msec() + 5000
+	while OS.is_process_running(old_pid) and Time.get_ticks_msec() < end: await process_frame
+	check(not OS.is_process_running(old_pid), "first real host exits before profile reopen")
+	check(view.open_url(origin + "/"), "closed project-local browser reopens without setup")
+	browser._schedule_refresh()
+	check(await wait_page(origin + "/"), "same project-local profile reloads real original page")
+	check(view.current_title == "Original catalogue", "reopened native document returns title")
 	await finish()
 
 func finish() -> void:

@@ -423,7 +423,9 @@ pass `--compiler` or set `HYBRID_CLANG`. This is a standard Godot build with no
 are not committed. Runtime distribution must include the host, Microsoft loader
 and its license; `HYBRID_WEBVIEW_HOST` can point to that host beside the loader.
 Without preparation, a useful error leaves the default-browser action working.
-The separate profile is `user://discovery-web-profile`; it does not reuse the
+The separate profile now defaults to this checkout's ignored
+`output/discovery-web-profile` (earlier builds used `user://discovery-web-profile`);
+it does not reuse the
 owner's Edge/Chrome profile. Normal site cookies/login sessions and browser cache
 may persist there. Website viewers fetch their own ordinary web resources;
 blocking file downloads does not turn off a website's image/WebGL resource loads.
@@ -572,8 +574,9 @@ python -B tests/verify_asset_discovery.py --navigation
 ```
 
 The native runner selects that separate host automatically for navigation-only
-checks. For an interactive demo, set `HYBRID_WEBVIEW_HOST` to its full
-`has_webview_host.exe` path before launching the existing demo. No running
+checks. Production now also discovers a complete prepared `output/webview2-navigation`
+host when the normal `output/webview2-sdk` host/loader pair is absent. An explicit
+`HYBRID_WEBVIEW_HOST` still selects a full `has_webview_host.exe` path. No running
 application, previous host, loader, original project or installed tool is replaced.
 
 Actual follow-up CPU checks pass: navigation37, existing embedded40, browser109,
@@ -623,3 +626,26 @@ No new shared Studio hook or native host change is required. The subsequent
 private Windows site-menu run passed129 checks (session24389), including actual
 menu bounds in three themes; job/desktop closed without owner focus. This uses
 a host fixture and does not qualify live homepage access.
+
+### Portable browser data and prepared runtime
+
+The browser profile now stays in `output/discovery-web-profile` beside this
+checkout. On the verified D: workspace, new browser cookies/cache therefore stay
+on D:. Existing C: profiles are preserved and are not silently copied. To choose
+another writable directory, set `HYBRID_WEBVIEW_PROFILE` to its absolute path;
+the existing per-view `profile_override` takes priority for isolated tests.
+Malformed paths, existing files and unavailable profile directories fail visibly
+before starting a browser or local listener. Read-only checkouts need an explicit
+writable profile directory. The profile is private runtime data, excluded from Git.
+
+Host discovery checks the standard prepared `output/webview2-sdk` pair, then the
+qualified `output/webview2-navigation` pair. A configured host is respected and
+never silently replaced if missing. Discovery neither downloads nor installs it.
+
+Focused command: `python -B tests/verify_asset_discovery.py --runtime`.
+The32 checks use real directories and failure cases with intercepted process
+launches. Separate native qualification is `python -B tests/verify_discovery_webview_native.py --portable-only`:
+it clears host/profile overrides, uses original local HTML and checks actual
+WebView2 startup, pixels, pointer navigation and close/reopen. It requires the
+coordinated private graphics slot and an already prepared host; no live provider
+retrieval is involved.

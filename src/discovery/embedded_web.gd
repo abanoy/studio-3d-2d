@@ -3,6 +3,7 @@ extends VBoxContainer
 signal page_used(url: String, title: String)
 signal closed
 const Catalog = preload("res://src/discovery/catalog.gd")
+const RuntimePaths = preload("res://src/discovery/web_runtime_paths.gd")
 var current_url := ""
 var current_title := ""
 var message := ""
@@ -64,24 +65,23 @@ func open_url(url: String) -> bool:
 		visible = true; _queue_navigation(url); return true
 	if DisplayServer.get_name() != "Windows" and not launcher.is_valid():
 		message = "Embedded websites require Windows and WebView2. Open the source in your default browser."; return false
-	var host := OS.get_environment("HYBRID_WEBVIEW_HOST")
-	if host.is_empty(): host = ProjectSettings.globalize_path("res://output/webview2-sdk/has_webview_host.exe")
-	var loader := host.get_base_dir().path_join("WebView2Loader.dll")
-	if not launcher.is_valid() and (not FileAccess.file_exists(host) or not FileAccess.file_exists(loader)):
-		message = "Embedded website support has not been prepared. Run tools/build_discovery_webview.py, or open the source in your default browser."; return false
+	var root := ProjectSettings.globalize_path("res://")
+	var runtime := RuntimePaths.resolve_host(OS.get_environment("HYBRID_WEBVIEW_HOST"), root, not launcher.is_valid())
+	if not runtime.error.is_empty(): message = runtime.error; return false
+	var profile := RuntimePaths.prepare_profile(profile_override, OS.get_environment("HYBRID_WEBVIEW_PROFILE"), root)
+	if not profile.error.is_empty(): message = profile.error; return false
 	if _server.listen(0, "127.0.0.1") != OK:
 		message = "Could not create the local browser connection."; return false
 	_token = Crypto.new().generate_random_bytes(32).hex_encode()
-	var profile := profile_override if not profile_override.is_empty() else ProjectSettings.globalize_path("user://discovery-web-profile")
 	var window_id := native_window_id()
 	var handle := DisplayServer.window_get_native_handle(DisplayServer.WINDOW_HANDLE, window_id)
 	# Wait for the handshake before navigating so rapid site changes during startup
 	# visit only the most recent requested destination.
 	# Godot/Windows can omit an empty process argument; use a nonempty marker so
 	# optional fixture/runtime arguments cannot shift into the initial URL slot.
-	var arguments := PackedStringArray([str(handle), str(OS.get_process_id()), str(_server.get_local_port()), _token, loader, profile, "about:blank"])
+	var arguments := PackedStringArray([str(handle), str(OS.get_process_id()), str(_server.get_local_port()), _token, runtime.loader, profile.path, "about:blank"])
 	if not test_origin.is_empty(): arguments.append(test_origin)
-	process_id = launcher.call(host, arguments) if launcher.is_valid() else OS.create_process(host, arguments, false)
+	process_id = launcher.call(runtime.host, arguments) if launcher.is_valid() else OS.create_process(runtime.host, arguments, false)
 	if process_id < 0:
 		_server.stop(); message = "The embedded browser could not start. Open the source in your default browser."; return false
 	running = true; visible = true; browser_ready = false; loading = true

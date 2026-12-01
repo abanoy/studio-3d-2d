@@ -56,11 +56,14 @@ def main():
     parser.add_argument("--live", action="store_true")
     parser.add_argument("--viewer-only", action="store_true", help="Only the original-page startup and public viewer Play/render check")
     parser.add_argument("--navigation-only", action="store_true", help="Only popup visibility and website Search/navigation follow-up")
+    parser.add_argument("--portable-only", action="store_true", help="Prepared-host auto-discovery and project-local profile cold start/reopen, original local HTML only")
     args = parser.parse_args()
     if args.viewer_only and not args.live:
         parser.error("--viewer-only requires explicit --live")
-    if args.viewer_only and args.navigation_only:
+    if sum([args.viewer_only, args.navigation_only, args.portable_only]) > 1:
         parser.error("Choose one focused scope")
+    if args.portable_only and args.live:
+        parser.error("Portable scope uses original local content only")
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Pages)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     env = os.environ.copy()
@@ -68,6 +71,10 @@ def main():
     env["HYBRID_WEBVIEW_LIVE"] = "1" if args.live else "0"
     env["HYBRID_WEBVIEW_VIEWER_ONLY"] = "1" if args.viewer_only else "0"
     env["HYBRID_WEBVIEW_NAVIGATION_ONLY"] = "1" if args.navigation_only else "0"
+    env["HYBRID_WEBVIEW_PORTABLE_ONLY"] = "1" if args.portable_only else "0"
+    if args.portable_only:
+        env.pop("HYBRID_WEBVIEW_HOST", None)
+        env.pop("HYBRID_WEBVIEW_PROFILE", None)
     if args.navigation_only:
         env["HYBRID_WEBVIEW_HOST"] = str(ROOT / "output/webview2-navigation/has_webview_host.exe")
     env["HYBRID_WEBVIEW_TEST_PYTHON"] = sys.executable

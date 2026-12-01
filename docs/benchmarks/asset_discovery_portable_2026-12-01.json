@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-01",
+  "branch": "worker/asset-discovery-portable-20261201",
+  "base": "c56a687aba4aa859b7c309fd284864b8a9a9bcd6",
+  "workspace": "D:/HAS/asset-browser/checkout-sites-20261201",
+  "implemented": [
+    "prepared runtime host/loader pair discovery including navigation build",
+    "checkout-local default WebView profile; explicit absolute path overrides",
+    "profile failure before local listener or child launch"
+  ],
+  "cpu": {
+    "runtime": {
+      "checks": 32,
+      "display_driver": "headless",
+      "failures": [],
+      "scope": "Production runtime/profile resolution and real filesystem failure/reopen controls with intercepted process launch; no native rendering, network or executable fixture execution."
+    },
+    "embedded": 40,
+    "navigation": 37,
+    "sites": 129
+  },
+  "initial_failures": [
+    "fixture Variant inference parse error fixed with explicit String",
+    "expected unavailable parent originally emitted Godot mkdir ERROR; now detected before mkdir"
+  ],
+  "native_status": "Prepared --portable-only original-local-HTML check, awaiting assigned graphics slot; no pass yet",
+  "no_model_download_or_install": true,
+  "new_shared_hooks": 0,
+  "source_sha256": {
+    "src/discovery/embedded_web.gd": "04217806be41d7e29cbf557af2201fdfd7052872c5a981eee11cd55649a01065",
+    "src/discovery/web_runtime_paths.gd": "a26a7a219236cb17b709e6fe11491a14a0fd55e0d5487c1f159f5a605c5599c5",
+    "tests/asset_discovery_runtime.gd": "9fdc9a400423e3601b94685bd09b71098263158853a337527a4f097c5b0f334f",
+    "tests/asset_discovery_webview_native.gd": "ff762284b5dfcd2f5cfe19b32c025d56c8a10be3614305331c5a361b9c4aa804",
+    "tests/verify_asset_discovery.py": "6e602837a6b71154329e3d99fe60cefccff7caf40137f228c0101957701b8e0f",
+    "tests/verify_discovery_webview_native.py": "38f82ff0e5c2abb5eb54b9bcf9b045d9d80f08026adedf0789f22b582195b0b1"
+  },
+  "preserved_unstaged": [
+    "__pycache__/run.cpython-313.pyc",
+    "output/studio-engine.log"
+  ]
+}

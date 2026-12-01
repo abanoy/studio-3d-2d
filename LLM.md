@@ -9072,3 +9072,29 @@ Japanese sizu creator distributions, Japanese model index, Jinxxy/VRCMods) and
 unqualified Korean/Chinese leads. Vket Store is closed per HIKKY, so not added.
 Do not infer rights/compatibility or API search from a homepage. Existing tracked
 runtime pyc/log modifications remain unstaged and preserved.
+
+## 2026-12-01 — D-local website runtime/profile continuation
+
+Continuous goal confirmed active through native get_goal. Work stays in existing
+D:/HAS/asset-browser/checkout-sites-20261201; own follow-up branch
+worker/asset-discovery-portable-20261201 preserves qualified sites headc56a687a.
+No shared app/integration source edits. Actual portability gaps corrected:
+embedded browser defaults its private profile to checkout/output rather than
+C: user://, and detects the already prepared navigation host when standard SDK
+host/loader is absent. Explicit host/profile and test overrides remain supported.
+No C: profile/session is copied, no model/tool download/install introduced.
+
+Source built before tests.32 runtime/profile controls pass: actual filesystem,
+host/loader absence/priority, invalid paths, unavailable parent, reopen, child
+arguments and no process/listener after failure. Initial fixture type parse error
+and underlying Godot mkdir error on a file parent were fixed; parent files are
+now rejected visibly before mkdir. Existing embedded40/navigation37/sites129 pass.
+Prepared --portable-only native original-HTML cold-start/reopen check is queued
+with primary; no native pass claimed yet. Existing2 runtime modifications preserved.
+
+Internet research routed to owner-authorized Planner. Aplaybox ordinary browser
+access hit an explicit approval denial; retain homepage fallback, do not retry
+alternate transports or invent search/API/thumbnail permission. Planner verified
+Korean MMD 백서 as a curated source-link index and Chinese MMD-YBK as a reference
+wiki; neither is a file host or verified metadata API. No new sources from that
+research have been added in this portability increment.
