@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-01",
+  "branch": "worker/asset-discovery-sites-20261201",
+  "base": "cf556c13e9d315481157fc41d609b044c4e1fc8e",
+  "providers_before": 13,
+  "providers_added": 20,
+  "providers_total": 33,
+  "new_provider_mode": "Website only; exact homepage fallback; no API/catalogue claim",
+  "cpu": {
+    "sites": {
+      "checks": 129,
+      "display_driver": "headless",
+      "failures": [],
+      "metadata_requests": 0,
+      "providers_added": 20,
+      "scope": "Production33-site directory/controls with authenticated native-host fixture, all20 exact homepage routes, permalink/Unknown labels, preference I/O and three theme layouts. No live website availability or native-render claim."
+    },
+    "navigation": 37,
+    "embedded": 40,
+    "browser": 109,
+    "preview_browser": 33
+  },
+  "initial_failure": {
+    "checks": 126,
+    "failed": [
+      "menu height neon954",
+      "menu height light840",
+      "menu height dark840"
+    ],
+    "cause": "Godot4.6 rejects max_size(0,480) when min_width>0; fixed max_size(960,480); all original height assertions pass"
+  },
+  "native_status": "Queued; primary acceptance owns graphics. No new native or live homepage render qualification. Prior cf556c13 native28 historical only.",
+  "new_shared_hooks": 0,
+  "model_files_downloaded": 0,
+  "source_sha256": {
+    "src/discovery/catalog.gd": "b42f8992ce347688ec5f3990178b435207b357cb9545576cb5acde9b9b4a2341",
+    "src/discovery/browser.gd": "ec95ce566c4a5788ef3a732166f9df6cfc9715386496087ecd11dc873f957227",
+    "tests/asset_discovery_sites.gd": "a56d1bac8159e16bd1cf068f74e78cff5cc8eed48155e0bf94302e1f04ff4ecb",
+    "tests/verify_asset_discovery.py": "66379ba05153f3aede0e076d8cbccd4221e376cd9165d424c173a24d4d88e564"
+  },
+  "preserved_unstaged": [
+    "__pycache__/run.cpython-313.pyc",
+    "output/studio-engine.log"
+  ]
+}

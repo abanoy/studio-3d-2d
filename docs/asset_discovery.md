@@ -607,3 +607,17 @@ verification stays with the user. Historical November 30 native passes remain
 separate. Runtime-modified tracked log/bytecode files found at task start remain
 untouched and excluded from the commit. Current evidence is recorded in
 `docs/benchmarks/asset_discovery_navigation_2026-12-01.json`.
+
+### December1 expanded website directory
+
+The website selector now includes the20 requested non-English sources, including
+Aplaybox/模之屋, for33 total. Each addition opens its documented homepage in the
+right browser pane; no invented site-search URL or scraped model cards. Pasted
+Aplaybox model pages and Use this page are recognized with Unknown access. The
+long menu and provider details scroll. Source notes disclose indices, mixed-asset
+catalogues, creator restrictions and geospatial-only scope.
+
+See [the complete source directory and further character-model scouting](asset_discovery_sources_2026-12-01.md).
+Focused headless controls pass129sites/37navigation/40embedded/109browser/33preview.
+No new shared Studio hook or native host change is required. Current graphical
+verification is separate from these CPU checks.

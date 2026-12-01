@@ -9046,3 +9046,25 @@ Navigation37 and embedded40 CPU controls pass after the startup fix. Failure and
 success archives/receipts are preserved; original tracked runtime log/pyc remain
 unstaged. Documentation/evidence now distinguish actual native routing/menu
 verification from site-specific access. No new shared Studio hooks or main edits.
+
+## 2026-12-01 — Requested non-English website directory
+
+Own branch worker/asset-discovery-sites-20261201 from qualified cf556c13 adds20
+requested sources to existing13, all honest homepage-only fallbacks. Aplaybox
+permalinks/Use this page accepted with Unknown access; saved provider IDs, offline
+guards and original provider order preserved. Only explicit source hosts/aliases
+accepted, with path scopes on shared wiki/ministry hosts. Provider notes describe
+indices, format uncertainty and creator MMD-only restrictions. No metadata adapter,
+model fetch, login bypass, shared Studio hook or native host change introduced.
+
+Expanded menus/provider details scroll. Initial three headless menu height failures
+954/840/840 revealed Godot4.6 discards max_size when width0 is below its minimum.
+Both-axis960x480 fixes actual original height assertions; no relaxed final check.
+Focused headless results:129sites/37navigation/40embedded/109browser/33preview pass.
+Native menu qualification queued while primary acceptance owns private GPU.
+
+Source directory documents further primary-page research (Chinese MMD-YBK,
+Japanese sizu creator distributions, Japanese model index, Jinxxy/VRCMods) and
+unqualified Korean/Chinese leads. Vket Store is closed per HIKKY, so not added.
+Do not infer rights/compatibility or API search from a homepage. Existing tracked
+runtime pyc/log modifications remain unstaged and preserved.

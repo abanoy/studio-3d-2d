@@ -14,7 +14,27 @@ const PROVIDERS := [
 	{"id":"niconico", "name":"Niconi 3D / ニコニ立体", "mode":"Website only", "note":"Japanese model/MMD community. Search on the source website; current access and API availability are unverified. No scraping or login bypass."},
 	{"id":"deviantart", "name":"DeviantArt", "mode":"Website only", "note":"MMD creators also distribute models here. Results may be artwork or external links; download/access/format Unknown until checked. API authentication is not configured."},
 	{"id":"kenney", "name":"Kenney assets", "mode":"Website only", "note":"Creator-published themed asset packs, including 3D. Browse the source catalogue; no verified individual-model API or automatic pack extraction."},
-	{"id":"opengameart", "name":"OpenGameArt", "mode":"Website only", "note":"Community art catalogue including 3D. Search can also return 2D/audio; check the item license, format and supplied files. No catalogue API configured."}
+	{"id":"opengameart", "name":"OpenGameArt", "mode":"Website only", "note":"Community art catalogue including 3D. Search can also return 2D/audio; check the item license, format and supplied files. No catalogue API configured."},
+	{"id":"aplaybox", "name":"Aplaybox / 模之屋", "mode":"Website only", "home":"https://www.aplaybox.com/", "aliases":["aplaybox.com"], "note":"Chinese character/model community, including MMD. Homepage only; search on the website. Some items are preview-only or have creator-specific requirements. Format and access stay Unknown without item evidence."},
+	{"id":"vpvp", "name":"VPVP wiki", "mode":"Website only", "home":"https://w.atwiki.jp/vpvpwiki/", "path_scope":true, "note":"Japanese MMD model index linking to creators and distribution pages. Homepage only; not a file host. Follow each creator's current source and terms."},
+	{"id":"misanyan", "name":"みつけたねいろ", "mode":"Website only", "home":"https://3d-arts.misanyan.jp/", "note":"Japanese MMD creator/model discovery directory. Homepage only; automated access may be blocked. Index entries do not establish download availability."},
+	{"id":"hololive_mmd", "name":"Hololive MMD", "mode":"Website only", "home":"https://www.mmd.hololive.tv/", "aliases":["mmd.hololive.tv"], "note":"Official Hololive character-model portal. Homepage only; check each model and the project's current usage terms."},
+	{"id":"zunko", "name":"Zunko / ずんだもん", "mode":"Website only", "home":"https://zunko.jp/", "aliases":["shop.zunko.jp"], "note":"Official Japanese character resources, including MMD/VRM items. Homepage only; individual model conditions and formats vary."},
+	{"id":"kizunaai", "name":"Kizuna AI", "mode":"Website only", "home":"https://kizunaai.com/", "note":"Official Japanese site with model/motion resources under Download. Homepage only; use the original item's current conditions."},
+	{"id":"mahiro", "name":"Mahiro MMD", "mode":"Website only", "home":"https://mahirounder.hatenablog.com/", "note":"Japanese creator distribution page. Published terms limit model use to MMD/MME; Studio use has not been cleared. Homepage only."},
+	{"id":"kroon", "name":"MMD くる～ん", "mode":"Website only", "home":"https://niko-kroon.cafeblog.jp/", "note":"Japanese creator model list. Published terms restrict use to MMD and related tools; do not assume Studio permission. Homepage only."},
+	{"id":"cgmodel", "name":"CG模型网", "mode":"Website only", "home":"https://www.cgmodel.com/", "aliases":["search.cgmodel.com"], "note":"Chinese model marketplace with character, rigged-model and scene categories. Homepage only; site verification/account/payment may apply. No catalogue API configured."},
+	{"id":"aigei", "name":"Aigei / 爱给网", "mode":"Website only", "home":"https://www.aigei.com/", "note":"Chinese mixed asset library with 3D, animation and rigging categories. Homepage only; formats and access depend on the item."},
+	{"id":"acon", "name":"ACON / 에이콘", "mode":"Website only", "home":"https://www.acon3d.com/ko", "note":"Korean digital-asset marketplace with webtoon backgrounds, characters and props. Homepage only; purchases/account and item licenses vary."},
+	{"id":"3d66", "name":"3D溜溜网", "mode":"Website only", "home":"https://www.3d66.com/", "note":"Chinese scene/interior library plus CG models. Homepage only; free/paid and account requirements vary. A catalogue label does not prove Studio compatibility."},
+	{"id":"justeasy", "name":"建E网 / JustEasy", "mode":"Website only", "home":"https://www.justeasy.cn/", "aliases":["3d.justeasy.cn", "su.justeasy.cn"], "note":"Chinese architecture/interior and SketchUp assets. Homepage only; regional access, account and item usage conditions may apply."},
+	{"id":"om", "name":"欧模网 / OM", "mode":"Website only", "home":"https://www.om.cn/", "note":"Chinese model/design marketplace. Homepage only; access checks and account requirements may apply. Item rights and availability are not verified."},
+	{"id":"3ddd", "name":"3ddd", "mode":"Website only", "home":"https://3ddd.ru/", "note":"Russian model marketplace focused on furniture, architecture and scene assets. Homepage only; free/paid conditions vary by item."},
+	{"id":"3dbaza", "name":"3D-Baza", "mode":"Website only", "home":"https://3d-baza.com/ru", "note":"Russian model marketplace including characters, animals and scene assets. Homepage only; formats and access must be checked per item."},
+	{"id":"3d1", "name":"3D1 Brasil", "mode":"Website only", "home":"https://3d1.com.br/", "note":"Portuguese-language Brazilian CG community with model and scene downloads. Homepage only; some pages are tutorials or other resources."},
+	{"id":"c4dzone", "name":"C4Dzone (IT)", "mode":"Website only", "home":"https://www.c4dzone.com/it/", "note":"Italian Cinema 4D community with model, scan and rigged-character downloads. Homepage only; also contains plugins/tutorials. No automatic software downloads."},
+	{"id":"archinoah", "name":"archinoah (DE)", "mode":"Website only", "home":"https://www.archinoah.de/", "note":"German architecture community with 3D/CAD libraries. Homepage only; formats can need conversion and are not guaranteed Studio imports."},
+	{"id":"plateau", "name":"PLATEAU", "mode":"Website only", "home":"https://www.mlit.go.jp/plateau/", "path_scope":true, "note":"Official Japanese city-model datasets. Homepage only; these are environments/geospatial data, not rigged characters or guaranteed ready-to-import files."}
 ]
 # Explicit proper-name aliases, not generated translations. Source and scope in docs.
 const ALIASES := {"hatsune miku":["初音ミク", "初音未来"], "miku hatsune":["初音ミク", "初音未来"], "初音ミク":["Hatsune Miku", "Miku Hatsune", "初音未来"], "初音未来":["Hatsune Miku", "初音ミク"]}
@@ -60,6 +80,8 @@ static func website_url(id: String, query: String) -> String:
 		if safe_page(query) and page_provider(query) == id: return query
 		query = page_query(query) if safe_page(query) else ""
 	var q := query.left(200).uri_encode()
+	var source := provider(id)
+	if source.has("home"): return source.home # Explicit homepage fallback; no invented search syntax.
 	match id:
 		"polyhaven": return "https://polyhaven.com/all" + ("?s=" + q if not q.is_empty() else "")
 		"sketchfab": return "https://sketchfab.com/search?type=models&q=" + q
@@ -84,6 +106,16 @@ static func safe_page(url: String) -> bool:
 		return RegEx.create_from_string("^https://github\\.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/[A-Za-z0-9_-]+$").search(url) != null
 	for host in ["polyhaven.com", "sketchfab.com", "bowlroll.net", "steamcommunity.com", "sfmlab.com", "booth.pm", "hub.vroid.com", "github.khronos.org", "3d.nicovideo.jp", "www.deviantart.com", "kenney.nl", "opengameart.org"]:
 		if url.begins_with("https://" + host + "/") and not url.contains("\n") and not url.contains("\r"): return true
+	for source in PROVIDERS:
+		if source.has("home") and _homepage_source_matches(source, url): return true
+	return false
+
+static func _homepage_source_matches(source: Dictionary, url: String) -> bool:
+	var home: String = source.home
+	if source.get("path_scope", false): return url.begins_with(home)
+	if url.begins_with("https://" + home.get_slice("/", 2) + "/"): return true
+	for host in source.get("aliases", []):
+		if url.begins_with("https://" + str(host) + "/"): return true
 	return false
 
 static func looks_like_url(text: String) -> bool:
@@ -98,6 +130,8 @@ static func page_query(url: String) -> String:
 
 static func page_provider(url: String) -> String:
 	if not safe_page(url): return ""
+	for source in PROVIDERS:
+		if source.has("home") and _homepage_source_matches(source, url): return source.id
 	var host := url.get_slice("/", 2)
 	if host == "steamcommunity.com":
 		for part in url.get_slice("?", 1).get_slice("#", 0).split("&"):

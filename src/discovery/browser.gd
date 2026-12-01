@@ -111,6 +111,9 @@ func _ready() -> void:
 		if tabs.current_tab == 0: _schedule_refresh())
 	website = OptionButton.new(); website.add_item("All websites"); filters.add_child(website)
 	for source in Catalog.PROVIDERS: website.add_item(source.name); _site_ids.append(source.id)
+	# Both axes must exceed the menu minimum or Godot discards the limit.
+	website.get_popup().max_size = Vector2i(960, 480)
+	for index in Catalog.PROVIDERS.size(): website.get_popup().set_item_tooltip(index + 1, Catalog.PROVIDERS[index].note)
 	website.item_selected.connect(_website_changed)
 	format_filter = OptionButton.new(); filters.add_child(format_filter)
 	for value in Catalog.FORMATS: format_filter.add_item("All formats" if value == "All" else value)
@@ -192,8 +195,9 @@ func _ready() -> void:
 	use_button = _button(local_actions, "Use selected local file", _use_local); use_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	use_button.tooltip_text = "Passes the filename to the parent for explicit import. Browsing does not load models."
 	var providers_toggle := CheckButton.new(); providers_toggle.text = "Show provider details and website searches"; add_child(providers_toggle)
-	var provider_box := VBoxContainer.new(); provider_box.visible = false; add_child(provider_box)
-	providers_toggle.toggled.connect(func(enabled): provider_box.visible = enabled)
+	var provider_scroll := ScrollContainer.new(); provider_scroll.custom_minimum_size.y = 150; provider_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED; provider_scroll.visible = false; add_child(provider_scroll)
+	var provider_box := VBoxContainer.new(); provider_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL; provider_scroll.add_child(provider_box)
+	providers_toggle.toggled.connect(func(enabled): provider_scroll.visible = enabled)
 	link_variant = OptionButton.new(); provider_box.add_child(link_variant)
 	link_variant.tooltip_text = "Choose a query variation for website search. SFMLab and VRoid open their home/search UI."
 	link_row = HFlowContainer.new(); provider_box.add_child(link_row)
@@ -467,6 +471,8 @@ func _refresh() -> void:
 	elif is_online and not selected.get("formats", []).is_empty(): details.text += "\nFormat hints are inferred from title/tags; file contents were not inspected."
 	_update_thumbnail()
 	if web_view.running: disclosure.text = "Website view: normal source-site access checks apply. Use this page keeps a link with Unknown access."
+	if is_online and Catalog.provider(_site_ids[website.selected]).has("home"):
+		disclosure.text += "\nHomepage only for this source. Use its on-site search; Studio has not submitted your search words."
 	var lines: Array = []
 	for source in Catalog.PROVIDERS:
 		lines.append(source.name + " — " + source.mode + ": " + str(online.statuses.get(source.id, source.note)))
