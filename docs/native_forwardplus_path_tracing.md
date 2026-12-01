@@ -132,3 +132,11 @@ and7.820s total, with964 UI process frames while building; Junko took3.746s main
 other work, not FPS or throughput benchmarks. Both retain the previous exact
 triangle/texture counts. Settings writer12 passes again. New runtime/progress/
 cancellation paths still need the coordinated private graphics run.
+
+Current shader CPU import/compilation also passes in a fresh isolated headless
+Godot4.6 project:47,364SPIR-V bytes, empty compute error. This uses the engine
+glslang importer, with no graphics device or owner desktop. It does not prove
+GPU execution/image agreement. The initial tiny-project attempt omitted isolated
+user directories and emitted denied editor-settings writes; it is retained as a
+failed attempt, followed by the clean isolated successor. See
+docs/benchmarks/native_trace_compile_2026-12-01.json. No compiled binary is committed.

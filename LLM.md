@@ -8924,3 +8924,8 @@ Separate worker/godot-forwardplus-20261201 checkout adds original triangle BVH/G
 ## 2026-12-01 lighting worker: responsive native preparation
 
 Frame-owned BVH work runs off the UI thread, with main-thread source extraction retained. Shot/settings/output/ambient freeze before asynchronous waits prevents camera drift mixing with prior geometry. Preview displays preparation/sample progress; cancellation waits for bounded BVH completion. CPU scene/thread10 plus actual preserved Cycles runtime1 pass, settingswriter12 pass; real Miku/Junko worker preparation emits964/1989 UI frames and preserves triangle/texture counts. Current native graphics, cold image and movie tests remain pending while primary owns Full slot. No shader or shared camera/app/renderer/world changes in this follow-up. See docs/benchmarks/native_trace_preparation_2026-12-01.json.
+
+
+## 2026-12-01 lighting worker: current compute shader CPU compile
+
+Exact dd21 shader imports/compiles in isolated headless Godot4.6, empty error and47364SPIR-V bytes, no graphics device. Initial tiny-project user-directory omission produced denied settings writes; failure retained and fresh isolated successor passes. No binary/artwork committed. Primary verifier27724 remains confirmed live with the serial graphics reservation; native imported images/preview/movie still pending, goal unchanged. See docs/benchmarks/native_trace_compile_2026-12-01.json.
