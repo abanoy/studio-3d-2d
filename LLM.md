@@ -9098,3 +9098,12 @@ alternate transports or invent search/API/thumbnail permission. Planner verified
 Korean MMD 백서 as a curated source-link index and Chinese MMD-YBK as a reference
 wiki; neither is a file host or verified metadata API. No new sources from that
 research have been added in this portability increment.
+
+Private original-HTML native qualification subsequently PASSES18. First exec10592
+failed only capture readiness (15checks/1failure;695756fd receipt), retained with
+closed job/desktop. CapturePreview creates an exclusively locked file before
+completion; fixture now waits for readable complete PNG, preserving image/pixel
+assertions. Corrected retry18 passes, child8484/e009bb45 receipt,4.641s, private
+job/desktop closed, no foreground. Actual default host discovery, D-output profile,
+rendered pixels, native pointer and host exit/same-profile reopen proved. Composite
+inspected; no live website/model requests. Graphics slot explicitly returned.

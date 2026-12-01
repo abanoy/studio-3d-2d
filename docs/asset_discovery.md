@@ -649,3 +649,13 @@ it clears host/profile overrides, uses original local HTML and checks actual
 WebView2 startup, pixels, pointer navigation and close/reopen. It requires the
 coordinated private graphics slot and an already prepared host; no live provider
 retrieval is involved.
+
+Actual portable native result: **18 checks pass** on a private Windows desktop.
+The prepared host was discovered without either environment override; real
+WebView2 populated the D: project profile, rendered the original local page,
+accepted a native pointer click and closed/reopened that profile successfully.
+The private job/desktop closed without owner focus; graphics slot released.
+An initial capture-readiness failure is retained separately: the PNG existed
+before its exclusive native stream closed. The fixture now waits for readable
+complete PNG bytes, retaining the original image/size/pixel assertions. No new
+live-provider search or access claims follow from this local qualification.
