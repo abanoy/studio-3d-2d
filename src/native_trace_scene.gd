@@ -16,6 +16,10 @@ var _texture_ids: Dictionary={}
 var _material_ids: Dictionary={}
 
 func build(renderer: Node) -> String:
+	var why:=prepare(renderer)
+	return finish_bvh() if why.is_empty() else why
+
+func prepare(renderer: Node) -> String:
 	error="";triangles.clear();nodes.clear();materials.clear();lights.clear();textures.clear()
 	_rows.clear();_texture_ids.clear();_material_ids.clear();triangle_count=0;light_count=0
 	if renderer.camera.projection!=Camera3D.PROJECTION_PERSPECTIVE:return "Native tracing needs a perspective shot camera."
@@ -23,9 +27,15 @@ func build(renderer: Node) -> String:
 	collect(renderer.world,Snapshot.new(),renderer.camera.cull_mask)
 	if not error.is_empty():return error
 	if _rows.is_empty():return "No visible triangles to trace. Import a model or environment first."
-	triangle_count=_rows.size();build_node(_rows);_rows.clear()
+	triangle_count=_rows.size()
 	append_lights(renderer.world)
 	if lights.is_empty():lights.resize(16)
+	return error
+
+func finish_bvh() -> String:
+	# Only frame-owned CPU arrays are touched here; safe to run off the scene thread.
+	if error.is_empty() and not _rows.is_empty():build_node(_rows)
+	_rows.clear()
 	return error
 
 func collect(node: Node,snapshot: RefCounted,mask: int) -> void:

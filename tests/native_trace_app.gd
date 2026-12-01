@@ -40,6 +40,14 @@ func run() -> void:
 			check(image.get_pixel(20,20)==Color.MAGENTA,"Independent cel composites above native trace")
 		check(difference(expected[0],expected[1])>1.,"Animated model changes native frame")
 		check(app.renderer.world_state()==world,"Native capture preserves saved world/model state")
+		app.set_frame(0)
+		var old_camera: Transform3D=app.renderer.camera.transform
+		var move_camera:=func(message: String) -> void:
+			if message.begins_with("Building"):app.renderer.camera.position+=Vector3(20,0,0)
+		app.renderer.offline_lighting.native.progress.connect(move_camera)
+		var frozen_image: Image=await app.renderer.capture(app.keys,app.layers,0,true)
+		app.renderer.offline_lighting.native.progress.disconnect(move_camera);app.renderer.camera.transform=old_camera
+		check(frozen_image!=null and frozen_image.get_data()==expected[0].get_data(),"Camera movement during preparation cannot alter the frozen authored shot")
 		app.set_frame(0);var view: Dictionary=app.renderer.view_state();await offline.render_frame()
 		check(offline.preview!=null and offline.preview.visible and not app.exporting and app.renderer.view_state()==view,"Native final preview restores editor camera/state")
 		if offline.preview:offline.preview.hide()
@@ -53,6 +61,7 @@ func run() -> void:
 			measurements[theme+"_movie"]=app.last_export_folder.path_join("movie.mp4")
 		var config:=Document.document(app.video).duplicate(true);config.offline.samples=4096;editor.commit(config,"Cancel fixture")
 		cancel_done=false;cancelled_capture(app)
+		while not cancel_done and app.renderer.offline_lighting.native.rd==null:await process_frame
 		app.cancel_button.pressed.emit()
 		while not cancel_done:await process_frame
 		check(cancel_image==null and not app.renderer.offline_lighting.native.busy and app.renderer.offline_lighting.native.owned.is_empty() and app.renderer.last_capture_error.contains("cancelled"),"Cancel releases native GPU resources")

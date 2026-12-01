@@ -26,8 +26,15 @@ func run() -> void:
 			if light is OmniLight3D:light.omni_range=row.range
 			if light is SpotLight3D:light.spot_range=row.range;light.spot_angle=row.angle
 	await process_frame
-	var scene:=Scene.new();var started:=Time.get_ticks_msec();var message:=scene.build(renderer)
-	var result:={"error":message,"triangles":scene.triangle_count,"materials":scene.materials.size()/32,"texture_layers":scene.textures.size(),"bvh_nodes":scene.nodes.size()/8,"build_ms":Time.get_ticks_msec()-started,"source_sha256":FileAccess.get_sha256(file)}
+	var scene:=Scene.new();var started:=Time.get_ticks_msec();var message:=scene.prepare(renderer)
+	var prepare_ms:=Time.get_ticks_msec()-started;var ui_frames:=0
+	if message.is_empty():
+		var worker:=Thread.new()
+		if worker.start(scene.finish_bvh)!=OK:message="Cannot start BVH worker"
+		else:
+			while worker.is_alive():await process_frame;ui_frames+=1
+			message=worker.wait_to_finish()
+	var result:={"error":message,"triangles":scene.triangle_count,"materials":scene.materials.size()/32,"texture_layers":scene.textures.size(),"bvh_nodes":scene.nodes.size()/8,"build_ms":Time.get_ticks_msec()-started,"prepare_ms":prepare_ms,"ui_frames_during_bvh":ui_frames,"source_sha256":FileAccess.get_sha256(file)}
 	print(JSON.stringify(result))
 	if "--graphics" in args and message.is_empty():
 		var native:=preload("res://src/native_trace_runtime.gd").new()

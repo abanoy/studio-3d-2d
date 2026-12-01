@@ -45,7 +45,11 @@ func render_frame() -> void:
 	var view: Dictionary=app.renderer.view_state()
 	app.stop();app.exporting=true;app.cancel_export=false;app.export_controls(app,true);app.cancel_button.show()
 	app.message("Path tracing current frame… Cancel export stops this render.")
+	var progress:=func(message: String) -> void:app.message(message)
+	var native=app.renderer.offline_lighting.native
+	native.progress.connect(progress)
 	var image: Image=await app.renderer.capture(app.keys,app.layers,app.frame,true)
+	native.progress.disconnect(progress)
 	app.renderer.restore_view(view)
 	app.exporting=false;app.export_controls(app,false);app.cancel_button.hide();app.pose_editor.sync_enabled()
 	if image==null:app.message(app.renderer.last_capture_error);return

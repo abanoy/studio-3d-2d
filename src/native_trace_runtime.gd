@@ -1,4 +1,5 @@
 extends RefCounted
+signal progress(message: String)
 const Scene=preload("res://src/native_trace_scene.gd")
 var error:=""
 var cancelled:=false
@@ -34,22 +35,35 @@ func render(renderer: Node,config: Dictionary) -> Image:
 	error="";cancelled=false;completed_samples=0;busy=true
 	if RenderingServer.get_current_rendering_method()!="forward_plus":error="Native path tracing needs Forward+. Relaunch Studio with --forward-plus, or select Cycles CPU.";busy=false;return null
 	if RenderingServer.get_rendering_device()==null:error="No compute rendering device is available. Use Forward+ with a supported graphics driver, or select Cycles CPU.";busy=false;return null
-	var scene:=Scene.new();error=scene.build(renderer)
-	if not error.is_empty():busy=false;return null
+	# Freeze shot/settings before the first asynchronous wait. Later UI frames must
+	# not combine a newly moved camera with geometry from an earlier authored frame.
+	config=config.duplicate(true)
+	var tree:=renderer.get_tree()
 	var size: Vector2i=renderer.viewport.size
 	if size.x<1 or size.y<1 or size.x*size.y>8294400:error="Native tracing supports frames up to 8.3 million pixels. Choose a smaller export size.";busy=false;return null
+	var camera: Transform3D=renderer.camera.get_camera_transform();var fov: float=renderer.camera.fov
+	if renderer.camera.keep_aspect==Camera3D.KEEP_WIDTH:fov=rad_to_deg(2.*atan(tan(deg_to_rad(fov)*.5)*float(size.y)/size.x))
+	var environment: Environment=renderer.world_environment.environment
+	var ambient: Color=environment.ambient_light_color.srgb_to_linear()*environment.ambient_light_energy
+	var origin:=camera.origin;var right:=camera.basis.x.normalized();var up:=camera.basis.y.normalized();var forward:=-camera.basis.z.normalized()
+	var params:=PackedFloat32Array([origin.x,origin.y,origin.z,tan(deg_to_rad(fov)*.5),right.x,right.y,right.z,float(size.x)/size.y,up.x,up.y,up.z,renderer.camera.near,forward.x,forward.y,forward.z,renderer.camera.far,size.x,size.y,0,config.exposure,ambient.r,ambient.g,ambient.b,float(renderer.viewport.transparent_bg)])
+	progress.emit("Preparing evaluated meshes and textures…")
+	var scene:=Scene.new();error=scene.prepare(renderer)
+	if not error.is_empty():busy=false;return null
+	params[18]=scene.light_count
+	progress.emit("Building the triangle acceleration structure… Cancellation waits for this preparation to finish.")
+	var worker:=Thread.new()
+	if worker.start(scene.finish_bvh)!=OK:error="Cannot start native scene preparation. Close unused applications and retry.";busy=false;return null
+	while worker.is_alive():await tree.process_frame
+	error=worker.wait_to_finish()
+	if cancelled:error="Native path tracing cancelled.";busy=false;return null
+	if not error.is_empty():busy=false;return null
 	rd=RenderingServer.create_local_rendering_device()
 	if rd==null:error="Cannot create Godot's compute device. Use Cycles CPU or update the graphics driver outside Studio.";busy=false;return null
 	var source:=RDShaderSource.new();source.source_compute=FileAccess.get_file_as_string("res://src/native_trace.glsl").replace("#[compute]","")
 	var spirv:=rd.shader_compile_spirv_from_source(source)
 	if not spirv.compile_error_compute.is_empty():error="Native trace shader failed to compile: "+spirv.compile_error_compute;release();return null
 	var shader:=keep(rd.shader_create_from_spirv(spirv));var pipeline:=keep(rd.compute_pipeline_create(shader))
-	var camera: Transform3D=renderer.camera.get_camera_transform();var fov: float=renderer.camera.fov
-	if renderer.camera.keep_aspect==Camera3D.KEEP_WIDTH:fov=rad_to_deg(2.*atan(tan(deg_to_rad(fov)*.5)*float(size.y)/size.x))
-	var environment: Environment=renderer.world_environment.environment
-	var ambient: Color=environment.ambient_light_color.srgb_to_linear()*environment.ambient_light_energy
-	var origin:=camera.origin;var right:=camera.basis.x.normalized();var up:=camera.basis.y.normalized();var forward:=-camera.basis.z.normalized()
-	var params:=PackedFloat32Array([origin.x,origin.y,origin.z,tan(deg_to_rad(fov)*.5),right.x,right.y,right.z,float(size.x)/size.y,up.x,up.y,up.z,renderer.camera.near,forward.x,forward.y,forward.z,renderer.camera.far,size.x,size.y,scene.light_count,config.exposure,ambient.r,ambient.g,ambient.b,float(renderer.viewport.transparent_bg)])
 	var uniforms: Array[RDUniform]=[]
 	for pair in [[0,scene.triangles],[1,scene.nodes],[2,scene.materials],[3,scene.lights],[4,params]]:
 		uniforms.append(binding(pair[0],RenderingDevice.UNIFORM_TYPE_STORAGE_BUFFER,[storage(pair[1])]))
@@ -67,6 +81,7 @@ func render(renderer: Node,config: Dictionary) -> Image:
 	# Bounded dispatches avoid sending an entire high-sample frame as one GPU job.
 	# Each sync also provides an explicit cancellation boundary; no TDR edits.
 	var last_yield:=Time.get_ticks_msec()
+	var last_progress:=last_yield
 	for sample in range(int(config.samples)):
 		for row in range(0,size.y,8):
 			for column in range(0,size.x,128):
@@ -75,9 +90,12 @@ func render(renderer: Node,config: Dictionary) -> Image:
 				var push:=PackedInt32Array([sample,int(config.bounces),column,row,128,8,0,0]).to_byte_array()
 				rd.compute_list_set_push_constant(list,push,push.size());rd.compute_list_dispatch(list,16,1,1);rd.compute_list_end();rd.submit();rd.sync()
 				if Time.get_ticks_msec()-last_yield>=16:
-					await renderer.get_tree().process_frame
+					await tree.process_frame
 					last_yield=Time.get_ticks_msec()
 		completed_samples=sample+1
+		if Time.get_ticks_msec()-last_progress>=500 or completed_samples==int(config.samples):
+			progress.emit("Native path tracing: %d / %d samples. Cancel export stops this render."%[completed_samples,int(config.samples)])
+			last_progress=Time.get_ticks_msec()
 	var data:=rd.buffer_get_data(pixels);release()
 	if data.size()!=size.x*size.y*4:error="Native tracing returned an incomplete image.";return null
 	return Image.create_from_data(size.x,size.y,false,Image.FORMAT_RGBA8,data)

@@ -1,0 +1,49 @@
+{
+  "scope": "CPU responsive-preparation follow-up; native graphics still pending",
+  "scene_checks": 10,
+  "actual_cycles_regression": {
+    "checks": 1,
+    "size": [
+      192,
+      144
+    ],
+    "samples": 2,
+    "bounces": 2,
+    "passed": true
+  },
+  "settings_writer": {
+    "checks": 12,
+    "failures": 0
+  },
+  "imported_thread_preparation": {
+    "miku": {
+      "build_ms": 7820,
+      "bvh_nodes": 32767,
+      "error": "",
+      "materials": 120,
+      "prepare_ms": 1181,
+      "source_sha256": "ce146b3f699151208a06d16daf22424073eae938f105197d47259599e46ee04b",
+      "texture_layers": 7,
+      "triangles": 86628,
+      "ui_frames_during_bvh": 964
+    },
+    "junko": {
+      "build_ms": 17482,
+      "bvh_nodes": 65535,
+      "error": "",
+      "materials": 138,
+      "prepare_ms": 3746,
+      "source_sha256": "43a5363e60a128d4f092d4c972008b867f535306890883f87af8b980f5ec055b",
+      "texture_layers": 23,
+      "triangles": 128151,
+      "ui_frames_during_bvh": 1989
+    }
+  },
+  "source": {
+    "src/native_trace_scene.gd": "ba319079ad81910e7fd7426aff44a21509388eb7d98c93718068a7fca6ec8707",
+    "src/native_trace_runtime.gd": "66cb033fa354ee2dd7e10fa27f55b57909759841461b6c888cb5d78c7597b7ac",
+    "src/offline_lighting_editor.gd": "47a5b82a839eb2fd04ba6829845b36afe5af08f63bff68f03114f81da035892c",
+    "tests/native_trace_app.gd": "0e5c32f0ca6486867c4bf54805af5532ae5858591418d48c0547d333a0f630c5"
+  },
+  "native_gpu_pending": true
+}

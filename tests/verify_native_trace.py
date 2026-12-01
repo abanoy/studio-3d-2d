@@ -16,6 +16,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--graphics', action='store_true')
     parser.add_argument('--app', action='store_true', help='Private native preview/movie and cold reopen checks')
+    parser.add_argument('--cycles', action='store_true', help='Also render a small frame through the preserved Cycles CPU backend')
     args = parser.parse_args()
     folder = ROOT / 'output' / ('native-trace-' + str(time.time_ns()))
     folder.mkdir(parents=True)
@@ -26,6 +27,8 @@ def main():
         Path(env[key]).mkdir()
     print(folder, flush=True)
     phases = [('writer', 'tests/native_trace_app.gd', []), ('reader', 'tests/native_trace_app.gd', ['--read'])] if args.app else [('smoke', 'tests/native_trace_smoke.gd', ['--graphics'] if args.graphics else [])]
+    if args.cycles and not args.app:
+        phases[0][2].append('--cycles')
     reports = []
     for phase, script, flags in phases:
         launch = command(script, headless=not (args.graphics or args.app),

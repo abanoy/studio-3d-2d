@@ -112,3 +112,23 @@ and [renderers](https://docs.godotengine.org/en/4.6/tutorials/rendering/renderer
 The owner's [HK-SHAO demo](https://github.com/HK-SHAO/Godot-RayTracing-Demo) was inspected
 at f651243c6d34243e9056ea8bb5218301fac93ca8 (MIT). Its hard-coded SDF shapes and camera
 controls informed research; no demo artwork, camera input code or shader was copied.
+
+## Follow-up: responsive preparation and frozen shots
+
+BVH construction now runs on a worker touching only the frame-owned CPU arrays;
+scene/pose/material extraction stays on the main thread. Preparation and sample
+progress appear during final preview. Cancellation during BVH construction remains
+responsive but waits for that bounded worker to finish; no unsafe thread kill is
+used. Native settings, camera/FOV/aspect/clips, output size and ambient are frozen
+before the first asynchronous wait, preventing a later editor camera update from
+mixing with earlier geometry. A prepared graphics regression deliberately moves
+the camera during preparation and compares the final image; it has not run yet.
+
+Current CPU check is **10 scene/thread checks plus one actual Cycles CPU regression**
+(192×144,2samples,2bounces through the shared runtime). Threaded BVH bytes equal the
+synchronous result. Actual imported Miku preparation took1.181s on the main thread
+and7.820s total, with964 UI process frames while building; Junko took3.746s main and
+17.482s total, with1989 UI frames. These are single headless observations under
+other work, not FPS or throughput benchmarks. Both retain the previous exact
+triangle/texture counts. Settings writer12 passes again. New runtime/progress/
+cancellation paths still need the coordinated private graphics run.

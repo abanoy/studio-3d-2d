@@ -31,6 +31,11 @@ func run() -> void:
 	check(scene.nodes.size()>=8 and scene.nodes.size()%8==0,"BVH storage layout")
 	check(scene.light_count==1,"Only visible authored light included")
 	check(block.mesh==mesh and block.material_override==material,"Original resources preserved")
+	var threaded:=NativeScene.new();var prepare_error:=threaded.prepare(renderer);var worker:=Thread.new()
+	var start_error:=worker.start(threaded.finish_bvh)
+	while worker.is_alive():await process_frame
+	var finish_error: String=worker.wait_to_finish()
+	check(prepare_error.is_empty() and start_error==OK and finish_error.is_empty() and threaded.triangles==scene.triangles and threaded.nodes==scene.nodes,"Worker-thread BVH equals synchronous geometry without scene-thread reads")
 	var leaf_total:=0
 	for i in range(0,scene.nodes.size(),8):
 		if scene.nodes[i+3]<0:
@@ -48,6 +53,11 @@ func run() -> void:
 	var skeleton: Skeleton3D=rig.get_node("Rig");skeleton.set_bone_pose_position(0,Vector3(.4,.1,0));skeleton.force_update_all_bone_transforms()
 	var posed:=NativeScene.new();check(posed.build(renderer).is_empty() and posed.triangle_count>48,"Native builder includes combined skin and blend-shape geometry")
 	rig.free()
+	if "--cycles" in args and failures==0:
+		renderer.video_settings.scene_lighting={"offline":{"enabled":true,"backend":"cycles","samples":2,"bounces":2,"exposure":1.5}}
+		var cpu_image: Image=await renderer.offline_lighting.render(renderer)
+		check(cpu_image!=null,"Existing Cycles backend still renders through shared dispatch: "+renderer.offline_lighting.error)
+		if cpu_image:cpu_image.save_png(folder.path_join("cycles-regression.png"))
 	if "--graphics" in args and failures==0:
 		var native:=Native.new()
 		for bounces in [0,4]:
