@@ -9134,3 +9134,12 @@ Existing2 runtime pyc/log modifications preserved and excluded from commits.
 
 Current36-source core browsing/metadata fixture also passes109 after the catalogue
 change; no broad full suite or native18 repeat.
+
+Current-source7130 live public-provider check also PASSES --live --require-listings,
+exec65290 reaped exit0,11.27s: initial100 (Sketchfab24/PolyHaven40/Khronos36),
+next200 unique (48/80/72), English-name55, MMD-labeled8, Japanese-name22.
+Cold start offline; one explicit public PolyHaven thumbnail loaded; real in-flight
+cancel released HTTP/loading; source opener intercepted. BowlRoll returned HTML
+instead of RSS and UI reported the limitation, preserving other results. No new
+website-only source/API scraped, no models fetched, no graphics/full-suite run.
+Planner asked to research only currently published permitted feed routes.

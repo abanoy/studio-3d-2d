@@ -667,3 +667,12 @@ an API/model host. It also preserves Japanese words in lowercase-escaped pasted
 queries and rejects scoped shared-host paths that normalize into another directory.
 See the source directory for evidence and limitations. Current focused sites168
 and navigation37 pass; earlier native menu/portable results keep their original scope.
+
+The December1 current-source7130 live metadata check passed in11.27s:
+100 mixed listings, then200 unique; English-name55, Japanese-name22 and8 MMD
+labels from actual Sketchfab metadata. The optional Poly Haven thumbnail loaded,
+cold start stayed offline, source opening was intercepted and actual in-flight
+cancellation released HTTP/loading. BowlRoll returned HTML rather than RSS and
+was reported unavailable; its entries are not counted as successful feed results.
+This is public metadata/one explicit thumbnail evidence, not new-source scraping,
+model download, verified file formats/rights or native model appearance.

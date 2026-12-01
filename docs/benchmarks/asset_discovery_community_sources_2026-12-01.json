@@ -52,5 +52,137 @@
   "preserved_unstaged": [
     "__pycache__/run.cpython-313.pyc",
     "output/studio-engine.log"
-  ]
+  ],
+  "live": {
+    "source_commit": "7130afff281c574f44752ae29602d7dd1e776b8c",
+    "command": "python -B tests/verify_asset_discovery.py --live --require-listings",
+    "exec_session": 65290,
+    "seconds": 11.27,
+    "cold_start_offline": true,
+    "failures": [],
+    "cancel": {
+      "http_released": true,
+      "loading": false,
+      "message": "Cancelled. Partial results are kept; Search retries this query.",
+      "request_existed": true
+    },
+    "thumbnail": {
+      "loaded": true,
+      "message": "Thumbnail from source metadata.",
+      "source": "polyhaven",
+      "url": "https://cdn.polyhaven.com/asset_img/thumbs/adjustable_wrench.png?width=256&height=256&format=webp&v=f8fd5a64"
+    },
+    "source_click_intercepted": [
+      "https://sketchfab.com/3d-models/none-d3a176cfff504e48bd74d85dd0e73c95"
+    ],
+    "bowlroll_limitation": "BowlRoll returned a web page instead of RSS. The published feed may have changed; use website search. Use the website link or Search to retry.",
+    "scope": "Actual existing public metadata providers and one explicitly enabled thumbnail, not model download/new-source scrape/native appearance.",
+    "initial": {
+      "listings": 100,
+      "unique_ids": 100,
+      "sources": {
+        "khronos": 36,
+        "polyhaven": 40,
+        "sketchfab": 24
+      },
+      "queries": [
+        "Sketchfab: discovery feed"
+      ]
+    },
+    "second_batch": {
+      "listings": 200,
+      "unique_ids": 200,
+      "sources": {
+        "khronos": 72,
+        "polyhaven": 80,
+        "sketchfab": 48
+      },
+      "queries": [
+        "Sketchfab: discovery feed",
+        "Sketchfab: discovery feed"
+      ]
+    },
+    "name_search": {
+      "listings": 55,
+      "unique_ids": 55,
+      "sources": {
+        "sketchfab": 55
+      },
+      "queries": [
+        "Sketchfab: Hatsune Miku",
+        "Sketchfab: hatsune miku",
+        "Sketchfab: miku hatsune",
+        "Sketchfab: 初音ミク",
+        "Sketchfab: 初音未来"
+      ]
+    },
+    "mmd_filter": {
+      "listings": 8,
+      "unique_ids": 8,
+      "sources": {
+        "sketchfab": 8
+      },
+      "queries": [
+        "Sketchfab: Hatsune Miku",
+        "Sketchfab: hatsune miku",
+        "Sketchfab: miku hatsune",
+        "Sketchfab: 初音ミク",
+        "Sketchfab: 初音未来"
+      ]
+    },
+    "japanese_search": {
+      "listings": 22,
+      "unique_ids": 22,
+      "sources": {
+        "sketchfab": 22
+      },
+      "queries": [
+        "Sketchfab: 初音ミク",
+        "Sketchfab: 初音ミク"
+      ]
+    },
+    "identified_samples": [
+      {
+        "access": [
+          "Preview",
+          "Downloadable"
+        ],
+        "formats": [],
+        "source": "sketchfab",
+        "title": "Hatsune Miku",
+        "url": "https://sketchfab.com/3d-models/none-ee8ad20e5dbe4353883e483b314f7995"
+      },
+      {
+        "access": [
+          "Preview",
+          "Downloadable"
+        ],
+        "formats": [],
+        "source": "sketchfab",
+        "title": "Hatsune Miku",
+        "url": "https://sketchfab.com/3d-models/none-92448dece7d2479c8169bd5620057cf9"
+      },
+      {
+        "access": [
+          "Preview",
+          "Downloadable"
+        ],
+        "formats": [],
+        "source": "sketchfab",
+        "title": "初音ミク",
+        "url": "https://sketchfab.com/3d-models/none-19ca79ea15e3466081296c1f4208526c"
+      },
+      {
+        "access": [
+          "Preview",
+          "Unknown"
+        ],
+        "formats": [],
+        "source": "sketchfab",
+        "title": "初音ミク",
+        "url": "https://sketchfab.com/3d-models/none-3d0285f40c1a44628c7035a284c6a616"
+      }
+    ],
+    "raw_local_report_sha256": "5dc41f83f4f38dcd4f697377103c2ee1b187d6de6fb4094191ed52874d52154c"
+  }
 }
