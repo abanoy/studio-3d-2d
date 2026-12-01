@@ -4,7 +4,7 @@ Current continuation: `worker/asset-discovery-booth-links-20261201`, in
 `D:/HAS/asset-browser/checkout-sites-20261201`, following the qualified portable
 browser increment `6857c78b`. The directory now has36 sources, including the20
 requested non-English homepages and three further researched indices/creator pages.
-Current headless checks pass core111/sites168/navigation37/embedded40. BowlRoll
+Current headless checks pass core111/sites168/navigation67/embedded40. BowlRoll
 is now website-only: current terms require administrator permission for automatic
 collection, and no published syndication grant was established. Prior actual public
 metadata100→200, English55/Japanese22 and in-flight cancellation. Native menu129
@@ -24,6 +24,13 @@ Continues the preserved initial `worker/asset-browser-20261121` / `85d07df0`
 implementation; that earlier branch and its checkout outputs are retained.
 This feature checkout integrates the browser into normal Studio with two menu
 hooks and one shutdown hook. Other checkouts and installed Studio remain unchanged.
+
+Final integrated verification: **ec411bf4349054c57ec5aa8cef92fd2bd45c2d5c** passed
+the 183-group canonical Windows Full, exit 0 with source unchanged and all 259
+unique private jobs closed. Discovery behavior has its own retained focused
+checks; Full does not contain a discovery-specific group. See the
+[completion handoff](asset_discovery_completion_2026-12-01.md) for exact scopes,
+source identity, launch and remaining limitations.
 
 ## Launch
 

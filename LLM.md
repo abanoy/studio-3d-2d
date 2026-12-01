@@ -9197,3 +9197,16 @@ sha1e430ed73ddb4308a36a5cff01936d55519b8f26f85b740819c74f41529f9ffb.
 No blanket guard refresh/approval for app.gd or other paths is implied. Main owns
 those separate reviews; actual prior Full remains failed. Runtime source10abb
 and original two runtime modifications preserved.
+
+
+## 2026-12-01 Asset discovery: integrated verification closed
+Runtime remains 10abb5be; a59f67eb was provenance-only. Independently inspected
+Full ec411bf4349054c57ec5aa8cef92fd2bd45c2d5c completion: exit 0/reaped, 183 groups,
+1283 functional sources unchanged,259 unique private jobs closed,21 movie groups.
+All 14 discovery modules match both frozen Full and current integration.
+Canonical Full has no discovery-specific group: retained integrated
+core 111/sites 168/navigation 67/runtime 32 and actual private portable 18 remain
+the browser evidence, with earlier native/live scopes explicitly preserved.
+No new source/test/GPU changes or reruns. See docs/asset_discovery_completion_2026-12-01.md
+and its benchmark JSON. Aplaybox homepage-only, BowlRoll website-only, Unknown
+access and bounded GLB preview limits remain visible; no new shared hook.

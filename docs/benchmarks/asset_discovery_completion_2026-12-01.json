@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-01",
+  "branch": "worker/asset-discovery-port-handoff-20261201",
+  "runtime_source_commit": "10abb5be56b717f1e91f7fbcbb04ac4e6212e714",
+  "prior_handoff_commit": "a59f67eb8cc56826d3e8ef2a716bfda8369ca6cd",
+  "workspace": "D:/HAS/asset-browser/checkout-sites-20261201",
+  "combined_full": {
+    "revision": "ec411bf4349054c57ec5aa8cef92fd2bd45c2d5c",
+    "session": 36294,
+    "verifier_pid": 18896,
+    "completion_path": "D:/HAS/main/full-ec411-20261201/output/windows-reference-body-1796114837078619400/completion.json",
+    "completion_sha256": "2d0b45c04a7bf1478cba61b1cc28208e14bde04704b501a64b5a9f7df1038405",
+    "report_path": "D:/HAS/main/full-ec411-20261201/output/verification.json",
+    "report_sha256": "472c0ab15fa17608ab3de5b956324fa996d68541bd32cc0ae05e02a9fa736638",
+    "exit": 0,
+    "child_reaped": true,
+    "seconds": 4936.5606172,
+    "result_groups": 183,
+    "functional_source_count": 1283,
+    "functional_sources_unchanged": true,
+    "revision_unchanged": true,
+    "fresh_final_report": true,
+    "unique_current_private_jobs": 259,
+    "new_receipt_paths": 260,
+    "all_private_jobs_isolated_closed": true,
+    "receipt_provenance_verified": true,
+    "nonzero_jobs_are_expected_cancellations": true,
+    "movie_groups": 21,
+    "whole_verifier_pass": true,
+    "scope": "Whole HAS regression on frozen integrated source. Canonical report has no discovery-specific group; browser behavior is established by retained focused checks below, not inferred from this Full."
+  },
+  "discovery_modules": [
+    {
+      "file": "src/discovery/browser.gd",
+      "sha256": "3fea79949bc750002d56b492457224789b372712a9704e9c57450481dc6e6133",
+      "matches_frozen_full_and_integration": true
+    },
+    {
+      "file": "src/discovery/catalog.gd",
+      "sha256": "aff587192b063edd2f0e08b93ff69f441284e81c72eb72113628286d3c24f33e",
+      "matches_frozen_full_and_integration": true
+    },
+    {
+      "file": "src/discovery/embedded_web.gd",
+      "sha256": "04217806be41d7e29cbf557af2201fdfd7052872c5a981eee11cd55649a01065",
+      "matches_frozen_full_and_integration": true
+    },
+    {
+      "file": "src/discovery/local_preview.gd",
+      "sha256": "6edd1cc505a0e7c9a4d3c5d6ce42f12b0e87fbc116863fc9f1bf93e716c67501",
+      "matches_frozen_full_and_integration": true
+    },
+    {
+      "file": "src/discovery/local_scan.gd",
+      "sha256": "4e1285ed46490eac57e9eef082e78b517b845920f292fb77b6094076d8c6b9f4",
+      "matches_frozen_full_and_integration": true
+    },
+    {
+      "file": "src/discovery/model_preview_fetch.gd",
+      "sha256": "9873baf1a0ef31ff74d2186bbcf7f65c28800bf59be745210b00f858c1a9ba54",
+      "matches_frozen_full_and_integration": true
+    },
+    {
+      "file": "src/discovery/preferences.gd",
+      "sha256": "562608faed78b0d4defa518f70b6dbcb416dad110f87f13850ce5c27c315f650",
+      "matches_frozen_full_and_integration": true
+    },
+    {
+      "file": "src/discovery/providers.gd",
+      "sha256": "b3cbc5df865d31c8af7baa45af31463f3fe7abffe8fe8dbc8f75fcb79496481b",
+      "matches_frozen_full_and_integration": true
+    },
+    {
+      "file": "src/discovery/retrieval_notice.gd",
+      "sha256": "2861dd259d89cc72dba9ba66b541e5ede01aa5cb71afb470dbd392f544c64daf",
+      "matches_frozen_full_and_integration": true
+    },
+    {
+      "file": "src/discovery/service.gd",
+      "sha256": "c9e90c05fe464d6182e9f460315f480a9319867517a5e17c4728c6e350a1b8a9",
+      "matches_frozen_full_and_integration": true
+    },
+    {
+      "file": "src/discovery/studio_bridge.gd",
+      "sha256": "cb3c70c5039245f11a0fc42da4346ec50d44fe8dbeea5d5dea5a948f0d421869",
+      "matches_frozen_full_and_integration": true
+    },
+    {
+      "file": "src/discovery/thumbnail.gd",
+      "sha256": "fcf5bdb159a4b53dce622ba2a5b13660b140eaf071df8ec54885c672ccc85f91",
+      "matches_frozen_full_and_integration": true
+    },
+    {
+      "file": "src/discovery/web_runtime_paths.gd",
+      "sha256": "a26a7a219236cb17b709e6fe11491a14a0fd55e0d5487c1f159f5a605c5599c5",
+      "matches_frozen_full_and_integration": true
+    },
+    {
+      "file": "src/discovery/window.gd",
+      "sha256": "42841e40b793f379625359b269adc4f5305fe76bce524b0a33055a6d6753d43b",
+      "matches_frozen_full_and_integration": true
+    }
+  ],
+  "integrated_focused_reports": [
+    {
+      "path": "D:/HAS/main/source-snapshot-20261201/output/asset-discovery-test.json",
+      "sha256": "94de356159beb445691ed1f85931e89dde49adf5ee83d2f7e3554d5a2fa982b8",
+      "checks": 111,
+      "scope": "Production UI, filesystem scan and metadata fixtures; rendered layout captures only when graphical. No live-provider or native-model appearance claim.",
+      "failures": []
+    },
+    {
+      "path": "D:/HAS/main/source-snapshot-20261201/output/asset-discovery-sites.json",
+      "sha256": "e4bba945b9bc97a7071addbbae9c1a521719e2b41648cf286ba1f65dd3a0d30c",
+      "checks": 168,
+      "scope": "Production36-site directory/controls with authenticated native-host fixture, all23 exact homepage routes, permalink/Unknown labels, real browser preference reopen and three theme layouts. No live website availability or native-render claim.",
+      "failures": []
+    },
+    {
+      "path": "D:/HAS/main/source-snapshot-20261201/output/asset-discovery-navigation.json",
+      "sha256": "a1f9dcf8cd6d8acf6c1e4335ee270b57bad304fd5ede4a2922a35947d7af9412",
+      "checks": 67,
+      "scope": "Production search/site/list/context-menu controls and authenticated host protocol fixture; native visibility requires separate private Windows check.",
+      "failures": []
+    },
+    {
+      "path": "D:/HAS/main/source-snapshot-20261201/output/asset-discovery-runtime.json",
+      "sha256": "1acf94ff0a71029943820f65a7d7cb14cb08d94cea1f5b8cbc9089b41ba38d35",
+      "checks": 32,
+      "scope": "Production runtime/profile resolution and real filesystem failure/reopen controls with intercepted process launch; no native rendering, network or executable fixture execution.",
+      "failures": []
+    },
+    {
+      "path": "D:/HAS/main/source-snapshot-20261201/output/asset-discovery-webview-native.json",
+      "sha256": "b26b72259b9295b08656e3142b1ede15a3a31978a7ed80c4591f44481220cd4c",
+      "checks": 18,
+      "scope": "Real installed Windows WebView2 child, private desktop rendering/clicks. Original localhost fixture plus public viewer Play only when explicitly requested.",
+      "failures": []
+    }
+  ],
+  "retained_evidence": [
+    "asset_discovery_preview_webview_2026-11-30.json",
+    "asset_discovery_navigation_2026-12-01.json",
+    "asset_discovery_sites_2026-12-01.json",
+    "asset_discovery_portable_2026-12-01.json",
+    "asset_discovery_community_sources_2026-12-01.json",
+    "asset_discovery_bowlroll_access_2026-12-01.json",
+    "asset_discovery_booth_links_2026-12-01.json",
+    "asset_discovery_port_provenance_2026-12-01.json"
+  ],
+  "limitations": [
+    "36 directory entries are not36 metadata adapters; three public metadata sources supply mixed listings.",
+    "Aplaybox/search/API/thumbnail reuse unverified; homepage fallback only. SFMLab access challenges remain visible.",
+    "BowlRoll website-only; no automatic metadata endpoint allowed.",
+    "Native local/online geometry preview is limited to bounded GLB; native PMX/VRM/MDL/full-material preview not delivered.",
+    "No automatic model download/conversion/execution; explicit public Khronos GLB preview only.",
+    "Native popup/navigation and portable checks retain their original dated scopes; current BOOTH/catalog changes have headless checks, not a new live-site qualification.",
+    "Further creator/source scouting can continue later; directory is not exhaustive.",
+    "Separate native-tracer work and human/device acceptance are outside this Full/browser handoff."
+  ],
+  "new_shared_hooks": 0,
+  "new_tests_run_for_this_audit": false,
+  "preserved_unstaged": [
+    "__pycache__/run.cpython-313.pyc",
+    "output/studio-engine.log"
+  ]
+}
