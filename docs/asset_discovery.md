@@ -1,6 +1,17 @@
 # Asset discovery browser
 
-Current follow-up: `worker/asset-discovery-preview-20261130`, independently checked
+Current continuation: `worker/asset-discovery-community-sources-20261201`, in
+`D:/HAS/asset-browser/checkout-sites-20261201`, following the qualified portable
+browser increment `6857c78b`. The directory now has36 sources, including the20
+requested non-English homepages and three further researched indices/creator pages.
+Current headless checks pass core109/sites168/navigation37, plus actual public
+metadata100→200, English55/Japanese22 and in-flight cancellation. Native menu129
+and portable-browser18 retain their earlier explicit source scopes below.
+New browser profile/cache stays beside the checkout in ignored output; no new
+shared Studio hook is required. Source links, limitations and research evidence:
+[expanded website directory](asset_discovery_sources_2026-12-01.md).
+
+Earlier preview follow-up: `worker/asset-discovery-preview-20261130`, independently checked
 out from `origin/main` `1e59f9fb446b63ce508fc41ca1192f91b8704a7c`.
 The November 30 increment changes discovery modules only; the existing Studio
 hooks remain sufficient. Native website verification is recorded separately below.
