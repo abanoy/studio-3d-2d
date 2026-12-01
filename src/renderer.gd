@@ -30,6 +30,7 @@ var world_environment: WorldEnvironment
 var video_settings: Dictionary={}
 var studio_light: DirectionalLight3D
 var scene_lighting: RefCounted
+var offline_lighting:=preload("res://src/offline_lighting_runtime.gd").new()
 var legacy_materials: RefCounted
 var last_lighting:=""
 var last_framing: Dictionary={}
@@ -281,6 +282,7 @@ func restore_view(value: Dictionary) -> void:
 func _enter_tree() -> void:native_view_closing=false
 
 func _exit_tree() -> void:
+	offline_lighting.cancel()
 	native_view_closing=true
 	if RenderingServer.frame_post_draw.is_connected(dispatch_native_frame):RenderingServer.frame_post_draw.disconnect(dispatch_native_frame)
 	# Complete owner-bound waits while the renderer still exists. Cancellation
@@ -332,27 +334,34 @@ func capture(keys: Array, layers: Array, frame: int, final := false) -> Image:
 			return null
 	capturing_final = final
 	editor_grid.visible = empty_environment and not final and not sequence_instance
-	# Optional SDFGI is history-dependent. Hold this exact authored frame while
-	# spending the project's explicit settling budget, before the final readback.
-	for warmup in range(scene_lighting.indirect.capture_frames(video_settings)):
-		if not begin_native_readback():break
-		var settling_notice:=native_frame_notification
-		await settling_notice.ready
-		finish_native_readback(false)
-		if not native_view_available():break
-	last_capture_error=scene_lighting.indirect.capture_error(video_settings)
-	if not last_capture_error.is_empty():
-		capturing_final=false;editor_grid.visible=empty_environment and not sequence_instance;return null
-	if not begin_native_readback():
-		capturing_final=false;editor_grid.visible=empty_environment and not sequence_instance
-		last_capture_error="Native render view is unavailable.";return null
-	var notification:=native_frame_notification
-	await notification.ready
-	var image: Image=finish_native_readback()
+	var image: Image
+	if final and preload("res://src/offline_lighting_document.gd").settings(video_settings).enabled:
+		image=await offline_lighting.render(self)
+		last_capture_error=offline_lighting.error
+	else:
+		# Optional SDFGI is history-dependent. Hold this exact authored frame while
+		# spending the project's explicit settling budget, before the final readback.
+		for warmup in range(scene_lighting.indirect.capture_frames(video_settings)):
+			if not begin_native_readback():break
+			var settling_notice:=native_frame_notification
+			await settling_notice.ready
+			finish_native_readback(false)
+			if not native_view_available():break
+		last_capture_error=scene_lighting.indirect.capture_error(video_settings)
+		if not last_capture_error.is_empty():
+			capturing_final=false;editor_grid.visible=empty_environment and not sequence_instance;return null
+		if not begin_native_readback():
+			capturing_final=false;editor_grid.visible=empty_environment and not sequence_instance
+			last_capture_error="Native render view is unavailable.";return null
+		var notification:=native_frame_notification
+		await notification.ready
+		image=finish_native_readback()
 	if native_view_available() and world_runtime:world_runtime.evaluate(frame,false,"",video_settings)
 	capturing_final = false
 	editor_grid.visible = empty_environment and not sequence_instance
-	if image==null:last_capture_error="Native render view closed before this frame completed.";return null
+	if image==null:
+		if last_capture_error.is_empty():last_capture_error="Native render view closed before this frame completed."
+		return null
 	image.convert(Image.FORMAT_RGBA8)
 	if sequence_instance:image=preload("res://src/sequence_pixels.gd").straight(image)
 	if sequence_runtime:

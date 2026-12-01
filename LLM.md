@@ -8904,3 +8904,8 @@ Raw inventorySHA6e1d19192880c6c1cfa9324a409c1b21035981be1fb5af09712874fb3a78b7c8
 Rotation20/cache47/Miku54 remain scoped; no newFull or acceptance promotion.
 Independent fair-budget and moving-root hair work is still unmerged. Keep all
 private fixtures, failed experiments and protected review/checkouts intact.
+
+
+## 2026-11-30 lighting worker: real offline Cycles CPU path tracing
+
+Isolated origin/main1e59f9fb branch adds opt-in saved samples/bounces/exposure, evaluated PBR/skinned+shape snapshot, external existing Blender5.1.2 CPU rendering, final preview/movie dispatch and owned cancellation. No tools installed or original assets/materials changed. Final focused snapshot16/appwriter40/coldreader8 pass, plus actual0/1/4bounce images and two540p24 two-frame movies; exact finalpreview/PNG and cold pixels, overlays/Undo verified. GPU/native raster regression pending serial slot; no complete suite or physical UI acceptance claim. See docs/offline_path_traced_lighting.md and docs/benchmarks/offline_pathtrace_2026-11-30.json. Initial authoring/test-layout failures preserved separately; unsupported shaders refuse actionably.

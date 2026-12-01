@@ -3719,7 +3719,7 @@ Draw returns to the animated shot.")
 	if toast:
 		advanced(recovery_status)
 		recovery_status.theme_type_variation = "CaptionLabel"
-	cancel_button = button(footer, "Cancel export", func(): cancel_export = true; if encoder: encoder.cancel())
+	cancel_button = button(footer, "Cancel export", func(): cancel_export = true; renderer.offline_lighting.cancel(); if encoder: encoder.cancel())
 	cancel_button.visible = false
 	style_app_footer()
 	set_advanced(false)
@@ -5270,6 +5270,7 @@ func _notification(what: int) -> void:
 			message("Cancelling project operation. Close again after it stops.")
 		elif exporting:
 			cancel_export = true
+			renderer.offline_lighting.cancel()
 			if encoder: encoder.cancel()
 			message("Cancelling export. Close again after it stops.")
 		elif dirty: confirm_action("Close with unsaved edits?", quit_studio)

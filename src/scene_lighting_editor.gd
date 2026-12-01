@@ -43,6 +43,7 @@ var voxel_fields: VBoxContainer
 var voxel_positions: Array=[]
 var voxel_sizes: Array=[]
 var voxel_quality: OptionButton
+var offline_editor: RefCounted
 
 func setup(owner_app: Control) -> void:
 	app=owner_app
@@ -134,6 +135,7 @@ func build() -> void:
 	add_buttons.append(app.button(indirect_actions,"Rebuild from current environment",rebuild_indirect))
 	var indirect_note: Label=app.label(indirect_fields,"Use Lit with python run.py --forward-plus. SDFGI: environments contribute; models receive only. VoxelGI: one bounded room, static environment bake and dynamic model GI. Apply starts a bake that can pause Studio; reopening regenerates it from the saved settings and assets. Rebuild after changing static geometry. Custom shaders cannot provide static bake colors; thin/cutout walls can leak. Export holds each exact frame for the settling budget. These are approximations, not path tracing.");indirect_note.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	indirect_status=app.label(indirect_fields,"");indirect_status.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	offline_editor=preload("res://src/offline_lighting_editor.gd").new(self,box)
 	hint=app.label(box,"");hint.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 
 func number(parent: Control,title: String,minimum: float,maximum: float,step: float) -> SpinBox:
@@ -205,7 +207,7 @@ func refresh() -> void:
 	if not limits.is_empty():message+="\n"+limits
 	if data.get("reflection",{}).get("enabled",false) and data.ambient_energy<=0:message+="\nRoom reflections need Ambient fill above 0 with this Compatibility setup. Try 0.3 and Apply fill."
 	if not Runtime.reflections_supported():message+="\nRoom reflections require Forward+: launch python run.py --forward-plus. Saved probe settings are retained; Compatibility continues to use authored direct lights and fill."
-	hint.text=message;refreshing=false
+	hint.text=message;offline_editor.refresh();refreshing=false
 
 func select(index: int) -> void:
 	if refreshing or index<0 or index>=ids.size():return

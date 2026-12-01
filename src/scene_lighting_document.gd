@@ -29,6 +29,9 @@ static func error(value: Variant) -> String:
 	if not value is Dictionary or value.get("format")!=FORMAT:return "Unsupported scene lighting document."
 	if not value.get("lights") is Array or value.lights.size()>MAX_LIGHTS:return "Scene lighting supports up to 64 authored lights."
 	if not triple(value.get("ambient_color"),0,1) or not number(value.get("ambient_energy"),0,4):return "Ambient fill needs an RGB color and intensity from 0 to 4."
+	if value.has("offline"):
+		var why:=preload("res://src/offline_lighting_document.gd").error(value.offline)
+		if not why.is_empty():return why
 	if value.has("indirect"):
 		var gi=value.indirect
 		if not gi is Dictionary or not gi.get("enabled") is bool:return "Invalid indirect-light setting."

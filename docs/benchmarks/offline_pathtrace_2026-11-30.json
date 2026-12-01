@@ -1,0 +1,115 @@
+{
+  "base_revision": "1e59f9fb446b63ce508fc41ca1192f91b8704a7c",
+  "source_sha256": {
+    "src/app.gd": "d833e323d470c2407a99d27914476c15bab0657c771c528a464ea5d6643643b9",
+    "src/renderer.gd": "8b83731d56fcc14de77fc80f6e6200b770b674c65e0d43f96528677c979a4875",
+    "src/scene_lighting_document.gd": "184c4e87f7b9e5241e22d74683ab911a714fab7767d4ec01757a3c6879cf3276",
+    "src/scene_lighting_editor.gd": "ad7890712f7a65a85d0989b1289b061115f9d08ebbcb165faccb54f8313ce47d",
+    "src/offline_lighting_document.gd": "adb349683cc1439ca97beee02ecde2d286793dd329b5dcb21432e31450b6c9ff",
+    "src/offline_scene_snapshot.gd": "4f516ecba935da7f299546403c07d1927db11b82e7280d15b1f4464c4ab58259",
+    "src/offline_lighting_runtime.gd": "9edbfce7a5fd89c13b0c0407c384fd85b19af167f1b42d13aa3ef0f3f4c11f44",
+    "src/offline_lighting_editor.gd": "510b4fdd19da9c49edcfaba3f414311a6c7a85d4d44a57456aba5d22ec77f578",
+    "tools/offline_cycles.py": "849d91a9814c557bd270c6320204891947549531fa6624b84f987ac6d130d11c",
+    "tests/offline_lighting_smoke.gd": "76ec56e19db3796d06a2d81a87ff5cb058f05c9cadc9b0f183084b9c66360fd6",
+    "tests/offline_lighting_app.gd": "335dbbca5120d95aa32bbd5f150b7287db907d8829714d8d84405ec23408378b",
+    "tests/offline_bounce_pixels.gd": "28600bb53c49203a52dd86c3b416646eb2381f1ab55c4d42e922f0ff2f9e8601",
+    "tests/verify_offline_lighting.py": "4fe6f3597f778817e50895c8d5a4a8dbe7e1f47c32d65e179d103b7761d294ae"
+  },
+  "result_sha256": "61fbfac049ef56c98878cdbfc05d99ba2cda6a76f7e0500a1c5290ca54430151",
+  "checks": {
+    "snapshot_and_pose": 16,
+    "app_writer": 40,
+    "cold_portable_reader": 8,
+    "failures": 0
+  },
+  "render_device": "Cycles CPU; Blender5.1.2; four threads; no denoising/adaptive sampling",
+  "real_bounce_renders": {
+    "0": {
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "max_bounces": 0,
+      "blender": "5.1.2",
+      "width": 192,
+      "height": 144,
+      "seconds": 2.549020300000848
+    },
+    "1": {
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "max_bounces": 1,
+      "blender": "5.1.2",
+      "width": 192,
+      "height": 144,
+      "seconds": 2.604608299996471
+    },
+    "4": {
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "max_bounces": 4,
+      "blender": "5.1.2",
+      "width": 192,
+      "height": 144,
+      "seconds": 3.243875100000878
+    }
+  },
+  "bounce_pixels": {
+    "gray_box_shadowed_face": {
+      "0": [
+        0.000261437923957904,
+        0.000261437923957904,
+        0.000261437923957904
+      ],
+      "1": [
+        0.0669281244277954,
+        0.0474509954452515,
+        0.0474509954452515
+      ],
+      "4": [
+        0.0862745364507039,
+        0.0516340057055155,
+        0.0516340057055155
+      ]
+    },
+    "indirect_red_gain": 0.086013098526746,
+    "pass": true
+  },
+  "videos": {
+    "neon": {
+      "codec_name": "h264",
+      "width": 960,
+      "height": 540,
+      "r_frame_rate": "24/1",
+      "nb_read_frames": "2"
+    },
+    "light": {
+      "codec_name": "h264",
+      "width": 960,
+      "height": 540,
+      "r_frame_rate": "24/1",
+      "nb_read_frames": "2"
+    }
+  },
+  "movie_sha256": {
+    "neon": "e77b73aa4eaeb36b51515fefd89dba30a91fc369e9b6ca032b20e064383008c7",
+    "light": "e77b73aa4eaeb36b51515fefd89dba30a91fc369e9b6ca032b20e064383008c7"
+  },
+  "scope": [
+    "Headless Godot app and real external CPU renders, not GPU screenshots or physical UI acceptance.",
+    "Neon and Classic actual offline Apply, Undo/Redo, final preview dialog, animated captures, overlay, movie, cancellation and missing runtime.",
+    "Cold portable HAS reopening reproduces both frames exactly; pre-encode preview/movie PNGs exact.",
+    "Combined shape plus joint geometry checked against independent vertex transform; original source mesh/material/skin preserved."
+  ],
+  "retained_failures": [
+    "Initial snapshot used an ArrayMesh-only primitive query on BoxMesh; fixed by distinguishing mesh type.",
+    "Initial app test omitted Drawing preload; fixed in test.",
+    "Headless HAS progress Window used zero-size root; test now uses ordinary embedded subwindows and1400x900 root."
+  ],
+  "limits": [
+    "One original solid-PBR room and synthetic skinned panel; native custom materials/maps not qualified.",
+    "Light watt/size conversion, physical shadow/falloff and world ambient differ from interactive Godot.",
+    "GPU/native raster branch still awaits focused private-desktop regression; no new complete-suite pass."
+  ]
+}
