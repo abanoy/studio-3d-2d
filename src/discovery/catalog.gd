@@ -34,7 +34,10 @@ const PROVIDERS := [
 	{"id":"3d1", "name":"3D1 Brasil", "mode":"Website only", "home":"https://3d1.com.br/", "note":"Portuguese-language Brazilian CG community with model and scene downloads. Homepage only; some pages are tutorials or other resources."},
 	{"id":"c4dzone", "name":"C4Dzone (IT)", "mode":"Website only", "home":"https://www.c4dzone.com/it/", "note":"Italian Cinema 4D community with model, scan and rigged-character downloads. Homepage only; also contains plugins/tutorials. No automatic software downloads."},
 	{"id":"archinoah", "name":"archinoah (DE)", "mode":"Website only", "home":"https://www.archinoah.de/", "note":"German architecture community with 3D/CAD libraries. Homepage only; formats can need conversion and are not guaranteed Studio imports."},
-	{"id":"plateau", "name":"PLATEAU", "mode":"Website only", "home":"https://www.mlit.go.jp/plateau/", "path_scope":true, "note":"Official Japanese city-model datasets. Homepage only; these are environments/geospatial data, not rigged characters or guaranteed ready-to-import files."}
+	{"id":"plateau", "name":"PLATEAU", "mode":"Website only", "home":"https://www.mlit.go.jp/plateau/", "path_scope":true, "note":"Official Japanese city-model datasets. Homepage only; these are environments/geospatial data, not rigged characters or guaranteed ready-to-import files."},
+	{"id":"baekseo", "name":"MMD 백서 (Korean index)", "mode":"Website only", "home":"https://mmd-baekseo.vercel.app/resources", "note":"Korean curated model/source-link index with on-site filters. Not a file host. Permission badges summarize original terms; read the creator's source. Homepage only; no verified query URL/API or thumbnail reuse permission."},
+	{"id":"mmdybk", "name":"MMD-YBK (Chinese reference)", "mode":"Website only", "home":"https://mmdybk.vercel.app/", "note":"Chinese MMD tutorial/reference wiki and source-navigation index, not a model file host. Homepage only; use its on-site navigation. No model search API or thumbnail reuse permission established."},
+	{"id":"sizu", "name":"sizu MMD (Japanese creator)", "mode":"Website only", "home":"https://www.eonet.ne.jp/~ayame/mmd/", "path_scope":true, "note":"Japanese creator's own Touhou/Yukkuri MMD distribution page, last dated2020. Homepage only; PMX/PMD are mentioned, but individual files, current availability, usage terms and Studio compatibility have not been checked."}
 ]
 # Explicit proper-name aliases, not generated translations. Source and scope in docs.
 const ALIASES := {"hatsune miku":["初音ミク", "初音未来"], "miku hatsune":["初音ミク", "初音未来"], "初音ミク":["Hatsune Miku", "Miku Hatsune", "初音未来"], "初音未来":["Hatsune Miku", "初音ミク"]}
@@ -112,7 +115,15 @@ static func safe_page(url: String) -> bool:
 
 static func _homepage_source_matches(source: Dictionary, url: String) -> bool:
 	var home: String = source.home
-	if source.get("path_scope", false): return url.begins_with(home)
+	if source.get("path_scope", false):
+		if not url.begins_with(home): return false
+		# A shared host's raw prefix must not escape its creator/wiki directory
+		# after normal browser URL normalization.
+		var path := decode_percent(url.substr(url.find("/", 8)).get_slice("?", 0).get_slice("#", 0))
+		if path.contains("\\"): return false
+		for segment in path.split("/"):
+			if segment in [".", ".."]: return false
+		return true
 	if url.begins_with("https://" + home.get_slice("/", 2) + "/"): return true
 	for host in source.get("aliases", []):
 		if url.begins_with("https://" + str(host) + "/"): return true
@@ -121,11 +132,23 @@ static func _homepage_source_matches(source: Dictionary, url: String) -> bool:
 static func looks_like_url(text: String) -> bool:
 	return text.begins_with("www.") or RegEx.create_from_string("^[A-Za-z][A-Za-z0-9+.-]*:").search(text) != null
 
+static func decode_percent(value: String) -> String:
+	# Godot4.6 uri_decode drops '%' on lowercase hex escapes. Normalize only
+	# those escapes, retaining the case and script of the surrounding query.
+	var chunks := PackedStringArray()
+	var start := 0
+	for part in RegEx.create_from_string("%[0-9A-Fa-f]{2}").search_all(value):
+		chunks.append(value.substr(start, part.get_start() - start))
+		chunks.append(part.get_string().to_upper())
+		start = part.get_end()
+	chunks.append(value.substr(start))
+	return "".join(chunks).uri_decode()
+
 static func page_query(url: String) -> String:
 	if not safe_page(url) or not url.contains("?"): return ""
 	for part in url.get_slice("?", 1).get_slice("#", 0).split("&"):
 		if part.get_slice("=", 0) in ["query", "s", "q", "searchtext", "keys", "search"]:
-			return part.substr(part.find("=") + 1).replace("+", " ").uri_decode().left(200) if part.contains("=") else ""
+			return decode_percent(part.substr(part.find("=") + 1).replace("+", " ")).left(200) if part.contains("=") else ""
 	return ""
 
 static func page_provider(url: String) -> String:

@@ -1,7 +1,7 @@
 # Expanded website directory — December 1, 2026
 
-Twenty requested sources are now selectable in Asset discovery, bringing the
-directory to 33. These additions are **Website only**. Select Online, enable
+Twenty requested sources were added to the original13. Three further researched
+sources below bring the current directory to36. These additions are **Website only**. Select Online, enable
 online access, choose a source and press Search. Each new source opens the exact
 homepage below in the existing right browser pane. Studio does not submit the
 typed keywords to these sites: use their on-site search. Switching sources while
@@ -70,8 +70,7 @@ character-discovery source, but a rendered model page must not automatically be
 labeled Downloadable. Its app requires JavaScript; direct text-only retrieval can
 return only that requirement. No public search/download API was established.
 
-Additional leads requiring more verification: [MMD 백서 resources](https://mmd-baekseo.vercel.app/resources)
-(Korean index), [Bahamut MMD board](https://forum.gamer.com.tw/B.php?bsn=60610)
+Additional leads requiring more verification: [Bahamut MMD board](https://forum.gamer.com.tw/B.php?bsn=60610)
 (Traditional Chinese; automated access403), and [奈西MMD](https://www.naiximmd.com/)
 (Chinese forum indexed in search, direct home timed out). These have not been
 added as verified model catalogues.
@@ -108,3 +107,36 @@ claim is made.
 No new Studio hooks are required: adopt `catalog.gd` and `browser.gd` over the
 qualified cf556c13 navigation increment. Existing toolbar/menu and shutdown hooks,
 local import guards, native host and source-only online behavior are unchanged.
+
+## Further integrated sources: Korean, Chinese and Japanese
+
+| Source | Opening page | What was established |
+| --- | --- | --- |
+| MMD 백서 | https://mmd-baekseo.vercel.app/resources | Korean curated source-link index with on-page search and filters. Not a file host; licensing badges summarize original terms and do not replace them. |
+| MMD-YBK | https://mmdybk.vercel.app/ | Chinese MMD tutorial/reference wiki and navigation index. Not a model file host or verified model-search API. |
+| sizu MMD | https://www.eonet.ne.jp/~ayame/mmd/ | Japanese creator's original Touhou/Yukkuri MMD distribution page; PMX/PMD mentioned. Page last dated2020; per-file availability, terms and Studio compatibility remain unqualified. |
+
+Planner inspected the Korean/Chinese public primary pages. The Korean index's
+own search controls and original-source links were visible, but no submitted
+query URL contract, public API or thumbnail reuse permission was established.
+Chinese wiki search likewise does not establish an individual-model catalogue API.
+Both therefore use their documented opening page with on-site navigation. The
+Japanese creator page was inspected as a public primary text page, without
+retrieving its files. Its shared ISP host is trusted only within `/~ayame/mmd/`.
+There is no blanket trust for other eonet creators or other vercel.app sites.
+
+All three support pasted source links and Use this page with Unknown access.
+Saved selections reopen the real production browser offline. They produce no
+synthetic model cards, metadata scraping, thumbnail fetch or automatic import.
+
+The added scoped-host checks exposed a Godot4.6 percent-decoding issue: lowercase
+hex escapes lost their `%` instead of decoding. Normalizing only valid escape
+hex digits before decoding now preserves surrounding case and Japanese text
+during an actual cross-site query transfer. Scoped creator/wiki/ministry links
+also reject plain or encoded dot segments that a browser could normalize outside
+the intended directory. These checks do not bypass any website restriction.
+
+Focused current results: **168 headless site/control checks**, zero metadata
+requests/imports, plus navigation37. The earlier129-check private Windows menu
+result covers the earlier33-source version; it is not relabeled as a36-source
+graphical result. Browser/host/window code is unchanged in this source increment.

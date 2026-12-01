@@ -659,3 +659,11 @@ An initial capture-readiness failure is retained separately: the PNG existed
 before its exclusive native stream closed. The fixture now waits for readable
 complete PNG bytes, retaining the original image/size/pixel assertions. No new
 live-provider search or access claims follow from this local qualification.
+
+The later community-source follow-up adds MMD 백서 (Korean source-link index),
+MMD-YBK (Chinese reference/navigation wiki) and sizu's Japanese creator page,
+bringing the directory to36. Each is homepage-only, clearly distinguished from
+an API/model host. It also preserves Japanese words in lowercase-escaped pasted
+queries and rejects scoped shared-host paths that normalize into another directory.
+See the source directory for evidence and limitations. Current focused sites168
+and navigation37 pass; earlier native menu/portable results keep their original scope.

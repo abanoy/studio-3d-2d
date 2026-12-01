@@ -9107,3 +9107,30 @@ assertions. Corrected retry18 passes, child8484/e009bb45 receipt,4.641s, private
 job/desktop closed, no foreground. Actual default host discovery, D-output profile,
 rendered pixels, native pointer and host exit/same-profile reopen proved. Composite
 inspected; no live website/model requests. Graphics slot explicitly returned.
+
+## 2026-12-01 — Three researched community/creator sources
+
+Separate follow-up worker/asset-discovery-community-sources-20261201 from6857c78b,
+same verified D checkout. Qualified portable branch remains untouched. Adds
+Korean MMD 백서 source-link index, Chinese MMD-YBK reference wiki and Japanese
+sizu creator page, homepage-only and explicit non-host/old-page limitations.
+Planner supplied primary-page research for Korean/Chinese indices; Japanese
+creator primary text was inspected earlier. No files or thumbnail rights assumed.
+No shared app/runtime/renderer edits; only discovery catalogue and focused test.
+
+Initial scoped-link tests exposed Godot4.6 uri_decode behavior with lowercase
+hex (%2e became2e). Normalizing only escape hex before decoding fixes actual
+multilingual query transfer without lowercasing surrounding text. Scoped shared
+ISP/wiki/ministry links reject plain/encoded dot segments and backslashes;
+unrelated project hosts are not trusted. Tests retain those regression cases.
+
+Focused168 site controls pass:36-source selector, all23 homepage routes, offline
+guards, exact pasted source URLs/Unknown kept links, real saved-selection browser
+reopen for all3, no metadata/import, three theme bounds. Navigation37 passes.
+Prior native129/portable18 retain earlier source scopes; no GUI run invented.
+Owner-authorized Planner continues broader source scouting; Aplaybox access
+approval denial remains respected and its search/API/thumbnail methods unverified.
+Existing2 runtime pyc/log modifications preserved and excluded from commits.
+
+Current36-source core browsing/metadata fixture also passes109 after the catalogue
+change; no broad full suite or native18 repeat.

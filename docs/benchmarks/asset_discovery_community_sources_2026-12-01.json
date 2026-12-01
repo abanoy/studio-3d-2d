@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-01",
+  "branch": "worker/asset-discovery-community-sources-20261201",
+  "base": "6857c78bc1c197faa4fe24b00103fae7b1202896",
+  "workspace": "D:/HAS/asset-browser/checkout-sites-20261201",
+  "added": [
+    {
+      "id": "baekseo",
+      "url": "https://mmd-baekseo.vercel.app/resources",
+      "kind": "Korean curated original-source link index",
+      "evidence": "Planner public primary-page inspection; visible search/filter controls, not submitted query URL/API."
+    },
+    {
+      "id": "mmdybk",
+      "url": "https://mmdybk.vercel.app/",
+      "kind": "Chinese tutorial/reference/navigation wiki",
+      "evidence": "Planner public primary-page inspection; no verified model API/thumbnail permission."
+    },
+    {
+      "id": "sizu",
+      "url": "https://www.eonet.ne.jp/~ayame/mmd/",
+      "kind": "Japanese original-creator MMD distribution page",
+      "evidence": "Previously inspected primary public text with PMX/PMD and Touhou/Yukkuri names; page dated2020; no files/individual license audited."
+    }
+  ],
+  "total_providers": 36,
+  "new_sources_mode": "Website only, exact opening page; no fetched model cards/format/access claims",
+  "cpu": {
+    "sites": {
+      "checks": 168,
+      "display_driver": "headless",
+      "failures": [],
+      "metadata_requests": 0,
+      "providers_added": 23,
+      "scope": "Production36-site directory/controls with authenticated native-host fixture, all23 exact homepage routes, permalink/Unknown labels, real browser preference reopen and three theme layouts. No live website availability or native-render claim."
+    },
+    "navigation": 37,
+    "core": 109
+  },
+  "initial_failure": {
+    "checks": 159,
+    "failures": 2,
+    "cause": "Lowercase percent escapes were not decoded by Godot4.6; scoped paths containing encoded dot segments incorrectly passed. Fixed by normalizing only escape hex; original cases retained."
+  },
+  "graphical_scope": "No new graphical/live-provider qualification claimed. Prior33-source menu129 and portable18 native results remain historical. Browser/host/window source unchanged.",
+  "new_shared_hooks": 0,
+  "model_downloads": 0,
+  "source_sha256": {
+    "src/discovery/catalog.gd": "47388c69d8fe306b467e07486e05da4a820df1b6c1179e4937b2b6ee10c8795b",
+    "tests/asset_discovery_sites.gd": "2d558373de868d5ed216eeb444d1155c1b004b89157ad4b5293e1cceffa26f74"
+  },
+  "preserved_unstaged": [
+    "__pycache__/run.cpython-313.pyc",
+    "output/studio-engine.log"
+  ]
+}
