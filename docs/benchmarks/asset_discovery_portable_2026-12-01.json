@@ -23,19 +23,98 @@
     "fixture Variant inference parse error fixed with explicit String",
     "expected unavailable parent originally emitted Godot mkdir ERROR; now detected before mkdir"
   ],
-  "native_status": "Prepared --portable-only original-local-HTML check, awaiting assigned graphics slot; no pass yet",
+  "native_status": "PASS18 actual Windows WebView2 private original-local-HTML startup/pixels/pointer/close/reopen; job/desktop closed, no owner focus, graphics slot explicitly released.",
   "no_model_download_or_install": true,
   "new_shared_hooks": 0,
   "source_sha256": {
     "src/discovery/embedded_web.gd": "04217806be41d7e29cbf557af2201fdfd7052872c5a981eee11cd55649a01065",
     "src/discovery/web_runtime_paths.gd": "a26a7a219236cb17b709e6fe11491a14a0fd55e0d5487c1f159f5a605c5599c5",
     "tests/asset_discovery_runtime.gd": "9fdc9a400423e3601b94685bd09b71098263158853a337527a4f097c5b0f334f",
-    "tests/asset_discovery_webview_native.gd": "ff762284b5dfcd2f5cfe19b32c025d56c8a10be3614305331c5a361b9c4aa804",
+    "tests/asset_discovery_webview_native.gd": "124236dda2c58f6ab6d924c486f34da6b132dd72512b42c5773b6163130ed887",
     "tests/verify_asset_discovery.py": "6e602837a6b71154329e3d99fe60cefccff7caf40137f228c0101957701b8e0f",
     "tests/verify_discovery_webview_native.py": "38f82ff0e5c2abb5eb54b9bcf9b045d9d80f08026adedf0789f22b582195b0b1"
   },
   "preserved_unstaged": [
     "__pycache__/run.cpython-313.pyc",
     "output/studio-engine.log"
-  ]
+  ],
+  "native": {
+    "production_commit": "4436c7992406570e32b62312f8252dc3f1e476f2",
+    "first_exec_session": 10592,
+    "first_report": {
+      "captures": "D:/HAS/asset-browser/checkout-sites-20261201/output/discovery-webview-native-28460",
+      "checks": 15,
+      "failures": [
+        "real WebView2 capture neon-catalogue"
+      ],
+      "observations": {
+        "host_configuration": "",
+        "host_pid": 25768,
+        "native_pointer_9": "{\"clicked\": true, \"target\": {\"hwnd\": 1772434, \"class\": \"Chrome_RenderWidgetHostHWND\", \"rect\": [1570, 551, 2259, 1072]}, \"desktop\": \"HAS_Test_d04439a80480438fa3c5b6916bacbf31\", \"parent_client\": [1020, 270, 2260, 1130], \"expected\": [1570, 551, 2259, 1072], \"fits\": true, \"aligned\": true}\r\n",
+        "profile": "D:/HAS/asset-browser/checkout-sites-20261201/output/discovery-web-profile",
+        "start_message": "Browse normally, then choose Use this page. This keeps a link with Unknown access."
+      },
+      "scope": "Real installed Windows WebView2 child, private desktop rendering/clicks. Original localhost fixture plus public viewer Play only when explicitly requested.",
+      "local_fixture_requests": [
+        "/",
+        "/favicon.ico",
+        "/model",
+        "/favicon.ico",
+        "/",
+        "/favicon.ico"
+      ]
+    },
+    "first_receipt": {
+      "format": "studio_private_desktop_1",
+      "desktop": "HAS_Test_d04439a80480438fa3c5b6916bacbf31",
+      "desktop_switch_requested": false,
+      "private_window_seen": true,
+      "child_desktop_confirmed": true,
+      "maximum_owned_windows": 9,
+      "foreground_child_observed": false,
+      "exit": 1,
+      "child_pid": 28460,
+      "job_closed": true,
+      "desktop_closed": true,
+      "seconds": 8.514
+    },
+    "first_failure": "Screenshot file unreadable before CapturePreview released exclusive write stream; completed PNG appeared later. Preserved failure; fixture now waits for readable complete PNG before original image/pixel assertions.",
+    "final_report": {
+      "captures": "D:/HAS/asset-browser/checkout-sites-20261201/output/discovery-webview-native-8484",
+      "checks": 18,
+      "failures": [],
+      "observations": {
+        "host_configuration": "",
+        "host_pid": 2808,
+        "native_pointer_12": "{\"clicked\": true, \"target\": {\"hwnd\": 5508478, \"class\": \"Chrome_RenderWidgetHostHWND\", \"rect\": [1570, 551, 2259, 1072]}, \"desktop\": \"HAS_Test_f2c3db3e99804ab891443cc7f42e0885\", \"parent_client\": [1020, 270, 2260, 1130], \"expected\": [1570, 551, 2259, 1072], \"fits\": true, \"aligned\": true}\r\n",
+        "profile": "D:/HAS/asset-browser/checkout-sites-20261201/output/discovery-web-profile",
+        "start_message": "Browse normally, then choose Use this page. This keeps a link with Unknown access."
+      },
+      "scope": "Real installed Windows WebView2 child, private desktop rendering/clicks. Original localhost fixture plus public viewer Play only when explicitly requested.",
+      "local_fixture_requests": [
+        "/",
+        "/favicon.ico",
+        "/model",
+        "/favicon.ico",
+        "/",
+        "/favicon.ico"
+      ]
+    },
+    "final_receipt": {
+      "format": "studio_private_desktop_1",
+      "desktop": "HAS_Test_f2c3db3e99804ab891443cc7f42e0885",
+      "desktop_switch_requested": false,
+      "private_window_seen": true,
+      "child_desktop_confirmed": true,
+      "maximum_owned_windows": 9,
+      "foreground_child_observed": false,
+      "exit": 0,
+      "child_pid": 8484,
+      "job_closed": true,
+      "desktop_closed": true,
+      "seconds": 4.641
+    },
+    "inspected_capture": "output/discovery-webview-native-8484/neon-catalogue-composite.png",
+    "live_provider_requests": 0
+  }
 }

@@ -49,11 +49,18 @@ func capture(name: String) -> void:
 	var capture_name := name + ("-%d" % OS.get_process_id() if portable else "") + ".png"
 	browser.web_view.send("capture\t" + capture_name)
 	var path := ProjectSettings.globalize_path("res://output").path_join(capture_name) if portable else folder.path_join(capture_name)
-	var end := Time.get_ticks_msec() + 5000
-	while not FileAccess.file_exists(path) and Time.get_ticks_msec() < end: await process_frame
-	await create_timer(0.15).timeout
+	var end := Time.get_ticks_msec() + 10000
+	var bytes := PackedByteArray()
+	# CapturePreview creates the file before releasing its exclusive write stream.
+	# Wait for readable, complete PNG data rather than a fixed delay after creation.
+	while Time.get_ticks_msec() < end:
+		var stream := FileAccess.open(path, FileAccess.READ)
+		if stream != null:
+			bytes = stream.get_buffer(stream.get_length()); stream.close()
+			if bytes.size() > 12 and bytes.slice(bytes.size() - 12).hex_encode() == "0000000049454e44ae426082": break
+		await process_frame
 	var image := Image.new()
-	check(image.load(path) == OK, "real WebView2 capture " + name)
+	check(not bytes.is_empty() and image.load_png_from_buffer(bytes) == OK, "real WebView2 capture " + name)
 	if not image.is_empty():
 		if portable: image.save_png(folder.path_join(name + ".png"))
 		check(image.get_width() > 250 and image.get_height() >= 150, "native website has usable pixel area " + name)
