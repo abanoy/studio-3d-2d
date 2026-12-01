@@ -83,6 +83,25 @@ HAS reopening. It does not claim physical mouse/UI visual acceptance or a new
 complete-suite pass. Graphical UI tests must still use the existing private
 desktop launcher and the coordinated GPU slot.
 
+Qualification on November30: **64 CPU checks** (snapshot16, app40, cold reader8)
+and **12 private graphical checks** pass. Routed controls/preview work in Neon and
+Classic; switching CPU rendering off returns the exact original native raster
+frame. The Compatibility/Intel Arc private job closed without foreground focus.
+Actual point, directional and spot Cycles CPU renders all produce illumination.
+The shadowed gray face's mean red channel rises from0.00026 at zero bounces to
+0.06693 at one and0.08627 at four (32samples,192×144 original fixture).
+Both movie probes are H.264,960×540,24fps,two frames. Full native maps, physical
+owner acceptance, high-resolution throughput and other Blender versions are not
+qualified. Blender5.1.2 emits a future6.0 `World.use_nodes` deprecation warning;
+current renders succeed. The first CPU packet's pending-GUI note is historical;
+the follow-up GUI packet records its completed result.
+
+Reproduce the GUI scope with `python -B tests/verify_offline_lighting.py --gui`
+only when the serial GPU slot is assigned. The runner uses the existing private
+desktop launcher; it has no visible fallback. See
+[`offline_pathtrace_gui_2026-11-30.json`](benchmarks/offline_pathtrace_gui_2026-11-30.json)
+and the earlier CPU packet for compact evidence; raw images/movies stay private.
+
 Research references: [Cycles light paths and bounce controls](https://docs.blender.org/manual/en/4.5/render/cycles/render_settings/light_paths.html),
 [Godot glTF export](https://docs.godotengine.org/en/4.6/classes/class_gltfdocument.html),
 [Godot camera FOV conventions](https://docs.godotengine.org/en/4.6/classes/class_camera3d.html).

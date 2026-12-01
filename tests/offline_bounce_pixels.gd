@@ -13,5 +13,14 @@ func _initialize() -> void:
 		values[str(count)]=[total.x/pixels,total.y/pixels,total.z/pixels]
 	print("BOUNCE_PIXELS "+JSON.stringify(values))
 	var success: bool=values["4"][0]>values["0"][0]+.025
-	var file:=FileAccess.open(folder.path_join("bounce-pixels.json"),FileAccess.WRITE);file.store_string(JSON.stringify({"gray_box_shadowed_face":values,"indirect_red_gain":values["4"][0]-values["0"][0],"pass":success}));file.close()
+	var light_pixels:={}
+	for kind in ["sun","spot"]:
+		var image:=Image.load_from_file(folder.path_join(kind+"/traced.png"));var total:=0.
+		if image:
+			for y in range(image.get_height()):
+				for x in range(image.get_width()):
+					var color:=image.get_pixel(x,y);total+=color.r+color.g+color.b
+		light_pixels[kind]=total;success=success and total>1.
+	print("LIGHT_PIXELS "+JSON.stringify(light_pixels))
+	var file:=FileAccess.open(folder.path_join("bounce-pixels.json"),FileAccess.WRITE);file.store_string(JSON.stringify({"gray_box_shadowed_face":values,"indirect_red_gain":values["4"][0]-values["0"][0],"light_pixels":light_pixels,"pass":success}));file.close()
 	quit(0 if success else 1)

@@ -17,6 +17,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--render', action='store_true')
     parser.add_argument('--app', action='store_true', help='Actual app CPU capture, movies and cold portable reopen')
+    parser.add_argument('--gui', action='store_true', help='Routed controls and native-raster regression on the existing private Windows desktop')
     args = parser.parse_args()
     folder = ROOT / 'output' / ('offline-cpu-' + str(time.time_ns()))
     folder.mkdir(parents=True)
@@ -35,6 +36,20 @@ def main():
     assert result.returncode == 0 and 'SCRIPT ERROR' not in log and 'FAIL ' not in log
     report = json.loads((folder / 'snapshot-result.json').read_bytes())
     assert report['failures'] == 0
+    if args.gui:
+        assert os.name == 'nt', 'Graphical checks require the existing private Windows desktop launcher'
+        launch = command('tests/offline_lighting_gui.gd', headless=False,
+                         extra=['--log-file', str(folder / 'gui-engine.log'), '--', str(folder)])
+        result = subprocess.run(launch, env=env, capture_output=True, text=True, timeout=240)
+        log = result.stdout + result.stderr
+        (folder / 'gui-launcher.log').write_text(log, encoding='utf-8')
+        print(log, flush=True)
+        assert result.returncode == 0 and not any(s in log for s in ['SCRIPT ERROR', 'ERROR:', 'FAIL ', 'ObjectDB instances leaked'])
+        report['gui'] = json.loads((folder / 'gui-result.json').read_bytes())
+        assert report['gui']['failures'] == 0
+        receipt = json.loads(Path(launch[launch.index('--receipt') + 1]).read_bytes())
+        assert receipt['exit'] == 0 and receipt['job_closed'] and receipt['desktop_closed'] and receipt['child_desktop_confirmed'] and not receipt['foreground_child_observed']
+        report['private_desktop'] = receipt
     if args.app:
         report['app'] = []
         for phase in ['writer', 'reader']:
@@ -79,6 +94,21 @@ def main():
             receipt['seconds'] = time.monotonic() - started
             report['renders'][str(bounces)] = receipt
             print('PASS real CPU Cycles render:', bounces, 'bounces', receipt['seconds'], 's', flush=True)
+        for kind in ['sun', 'spot']:
+            target = folder / kind
+            target.mkdir()
+            shutil.copyfile(folder / 'scene.glb', target / 'scene.glb')
+            recipe['lights'][0]['type'] = kind
+            recipe['lights'][0]['angle'] = 35
+            (target / 'frame.json').write_text(json.dumps(recipe), encoding='utf-8')
+            result = subprocess.run([blender, '--background', '--factory-startup', '--disable-autoexec',
+                                     '--python-exit-code', '1', '--python', str(ROOT / 'tools/offline_cycles.py'),
+                                     '--', str(target)], env=env, capture_output=True, text=True, timeout=180,
+                                    creationflags=subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0)
+            (target / 'render.log').write_text(result.stdout + result.stderr, encoding='utf-8')
+            assert result.returncode == 0, result.stdout + result.stderr
+            report['renders'][kind] = json.loads((target / 'result.json').read_bytes())
+            print('PASS real CPU light type:', kind, flush=True)
         result = subprocess.run(command('tests/offline_bounce_pixels.gd', headless=True,
                                        extra=['--', str(folder)]), env=env,
                                 capture_output=True, text=True, timeout=30)

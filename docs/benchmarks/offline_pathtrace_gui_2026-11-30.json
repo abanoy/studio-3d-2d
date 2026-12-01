@@ -1,0 +1,76 @@
+{
+  "production_revision": "a5f9a41d1297bd9dc6481773a828aa6962c9d072",
+  "production_sources_identical_to_cpu_qualification": true,
+  "gui_checks": 12,
+  "failures": 0,
+  "exec_session": 10334,
+  "private_desktop": {
+    "format": "studio_private_desktop_1",
+    "desktop": "HAS_Test_fcbab15d595947649bc9025390c71586",
+    "desktop_switch_requested": false,
+    "private_window_seen": true,
+    "child_desktop_confirmed": true,
+    "maximum_owned_windows": 9,
+    "foreground_child_observed": false,
+    "exit": 0,
+    "child_pid": 27080,
+    "job_closed": true,
+    "desktop_closed": true,
+    "seconds": 19.071
+  },
+  "themes": [
+    "Neon",
+    "Classic"
+  ],
+  "native_raster_after_off_equals_before": "exact RGBA in both themes",
+  "gui_verification_sha256": "0d1385d47c44f418ba7d96935caa39d3025c039c794977a2433706e79964974e",
+  "screenshots_sha256": {
+    "neon-offline-panel.png": "9f06c4d4a2706fb2c599f0d13836358b59c198151848e4978884ad4b8d68af7f",
+    "neon-offline-preview.png": "1efafd07453285bbc504c85c2d0505e786005790de279258e0bd99fe9d15a512",
+    "light-offline-panel.png": "f10c986fab8c6d4f13675af535f7ffc7aa80030315cce4af39f4c05e0d4bf54f",
+    "light-offline-preview.png": "54ae2f057595e04311690a03ddaf5c4172ce203067c7946216d753cedb401134"
+  },
+  "extra_real_cpu_light_types": {
+    "sun": {
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "max_bounces": 4,
+      "blender": "5.1.2",
+      "width": 192,
+      "height": 144
+    },
+    "spot": {
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 32,
+      "max_bounces": 4,
+      "blender": "5.1.2",
+      "width": 192,
+      "height": 144
+    }
+  },
+  "visible_cpu_light_pixels": {
+    "spot": 1108.02356509632,
+    "sun": 1094.77258559363
+  },
+  "cpu_light_verification_sha256": "bbe7be9c9103e28274745a0b6165c6a9d12094625c62a5d6875b52245497e150",
+  "test_sources_sha256": {
+    "tests/offline_lighting_gui.gd": "5123c7a3ff4157c089ee8a71ec48028b79c44ac492b384589e29e94666be4042",
+    "tests/offline_bounce_pixels.gd": "6d012038ec8fae757d85b1407ee5805600994679512a0e4e8bd8e201529e7654",
+    "tests/verify_offline_lighting.py": "b2398e2373378d0237f8e3f8c907a05b038d88fd1e50889e07ce46a78ac4853d"
+  },
+  "scope": [
+    "Routed folded controls, Apply, actual current-frame CPU result dialog and returning to native renderer in both themes.",
+    "No production source fixes needed after initial published CPU checkpoint.",
+    "Additional sun/spot images complement point-light0/1/4bounce renders.",
+    "Private media and generated assets are not committed. GPU explicitly released to primary after session10334 exit0."
+  ],
+  "warnings": [
+    "Blender5.1.2 reports World.use_nodes deprecation expected in6.0; current version works."
+  ],
+  "limits": [
+    "Original procedural PBR fixtures only; this is not native-map appearance or physical owner acceptance.",
+    "No new complete suite pass or installed Studio update."
+  ]
+}
