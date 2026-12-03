@@ -1,39 +1,51 @@
 {
   "format": "has_rtx_role_handoffs_1",
-  "state": "preparing",
-  "note": "No archives uploaded. Each role gets its own ZIP and standalone prompt; finalized checksums will replace nulls after local ZIP validation.",
+  "state": "ready",
+  "coordination_branch": "rtx-laptop-coordination-20261203",
+  "protocol_snapshot_commit": "f03032bbb32927e50281ffd17889a07a5b85cf34",
+  "folder_url": "https://github.com/abanoy/studio-3d-2d/tree/rtx-laptop-coordination-20261203/coordination/rtx-laptop",
+  "review_pr_url": "https://github.com/abanoy/studio-3d-2d/pull/4",
+  "note": "Four separately supplied role ZIPs; archives and binaries are not hosted in GitHub. Original reviewed handoff remains unchanged. No GPU execution occurred.",
   "roles": {
     "01-runtime": {
       "report_branch": "rtx-worker-01-runtime-20261203",
-      "zip_filename": null,
-      "zip_sha256": null,
-      "zip_bytes": null,
-      "prompt_filename": null,
-      "prompt_sha256": null
+      "zip_filename": "01 Runtime Laptop Owner.zip",
+      "zip_sha256": "947ecac2e826fa28e083333610f3e4397fc548eae81187341cc79a559a32d618",
+      "zip_bytes": 765221,
+      "prompt_filename": "01 Runtime Laptop Owner.prompt.txt",
+      "prompt_sha256": "cb4ff87d837960f6c5904e988c4bba3f59f7c13ca129d52afbec21095543a299",
+      "files": 97,
+      "crc_and_all_hashes_verified": true
     },
     "02-adapter": {
       "report_branch": "rtx-worker-02-adapter-20261203",
-      "zip_filename": null,
-      "zip_sha256": null,
-      "zip_bytes": null,
-      "prompt_filename": null,
-      "prompt_sha256": null
+      "zip_filename": "02 HAS Adapter Integration.zip",
+      "zip_sha256": "289eda26d24f664dd6355f925ae31ba5df45241e38afe7868e1abed9fbd67f7f",
+      "zip_bytes": 172300,
+      "prompt_filename": "02 HAS Adapter Integration.prompt.txt",
+      "prompt_sha256": "e906a1af46a539e81fd568d2af4006bc679aa8fe9d66ac403da975b43903f17a",
+      "files": 63,
+      "crc_and_all_hashes_verified": true
     },
     "03-image": {
       "report_branch": "rtx-worker-03-image-20261203",
-      "zip_filename": null,
-      "zip_sha256": null,
-      "zip_bytes": null,
-      "prompt_filename": null,
-      "prompt_sha256": null
+      "zip_filename": "03 Lighting and Image Qualification.zip",
+      "zip_sha256": "17153718a99f2e43544fe328545c39a509e81e088c414dac5ef9373ef2efaa15",
+      "zip_bytes": 164420,
+      "prompt_filename": "03 Lighting and Image Qualification.prompt.txt",
+      "prompt_sha256": "11e29cde0be9c6279c382d2fdfdd3268ce3bf93e397bb4f09182de5110d88ea5",
+      "files": 61,
+      "crc_and_all_hashes_verified": true
     },
     "04-audit": {
       "report_branch": "rtx-worker-04-audit-20261203",
-      "zip_filename": null,
-      "zip_sha256": null,
-      "zip_bytes": null,
-      "prompt_filename": null,
-      "prompt_sha256": null
+      "zip_filename": "04 Packaging and License Audit.zip",
+      "zip_sha256": "15fddcdfc81ae491b881695e8016081032b0ca39c663d907c79f801019b89c4d",
+      "zip_bytes": 765013,
+      "prompt_filename": "04 Packaging and License Audit.prompt.txt",
+      "prompt_sha256": "487d2d3f5a1604ed692f7c880eb15a425d0cc7ba37603f5eeb9efca1069c844a",
+      "files": 97,
+      "crc_and_all_hashes_verified": true
     }
   }
 }
