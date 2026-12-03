@@ -35,7 +35,7 @@ This JSON ledger is a cooperative scheduling record, not an OS lock, automatic s
 
 ## Runtime gate
 
-Only the coordinator may set `runtime_gate.state=passed`, referencing an immutable runtime report commit and path. The report must pass `runtime-report.schema.json`, state `result=passed`, identify actual assigned GPU execution and active `pathtrace`, and attest matching pinned inputs, launcher exit 0/completed=true, generation/dimension/BMP/opaque-alpha validation and owned process cleanup. Its real image, receipt and result hashes must be present.
+Only the coordinator may set `runtime_gate.state=passed`, referencing an immutable runtime report commit and path. The report must pass the exact applicable pinned schema (`runtime-report.schema.json` for the original launcher; [recovery v2 schema](recoveries/runtime-setup-v2-report.schema.json) for the explicitly reviewed v2 launcher), state `result=passed`, identify actual assigned GPU execution and active `pathtrace`, and attest matching pinned inputs, launcher exit 0/completed=true, generation/dimension/BMP/opaque-alpha validation and owned process cleanup. Its real image, receipt and result hashes must be present.
 
 CPU mocks, library loading, file preflight, raster fallback, a BMP alone or text claiming success never open this gate. GPU execution success is not image-quality, HAS integration, performance, VRAM or hardware-family qualification.
 
@@ -70,3 +70,7 @@ This folder initially records **no GPU run** and **no integrated HAS renderer**.
 ## Source baseline distinctions
 
 The transfer is the frozen standalone worker package identified by pins.json. The development Main checkout had local baseline `e5440eb17`; this coordination branch starts from public repository main `1e59f9fb446b63ce508fc41ca1192f91b8704a7c`. They are different source states. No full local Main checkout is in the handoff ZIPs, and creating this folder does not publish its newer application changes. Record the actual source commit used by each adapter/rebuild; do not infer equality.
+
+## Current setup recovery
+
+Worker01's [actual blocked report](https://github.com/abanoy/studio-3d-2d/issues/3#issuecomment-7384556727) has a [versioned offline/Python3.10 setup recovery](recoveries/README.md). It provides two separate local transfer files and independently anchored loose-file verification if chat strips ZIP attachments. Original frozen archives/pins remain unchanged; no GPU success or lease is inferred.

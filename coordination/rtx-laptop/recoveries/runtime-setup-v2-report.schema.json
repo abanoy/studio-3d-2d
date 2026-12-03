@@ -1,0 +1,413 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HAS runtime recovery v2 report; streaming-SHA launcher identity",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "run_id",
+    "worker_id",
+    "observed_at_utc",
+    "result",
+    "actual_gpu_execution",
+    "active_backend",
+    "gpu_lease",
+    "hardware",
+    "expected_pins",
+    "checks",
+    "measurement",
+    "evidence",
+    "visual_summary",
+    "sanitized_error",
+    "changes",
+    "remaining_gaps"
+  ],
+  "properties": {
+    "format": {
+      "const": "has_rtx_runtime_report_1"
+    },
+    "run_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "worker_id": {
+      "const": "01-runtime"
+    },
+    "observed_at_utc": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "result": {
+      "enum": [
+        "not_run",
+        "cpu_only",
+        "blocked",
+        "failed",
+        "passed"
+      ]
+    },
+    "actual_gpu_execution": {
+      "type": "boolean"
+    },
+    "active_backend": {
+      "enum": [
+        "unknown",
+        "raster",
+        "pathtrace"
+      ]
+    },
+    "gpu_lease": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "epoch",
+        "run_id"
+      ],
+      "properties": {
+        "epoch": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "run_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "hardware": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "os",
+        "gpu_model",
+        "vram_mib",
+        "driver",
+        "laptop_suffix"
+      ],
+      "properties": {
+        "os": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "gpu_model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "vram_mib": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "driver": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "laptop_suffix": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "expected_pins": {
+      "const": {
+        "runtime_commit": "c43ea6bdcbb3dfe18151b5a85d1079d4854f6f44",
+        "api": "0.1003.0",
+        "runtime_archive_sha256": "8f806f293809691f77f04629e743912a756ba4073fe4faffe19bfcb98e312f29",
+        "helper_sha256": "bbf86573ef244563095bf8e60d7bcaef9d9d926de6e046eebd3766a0a0e56d9b",
+        "launcher_sha256": "b622da8a7918ae1968f570566e22ce01a4ecead6e77c90d33b427daf55a2d0fb",
+        "original_handoff_zip_sha256": "59b56fba0246ab75c7224a9bb5485f56440ea50fd851e9ab45f0df75aee47286"
+      }
+    },
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pins_match",
+        "launcher_exit_zero",
+        "launcher_completed",
+        "generation_matches",
+        "dimensions_valid",
+        "bmp_layout_valid",
+        "alpha_opaque",
+        "owned_processes_closed"
+      ],
+      "properties": {
+        "pins_match": {
+          "type": "boolean"
+        },
+        "launcher_exit_zero": {
+          "type": "boolean"
+        },
+        "launcher_completed": {
+          "type": "boolean"
+        },
+        "generation_matches": {
+          "type": "boolean"
+        },
+        "dimensions_valid": {
+          "type": "boolean"
+        },
+        "bmp_layout_valid": {
+          "type": "boolean"
+        },
+        "alpha_opaque": {
+          "type": "boolean"
+        },
+        "owned_processes_closed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exit_code",
+        "elapsed_seconds",
+        "generation",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "exit_code": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "elapsed_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "generation": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "width": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 64,
+          "maximum": 1920
+        },
+        "height": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 64,
+          "maximum": 1920
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "image_sha256",
+        "receipt_sha256",
+        "result_sha256",
+        "local_artifacts_available",
+        "submitted_evidence_manifest_path"
+      ],
+      "properties": {
+        "image_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "receipt_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "result_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "local_artifacts_available": {
+          "type": "boolean"
+        },
+        "submitted_evidence_manifest_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "visual_summary": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sanitized_error": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "changes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "remaining_gaps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "result": {
+            "const": "passed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "observed_at_utc": {
+            "type": "string"
+          },
+          "actual_gpu_execution": {
+            "const": true
+          },
+          "active_backend": {
+            "const": "pathtrace"
+          },
+          "gpu_lease": {
+            "properties": {
+              "epoch": {
+                "type": "integer"
+              },
+              "run_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "hardware": {
+            "properties": {
+              "os": {
+                "type": "string",
+                "minLength": 1
+              },
+              "gpu_model": {
+                "type": "string",
+                "minLength": 1
+              },
+              "driver": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "checks": {
+            "properties": {
+              "pins_match": {
+                "const": true
+              },
+              "launcher_exit_zero": {
+                "const": true
+              },
+              "launcher_completed": {
+                "const": true
+              },
+              "generation_matches": {
+                "const": true
+              },
+              "dimensions_valid": {
+                "const": true
+              },
+              "bmp_layout_valid": {
+                "const": true
+              },
+              "alpha_opaque": {
+                "const": true
+              },
+              "owned_processes_closed": {
+                "const": true
+              }
+            }
+          },
+          "measurement": {
+            "properties": {
+              "exit_code": {
+                "const": 0
+              },
+              "elapsed_seconds": {
+                "type": "number"
+              },
+              "generation": {
+                "type": "integer"
+              },
+              "width": {
+                "type": "integer"
+              },
+              "height": {
+                "type": "integer"
+              }
+            }
+          },
+          "evidence": {
+            "properties": {
+              "image_sha256": {
+                "type": "string"
+              },
+              "receipt_sha256": {
+                "type": "string"
+              },
+              "result_sha256": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

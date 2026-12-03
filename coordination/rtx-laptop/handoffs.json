@@ -47,5 +47,23 @@
       "files": 97,
       "crc_and_all_hashes_verified": true
     }
+  },
+  "recoveries": {
+    "01-runtime-v2": {
+      "metadata_path": "coordination/rtx-laptop/recoveries/runtime-setup-v2.json",
+      "package": {
+        "filename": "01 Runtime Recovery v2.zip",
+        "bytes": 609099,
+        "entries": 42,
+        "sha256": "68854e94ddada3049962d03be2c032670b042dd31c7cd8893be77104ebf2dc30",
+        "file_manifest_sha256": "b2d5b77e2c48e86652a47e1ed1662a5e61688881b5c528063bf5f62be0ca84fb",
+        "crc_all_file_hashes_verified": true
+      },
+      "prompt": {
+        "filename": "01 Runtime Recovery v2.prompt.txt",
+        "sha256": "1b36dff30df8194def8e1f762551e9a696a2e417999fe192648d26c8defbf45c"
+      },
+      "supersedes": "Role01 setup only; existing sole runtime owner. Original four archives and manifests preserved."
+    }
   }
 }

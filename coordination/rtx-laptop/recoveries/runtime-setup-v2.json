@@ -1,0 +1,76 @@
+{
+  "format": "has_rtx_runtime_recovery_2",
+  "source_report_url": "https://github.com/abanoy/studio-3d-2d/issues/3#issuecomment-7384556727",
+  "state": "setup_recovery_ready_gpu_still_blocked",
+  "package": {
+    "filename": "01 Runtime Recovery v2.zip",
+    "bytes": 609099,
+    "entries": 42,
+    "sha256": "68854e94ddada3049962d03be2c032670b042dd31c7cd8893be77104ebf2dc30",
+    "file_manifest_sha256": "b2d5b77e2c48e86652a47e1ed1662a5e61688881b5c528063bf5f62be0ca84fb",
+    "crc_all_file_hashes_verified": true
+  },
+  "prompt": {
+    "filename": "01 Runtime Recovery v2.prompt.txt",
+    "sha256": "1b36dff30df8194def8e1f762551e9a696a2e417999fe192648d26c8defbf45c"
+  },
+  "official_runtime": {
+    "filename": "OpenRemix c43ea6b OFFICIAL UNCHANGED.zip",
+    "bytes": 332011880,
+    "sha256": "8f806f293809691f77f04629e743912a756ba4073fe4faffe19bfcb98e312f29",
+    "files": 129,
+    "asset_url": "https://api.github.com/repos/OpenRenderCollective/OpenRemix/releases/assets/825836483",
+    "unchanged_official_bytes": true,
+    "same_owner_offline_copy": true,
+    "public_binary_upload": false
+  },
+  "original_launcher_sha256": "99e7ef222acde4e4e022ddcd4837e8d89e75471d640170227eb784ea89954dfc",
+  "v2_launcher_sha256": "b622da8a7918ae1968f570566e22ce01a4ecead6e77c90d33b427daf55a2d0fb",
+  "v2_pins": {
+    "runtime_commit": "c43ea6bdcbb3dfe18151b5a85d1079d4854f6f44",
+    "api": "0.1003.0",
+    "runtime_archive_sha256": "8f806f293809691f77f04629e743912a756ba4073fe4faffe19bfcb98e312f29",
+    "helper_sha256": "bbf86573ef244563095bf8e60d7bcaef9d9d926de6e046eebd3766a0a0e56d9b",
+    "launcher_sha256": "b622da8a7918ae1968f570566e22ce01a4ecead6e77c90d33b427daf55a2d0fb",
+    "original_handoff_zip_sha256": "59b56fba0246ab75c7224a9bb5485f56440ea50fd851e9ab45f0df75aee47286"
+  },
+  "checks": {
+    "scope": "CPU syntax/hash/API-double job checks; no real renderer/GPU",
+    "tests": [
+      {
+        "name": "Python3.10 grammar and missing-file_digest compatibility",
+        "passed": true
+      },
+      {
+        "name": "CPU-only job success",
+        "passed": true
+      },
+      {
+        "name": "CPU-only job shutdown",
+        "passed": true
+      },
+      {
+        "name": "CPU-only job alpha",
+        "passed": true
+      },
+      {
+        "name": "CPU-only job hang",
+        "passed": true
+      }
+    ],
+    "offline_prepare": {
+      "exit_code": 0,
+      "archive_size_sha_verified": true,
+      "pinned_dll_files_verified": 55,
+      "file_only_preflight_exit_code": 0,
+      "actual_runtime_loaded": false,
+      "gpu_executed": false
+    },
+    "actual_python310_execution": "not performed here; Python3.10 grammar and file_digest absence emulated on existing interpreter"
+  },
+  "instructions": "Transfer TWO real files, recovery ZIP and unchanged official ZIP. Reject22-byte placeholders. If only loose files survive, independently pin recovery FILE-MANIFEST SHA and verify every file before using the exact129-file runtime manifest. No skiphash or runtime substitution. Coordinator must review v2 pins and grant rendering separately.",
+  "versioned_report_schema": "coordination/rtx-laptop/recoveries/runtime-setup-v2-report.schema.json",
+  "versioned_pins": "coordination/rtx-laptop/recoveries/runtime-setup-v2-pins.json",
+  "baseline_pins_unchanged": true,
+  "coordinator_review_and_gpu_grant_still_required": true
+}

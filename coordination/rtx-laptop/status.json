@@ -1,19 +1,19 @@
 {
   "format": "has_rtx_coordination_1",
-  "revision": 0,
-  "updated_at_utc": null,
+  "revision": 1,
+  "updated_at_utc": "2026-12-03T16:30:23Z",
   "authoritative_branch": "rtx-laptop-coordination-20261203",
   "results_issue": "https://github.com/abanoy/studio-3d-2d/issues/3",
-  "qualification": "CPU-reviewed standalone prototype; actual GPU execution and HAS integration untested",
+  "qualification": "Actual laptop report on issue3 is blocked by empty transferred ZIP, GitHub DNS and Python3.10 hashing compatibility. Versioned v2 setup recovery prepared; no GPU run or HAS integration verified.",
   "runtime_gate": {
-    "state": "not_started",
-    "run_id": null,
+    "state": "blocked",
+    "run_id": "rtx-20261203T161444Z",
     "report_path": null,
     "report_commit": null
   },
   "workers": {
     "01-runtime": {
-      "state": "not_started",
+      "state": "blocked",
       "report_branch": "rtx-worker-01-runtime-20261203",
       "report_path": null
     },
