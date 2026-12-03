@@ -1,0 +1,58 @@
+{
+  "format": "has_rtx_runtime_report_1",
+  "run_id": null,
+  "worker_id": "01-runtime",
+  "observed_at_utc": null,
+  "result": "not_run",
+  "actual_gpu_execution": false,
+  "active_backend": "unknown",
+  "gpu_lease": {
+    "epoch": null,
+    "run_id": null
+  },
+  "hardware": {
+    "os": null,
+    "gpu_model": null,
+    "vram_mib": null,
+    "driver": null,
+    "laptop_suffix": null
+  },
+  "expected_pins": {
+    "runtime_commit": "c43ea6bdcbb3dfe18151b5a85d1079d4854f6f44",
+    "api": "0.1003.0",
+    "runtime_archive_sha256": "8f806f293809691f77f04629e743912a756ba4073fe4faffe19bfcb98e312f29",
+    "helper_sha256": "d77bdf7e220e763136cfe192223a9789bf66c0ff16c5643d0c2c7b2b08b748ec",
+    "launcher_sha256": "99e7ef222acde4e4e022ddcd4837e8d89e75471d640170227eb784ea89954dfc",
+    "original_handoff_zip_sha256": "59b56fba0246ab75c7224a9bb5485f56440ea50fd851e9ab45f0df75aee47286"
+  },
+  "checks": {
+    "pins_match": false,
+    "launcher_exit_zero": false,
+    "launcher_completed": false,
+    "generation_matches": false,
+    "dimensions_valid": false,
+    "bmp_layout_valid": false,
+    "alpha_opaque": false,
+    "owned_processes_closed": false
+  },
+  "measurement": {
+    "exit_code": null,
+    "elapsed_seconds": null,
+    "generation": null,
+    "width": null,
+    "height": null
+  },
+  "evidence": {
+    "image_sha256": null,
+    "receipt_sha256": null,
+    "result_sha256": null,
+    "local_artifacts_available": false,
+    "submitted_evidence_manifest_path": null
+  },
+  "visual_summary": null,
+  "sanitized_error": null,
+  "changes": null,
+  "remaining_gaps": [
+    "Template only. No run has occurred."
+  ]
+}

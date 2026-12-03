@@ -1,0 +1,17 @@
+{
+  "scope": "file-only exact pins and wrapper; no runtime loaded or GPU",
+  "positive_new_helper_new_pin_exit": 0,
+  "launcher_byte_unchanged": true,
+  "cross_pin_refusals": [
+    {
+      "case": "new-helper-old-pin",
+      "returncode": 3,
+      "error": "{\"available\": false, \"completed\": false, \"error\": \"helper hash differs from reviewed build\"}"
+    },
+    {
+      "case": "old-helper-new-pin",
+      "returncode": 3,
+      "error": "{\"available\": false, \"completed\": false, \"error\": \"helper hash differs from reviewed build\"}"
+    }
+  ]
+}

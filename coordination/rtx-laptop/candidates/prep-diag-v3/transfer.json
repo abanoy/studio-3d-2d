@@ -1,0 +1,30 @@
+{
+  "format": "has_prep_diag_transfer_receipt_r2",
+  "zip_filename": "RTX Prep Diagnostics v3 r2.zip",
+  "zip_bytes": 604283,
+  "zip_entries": 39,
+  "zip_sha256": "7f66307618fdc75f31f0d8eab3761d2b967e79d5bf56d871d5a20df8ed43a19b",
+  "file_manifest_sha256": "aac349e5b55415ec10d22019e2c5179396264537e3362fe32ac46712e8975f21",
+  "prompt_filename": "RTX Prep Diagnostics v3 r2.prompt.txt",
+  "prompt_sha256": "609314e8a67f28e3f94dc8f7a4af64dd3ae0819138adbf25745e0922b4f006f3",
+  "input_pins": {
+    "format": "has_prep_diag_transfer_inputs_r2",
+    "source_commit": "022ee298c0a76ed978374861386144b9c48a9a50",
+    "source_pr": "https://github.com/abanoy/studio-3d-2d/pull/8",
+    "helper_sha256": "d77bdf7e220e763136cfe192223a9789bf66c0ff16c5643d0c2c7b2b08b748ec",
+    "launcher_sha256": "99e7ef222acde4e4e022ddcd4837e8d89e75471d640170227eb784ea89954dfc",
+    "runtime_pin_file_sha256": "21bb24909131fdde78d7d90f57397b0227d2ec5a8cddf0fce78f04601bb653b4",
+    "fixture_sha256": "3d326cba8c0b8c0a32d7bc5bd8465be150512eee71e7ff3de1ebd4f7f0524ba4",
+    "runtime_commit": "c43ea6bdcbb3dfe18151b5a85d1079d4854f6f44",
+    "runtime_api": "0.1003.0",
+    "runtime_archive_sha256": "8f806f293809691f77f04629e743912a756ba4073fe4faffe19bfcb98e312f29",
+    "requested_frames": 64,
+    "launcher_timeout_seconds": 600,
+    "presentation_cap": 20000,
+    "helper_deadline_minutes": 10,
+    "gpu_grant": false
+  },
+  "crc_all_members_verified": true,
+  "runtime_dlls_included": false,
+  "gpu_run_authorized": false
+}
