@@ -1,0 +1,34 @@
+{
+  "format": "has_rtx_terminal_reconciliation_1",
+  "observed_at_utc": "2026-12-03T16:50:22Z",
+  "run_id": "20261203T163509Z-runtime-laptop",
+  "epoch": 1,
+  "source_comment_url": "https://github.com/abanoy/studio-3d-2d/issues/3#issuecomment-7385452071",
+  "source_terminal_text": "Terminal GPU result | `01-runtime` | `20261203T163509Z-runtime-laptop` | epoch 1, grant `7b2b47be5a7bc29e159fa5ddcb711358150b9a1e`. 2026-12-03 16:42:33–16:47:00 UTC. Acer Predator PH317-54, Windows 11 Pro 24H2 build 26100.9711, RTX 2060 6144 MiB, driver 621.24, Python 3.15.2 x64.\n\n- Role ZIP SHA-256 `947ecac2e826fa28e083333610f3e4397fc548eae81187341cc79a559a32d618`; all 96 manifest-listed files verified. OpenRemix commit `c43ea6bdcbb3dfe18151b5a85d1079d4854f6f44`, API `0.1003.0`. Runtime ZIP `8f806f293809691f77f04629e743912a756ba4073fe4faffe19bfcb98e312f29`; helper `bbf86573ef244563095bf8e60d7bcaef9d9d926de6e046eebd3766a0a0e56d9b`; launcher `99e7ef222acde4e4e022ddcd4837e8d89e75471d640170227eb784ea89954dfc`. Preflight exited 0.\n- `python launch.py --runtime-root <verified-local-runtime> --run` with Python 3.15.2 x64 exited 3 after 266.45 s, `completed=false`. OpenRemix initialized SDR display output. Exact refusal: `OpenRemix refused: pathtrace preparation did not finish; output refused`. Runtime reported 20,000 presentations, 70 pipelines created and zero pipeline creation failures. The helper reached its presentation cap without obtaining the required 64 consecutive ready path-traced frames. Active backend was not confirmed; raster fallback was not established.\n- CPU fixture generation 1, five surfaces and one light. GPU job produced no image, generation receipt, or result.json. The requested 640×360 opaque sRGB BMP and visual checks could not be evaluated. No unsupported HAS features were exercised.\n- Owned launcher and helper processes exited. Zero helper processes remained, and both owned PIDs were independently confirmed absent. The launcher’s 600 s timeout did not fire. Cancellation was outside this single grant and remains untested. **Stop confirmed** for coordinator release. Full logs remain local.\n- No patch or pin change. The log does not distinguish a preparation state that persisted from one that repeatedly interrupted the ready streak. Any diagnostic build or rerun needs a fresh grant.",
+  "grant_commit": "7b2b47be5a7bc29e159fa5ddcb711358150b9a1e",
+  "existing_release_commit": "d352c9679db2049eb8d19469d474324905f963ac",
+  "ledger_action": "Existing FREEepoch1/stop_confirmed=true preserved byte-for-byte; no new release/grant written",
+  "source_provenance_note": "Git author/committer account metadata does not identify the originating chat/agent; no attribution beyond recorded commit metadata",
+  "result": "failed",
+  "actual_pathtrace_confirmed": false,
+  "raster_fallback_confirmed": false,
+  "process_cleanup": {
+    "source_worker_reports_owned_pids_absent": true,
+    "source_worker_stop_confirmed": true,
+    "coordinator_queried_laptop_processes": false
+  },
+  "observed_metrics": {
+    "launcher_exit": 3,
+    "elapsed_seconds": 266.45,
+    "presentations": 20000,
+    "pipelines_created": 70,
+    "pipeline_creation_failures": 0
+  },
+  "missing_metrics": [
+    "pending/loading transition history",
+    "active backend confirmation",
+    "maximum consecutive ready streak",
+    "image/receipt/result"
+  ],
+  "next_action": "Bounded existing-log diagnostics requested on issue3comment7385486165; preserve failed pins/evidence. Source diagnostics successor may observe flags/counters/caps/ready streak without weakening readiness or raising caps. No automatic GPU rerun."
+}

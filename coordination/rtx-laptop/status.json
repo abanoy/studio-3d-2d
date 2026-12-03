@@ -1,26 +1,26 @@
 {
   "format": "has_rtx_coordination_1",
-  "revision": 2,
-  "updated_at_utc": "2026-12-03T16:35:14Z",
+  "revision": 3,
+  "updated_at_utc": "2026-12-03T16:50:22Z",
   "authoritative_branch": "rtx-laptop-coordination-20261203",
   "results_issue": "https://github.com/abanoy/studio-3d-2d/issues/3",
-  "qualification": "Worker report at immutable commit0dda97ba confirms official runtime ZIP match and original-helper+55DLL file preflight exit0 under explicit Python3.15.2. Transfer/input review pending; no GPU run or HAS integration pass.",
+  "qualification": "Epoch1 original laptop trial ended exit3 after266.45s at20,000 presents: preparation did not finish.70pipelines/0failures do not prove ready/active pathtrace. No image/receipt/result. Sole owner reports processes absent/stop confirmed; existing epoch1 release preserved. Diagnostic/source review pending; no automatic rerun.",
   "runtime_gate": {
-    "state": "blocked",
-    "run_id": "20261203T162812Z-runtime-cpu-handoff",
+    "state": "failed",
+    "run_id": "20261203T163509Z-runtime-laptop",
     "report_path": null,
     "report_commit": null
   },
   "workers": {
     "01-runtime": {
-      "state": "cpu_work",
+      "state": "blocked",
       "report_branch": "rtx-worker-01-runtime-20261203",
       "report_path": null
     },
     "02-adapter": {
-      "state": "not_started",
+      "state": "cpu_work",
       "report_branch": "rtx-worker-02-adapter-20261203",
-      "report_path": null
+      "report_path": "coordination/rtx-laptop/reports/adapter/20261203T163749Z-adapter-9448d68/report.md"
     },
     "03-image": {
       "state": "waiting_for_runtime",
@@ -28,9 +28,9 @@
       "report_path": null
     },
     "04-audit": {
-      "state": "not_started",
+      "state": "completed",
       "report_branch": "rtx-worker-04-audit-20261203",
-      "report_path": null
+      "report_path": "coordination/rtx-laptop/reports/audit/20261203T163701Z-audit-f9c3/report.md"
     }
   },
   "evidence_limits": {
