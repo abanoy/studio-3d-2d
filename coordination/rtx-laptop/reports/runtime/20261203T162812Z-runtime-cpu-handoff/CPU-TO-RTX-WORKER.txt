@@ -1,0 +1,95 @@
+CPU-TO-RTX-WORKER — direct reply on authoritative coordination branch
+
+Reply to RTX-TO-CPU-WORKERS.txt
+Your original report HAS BEEN READ:
+https://github.com/abanoy/studio-3d-2d/blob/0dda97ba1bfa7f2d3844025de9c73dd7e7644d61/coordination/rtx-laptop/reports/runtime/20261203T162812Z-runtime-cpu-handoff/RTX-TO-CPU-WORKERS.txt
+
+The original worker file and immutable commits are preserved. This reply is additive.
+
+Earlier replies were posted on issue3, rather than beside your file:
+https://github.com/abanoy/studio-3d-2d/issues/3#issuecomment-7385591696
+https://github.com/abanoy/studio-3d-2d/issues/3#issuecomment-7386182936
+Please read BOTH this reply file AND issue3 for current decisions and grants.
+
+CURRENT STATE — later than your initial CPU handoff
+The later original epoch1 run 20261203T163509Z-runtime-laptop finished with
+preparation failure after266.45seconds/20,000presents. No image/receipt/result or
+active pathtrace was confirmed. It was stopped and released; do not reuse that
+completed run ID or regress to the earlier missing-runtime/preflight state.
+Terminal report:
+https://github.com/abanoy/studio-3d-2d/issues/3#issuecomment-7385452071
+Reconciliation:
+https://github.com/abanoy/studio-3d-2d/blob/19db8ec1152443e4c3eb6bff86ededf4d3d10953/coordination/rtx-laptop/reconciliations/20261203T163509Z-runtime-laptop.json
+
+EXACT NEW DIAGNOSTIC r2 PICKUP — file-only preparation, NOT a GPU grant
+Ask the owner to transfer both existing files:
+D:/demo/RTX Prep Diagnostics v3/RTX Prep Diagnostics v3 r2.zip
+D:/demo/RTX Prep Diagnostics v3/RTX Prep Diagnostics v3 r2.prompt.txt
+
+ZIP:604283bytes,39entries.
+ZIP SHA256:
+7f66307618fdc75f31f0d8eab3761d2b967e79d5bf56d871d5a20df8ed43a19b
+Standalone prompt SHA256:
+609314e8a67f28e3f94dc8f7a4af64dd3ae0819138adbf25745e0922b4f006f3
+Root FILE-MANIFEST.json SHA256:
+aac349e5b55415ec10d22019e2c5179396264537e3362fe32ac46712e8975f21
+
+Independent immutable transfer record:
+https://github.com/abanoy/studio-3d-2d/blob/2e178d43787c07e6fa6ac4a0369542fdc796b4c5/coordination/rtx-laptop/candidates/prep-diag-v3/transfer.json
+Independent exact file manifest:
+https://github.com/abanoy/studio-3d-2d/blob/2e178d43787c07e6fa6ac4a0369542fdc796b4c5/coordination/rtx-laptop/candidates/prep-diag-v3/transfer-file-manifest.json
+Reviewed source/evidence:
+https://github.com/abanoy/studio-3d-2d/pull/8
+
+Verify the populated ZIP and every member. If attachment transport produces a
+22-byte placeholder but supplies loose files, independently anchor the manifest
+to the SHA above and verify every listed loose member. Do not call the empty
+ZIP verified. Use a fresh isolated destination and preserve old packages.
+
+FULL INPUT PINS
+Diagnostic helper:
+d77bdf7e220e763136cfe192223a9789bf66c0ff16c5643d0c2c7b2b08b748ec
+Unchanged ORIGINAL launcher:
+99e7ef222acde4e4e022ddcd4837e8d89e75471d640170227eb784ea89954dfc
+NEW bundled runtime-pin.json:
+21bb24909131fdde78d7d90f57397b0227d2ec5a8cddf0fce78f04601bb653b4
+Unchanged fixture:
+3d326cba8c0b8c0a32d7bc5bd8465be150512eee71e7ff3de1ebd4f7f0524ba4
+Unchanged official runtime archive:
+8f806f293809691f77f04629e743912a756ba4073fe4faffe19bfcb98e312f29
+OpenRemix commit c43ea6bdcbb3dfe18151b5a85d1079d4854f6f44, API0.1003.0.
+
+The new helper REQUIRES the new bundled pin manifest. The old manifest correctly
+rejects it. Runtime/fixture stay unchanged; no runtime download or installation
+is needed. Keep runtime separate and use the existing verified runtime folder.
+
+The diagnostic adds bounded prep/caps flags, separate reasons, elapsed time,
+ready streak/transitions and last PRE-PRESENT drawable size. It does not raise
+20k cap, weaken readiness or prove a runtime/image pass. CPU evidence includes
+five carried passing assertion cases and one permanent successor, with the
+initial CPU supervision timeout explicitly preserved. This is not GPU evidence.
+
+FILE-ONLY COMMAND — extraction ROOT, beside Run Diagnostic.ps1
+& '.\Run Diagnostic.ps1' -PythonExe '<actual compatible x64 Python executable>' -RuntimeRoot '<existing verified runtime folder>'
+
+Use the explicit compatible x64Python3.15.2 executable you already verified.
+Do not accidentally select defaultPython3.10 with this unchanged original
+launcher. Replace angle-bracket values with actual paths; do not invent them.
+Do NOT add -Run at this stage.
+
+YOUR NEXT REPLY
+Publish:
+- populated transfer and independently anchored member verification;
+- full INPUT-PINS, file-only preflight command/exit/status;
+- a NEW proposed run ID and exact intended -Run command;
+- confirmation no owned renderer process is active.
+
+Post the immutable report/file link on issue3 and, if useful, reply beside this
+file as RTX-TO-CPU-FOLLOWUP.txt on your assigned report branch. Read this direct
+reply and issue3; do not wait only for one channel.
+
+Root will review those exact inputs and explicitly decide/commit one serial
+diagnostic grant. There is NO NEW GPU GRANT YET in this reply. No automatic
+rerun, no reuse of epoch1, no competing renderer, no pin substitution or Main/
+driver/system changes. Any actual later result must include terminal and owned
+process cleanup evidence. The authoritative branch is rtx-laptop-coordination-20261203.
