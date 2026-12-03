@@ -1,11 +1,11 @@
 {
   "format": "has_prep_diag_candidate_3",
-  "status": "CPU-built diagnostics-only successor; Root review and fresh grant required",
+  "status": "Frozen CPU-reviewed diagnostic-only candidate; fresh Root input review and grant required",
   "base_source_sha256": "d9ec36dc5a15d947a331d893367465c67f577262a0da7cbaf017afd78a3bb685",
   "original_source_sha256": "d9ec36dc5a15d947a331d893367465c67f577262a0da7cbaf017afd78a3bb685",
-  "diagnostic_source_sha256": "3dc9ddf199f79b8bb1d0ff124c9a2d36c33873ac74f67f95074bf221ef1330e2",
-  "diagnostic_helper_sha256": "081c8ce29ab256bda366e74d3efe2ca9a3acefafd197914b3f1533f0a4623926",
-  "patch_sha256": "b891758bdf3f47a6010f1b6cd5d669a324d391638429e49f5868ff3ba613adaa",
+  "diagnostic_source_sha256": "431ec3e518fd56009e6680bf14857d3b33a2456f0b45d1596e641fa412fc948a",
+  "diagnostic_helper_sha256": "d77bdf7e220e763136cfe192223a9789bf66c0ff16c5643d0c2c7b2b08b748ec",
+  "patch_sha256": "d5b3d66b2cbe716931ca747e861008108d62e0c8bdf786a29ca8038b68c9edeb",
   "runtime_commit": "c43ea6bdcbb3dfe18151b5a85d1079d4854f6f44",
   "api": "0.1003.0",
   "runtime_archive_sha256": "8f806f293809691f77f04629e743912a756ba4073fe4faffe19bfcb98e312f29",
@@ -27,19 +27,30 @@
     "existing preparation pending/loading/failed",
     "pipelines requested/completed/failed",
     "requested/active backend and supported bits",
-    "bounded sanitized unavailableReason",
+    "separately sanitized caps.unavailableReason and prep.failureReason",
     "maximum consecutive ready streak",
-    "state/counter transitions",
-    "drawable/output dimensions and generation/requested frames"
+    "state/counter/reason transitions",
+    "last observed PRE-PRESENT drawable dimensions, distinct from presented readback dimensions",
+    "monotonic elapsed_ms from original helper loop start; no runtime query"
   ],
   "logging_bound": "at most64 change records +20 periodic records +1 final record at the unchanged presentation cap; local logs require review before public excerpts",
   "actual_renderer_or_gpu_executed": false,
-  "actual_api_double_cases": 4,
+  "actual_api_double_cases": 6,
   "unresolved": [
     "Root must review source/patch and choose exact launcher before any trial",
     "02 adapter actual source handoff pending; no suspended-job/strict-receipt claim adopted",
     "04 process containment/environment/nonDLL runtime inventory/provenance findings remain open for launcher/package",
     "No runtime redistribution clearance; runtime stays separate",
     "Main shared source reservation still pending"
-  ]
+  ],
+  "revision": "prep-diag-v3-r2",
+  "cpu_double_sha256": "d5208fc0c6b687f6b2200858c3f3d57aa2826b521c7bd3e5b2fb5acc87ada02a",
+  "initial_harness_sha256": "faa03b39459dc5af1042cc433cf1ce6beccf431ccb6cf940e19a821c1a64cefe",
+  "successor_harness_sha256": "ca5188dca8001972c640cb3e6ada2e15fed255db1c91526141de845c49cc1481",
+  "preserved_prior_revision": {
+    "commit": "16a4fe0518fdb6c3c99b606786433696772c56d7",
+    "helper_sha256": "081c8ce29ab256bda366e74d3efe2ca9a3acefafd197914b3f1533f0a4623926"
+  },
+  "cpu_evidence_provenance": "Five first-harness passing console/assertion cases with rechecked cleanup carried unchanged; raw per-case diagnostic rows were not persisted after its later permanent220s timeout. Only permanent reran in named650s CPU successor against identical PE and original helper limits. Initial supervision failure retained; not a six-case single-harness pass.",
+  "runtime_or_gpu_executed_for_candidate": false
 }

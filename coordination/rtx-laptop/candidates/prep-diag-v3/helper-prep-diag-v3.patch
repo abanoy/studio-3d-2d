@@ -1,6 +1,6 @@
 --- a/src/helper.cpp
 +++ b/src/helper_prep_diag_v3.cpp
-@@ -67,6 +67,26 @@
+@@ -67,6 +67,29 @@
   std::ofstream f(path,std::ios::binary|std::ios::trunc);require(bool(f),"cannot create output");auto put=[&](uint32_t n,int bytes){for(int j=0;j<bytes;j++)f.put(char(n>>(8*j)));};
   f.write("BM",2);put(54+uint32_t(data.size()),4);put(0,4);put(54,4);put(40,4);put(w,4);put(uint32_t(-int(h)),4);put(1,2);put(32,2);put(0,4);put(uint32_t(data.size()),4);for(int j=0;j<4;j++)put(0,4);f.write(reinterpret_cast<const char*>(data.data()),data.size());f.close();require(bool(f),"output write failed");
  }
@@ -9,15 +9,18 @@
 +struct PreparationTrace {
 + uint64_t generation;uint32_t outputWidth,outputHeight;unsigned requestedFrames;
 + unsigned submitted=0,ready=0,maxReady=0,transitions=0,changeRecords=0,drawableWidth=0,drawableHeight=0;
-+ bool seen=false;remixapi_PreparationStatisticsEXT lastPrep{};remixapi_BackendCapabilitiesEXT lastCaps{};std::string reason;
-+ PreparationTrace(uint64_t g,uint32_t w,uint32_t h,unsigned f):generation(g),outputWidth(w),outputHeight(h),requestedFrames(f){}
++ bool seen=false;remixapi_PreparationStatisticsEXT lastPrep{};remixapi_BackendCapabilitiesEXT lastCaps{};std::string reason,prepFailureReason;
++ std::chrono::steady_clock::time_point started;
++ PreparationTrace(uint64_t g,uint32_t w,uint32_t h,unsigned f,std::chrono::steady_clock::time_point start):generation(g),outputWidth(w),outputHeight(h),requestedFrames(f),started(start){}
++ static std::string clean(const char* text,size_t length){std::string result;for(size_t i=0;i<length&&text[i];++i){char ch=text[i];result+=ch<32||ch=='"'?' ':ch;}return result;}
 + void emit(const char* kind)const{
-+  std::fprintf(stderr,"HAS_PREP_DIAG_V3 kind=%s generation=%llu submitted=%u requested_frames=%u ready=%u max_ready=%u transitions=%u pending=%u loading=%u failed=%u pipelines_requested=%llu pipelines_completed=%llu pipelines_failed=%llu backend_requested=%u backend_active=%u supported_bits=%u drawable_width=%u drawable_height=%u output_width=%u output_height=%u reason=\"%s\"\n",kind,(unsigned long long)generation,submitted,requestedFrames,ready,maxReady,transitions,lastPrep.pending,lastPrep.loading,lastPrep.failed,(unsigned long long)lastPrep.pipelinesRequested,(unsigned long long)lastPrep.pipelinesCompleted,(unsigned long long)lastPrep.pipelinesFailed,lastCaps.requestedBackend,lastCaps.activeBackend,lastCaps.supportedBackends,drawableWidth,drawableHeight,outputWidth,outputHeight,reason.c_str());
++  const auto elapsed=std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now()-started).count();
++  std::fprintf(stderr,"HAS_PREP_DIAG_V3 kind=%s elapsed_ms=%llu generation=%llu submitted=%u requested_frames=%u ready=%u max_ready=%u transitions=%u pending=%u loading=%u failed=%u pipelines_requested=%llu pipelines_completed=%llu pipelines_failed=%llu backend_requested=%u backend_active=%u supported_bits=%u last_pre_present_drawable_width=%u last_pre_present_drawable_height=%u output_width=%u output_height=%u caps_reason=\"%s\" prep_failure_reason=\"%s\"\n",kind,(unsigned long long)elapsed,(unsigned long long)generation,submitted,requestedFrames,ready,maxReady,transitions,lastPrep.pending,lastPrep.loading,lastPrep.failed,(unsigned long long)lastPrep.pipelinesRequested,(unsigned long long)lastPrep.pipelinesCompleted,(unsigned long long)lastPrep.pipelinesFailed,lastCaps.requestedBackend,lastCaps.activeBackend,lastCaps.supportedBackends,drawableWidth,drawableHeight,outputWidth,outputHeight,reason.c_str(),prepFailureReason.c_str());
 + }
 + void observe(unsigned s,unsigned r,const remixapi_PreparationStatisticsEXT& p,const remixapi_BackendCapabilitiesEXT& c,uint32_t w,uint32_t h){
-+  std::string safeReason;for(unsigned i=0;i<sizeof(c.unavailableReason)&&c.unavailableReason[i];++i){char ch=c.unavailableReason[i];safeReason+=ch<32||ch=='"'?' ':ch;}
-+  bool changed=!seen||p.pending!=lastPrep.pending||p.loading!=lastPrep.loading||p.failed!=lastPrep.failed||p.pipelinesRequested!=lastPrep.pipelinesRequested||p.pipelinesCompleted!=lastPrep.pipelinesCompleted||p.pipelinesFailed!=lastPrep.pipelinesFailed||c.requestedBackend!=lastCaps.requestedBackend||c.activeBackend!=lastCaps.activeBackend||c.supportedBackends!=lastCaps.supportedBackends||w!=drawableWidth||h!=drawableHeight||safeReason!=reason;
-+  submitted=s;ready=r;maxReady=std::max(maxReady,ready);lastPrep=p;lastCaps=c;drawableWidth=w;drawableHeight=h;reason=safeReason;seen=true;
++  const auto safeReason=clean(c.unavailableReason,sizeof(c.unavailableReason)),safeFailure=clean(p.failureReason,sizeof(p.failureReason));
++  bool changed=!seen||p.pending!=lastPrep.pending||p.loading!=lastPrep.loading||p.failed!=lastPrep.failed||p.pipelinesRequested!=lastPrep.pipelinesRequested||p.pipelinesCompleted!=lastPrep.pipelinesCompleted||p.pipelinesFailed!=lastPrep.pipelinesFailed||c.requestedBackend!=lastCaps.requestedBackend||c.activeBackend!=lastCaps.activeBackend||c.supportedBackends!=lastCaps.supportedBackends||w!=drawableWidth||h!=drawableHeight||safeReason!=reason||safeFailure!=prepFailureReason;
++  submitted=s;ready=r;maxReady=std::max(maxReady,ready);lastPrep=p;lastCaps=c;drawableWidth=w;drawableHeight=h;reason=safeReason;prepFailureReason=safeFailure;seen=true;
 +  if(changed){++transitions;if(changeRecords<64){++changeRecords;emit("change");}}
 +  if(submitted%1000==0)emit("periodic");
 + }
@@ -27,11 +30,11 @@
  int wmain(int argc,wchar_t** argv){
   // --validate never loads a library, starts a window, or queries hardware.
   try{require(argc>=3,"usage: has-openremix --validate scene.bin OR --render scene.bin absolute-runtime.dll output.bmp frames cancel-file");Scene scene(argv[2]);
-@@ -96,9 +116,12 @@
+@@ -96,9 +119,12 @@
     remixapi_PreparationStatisticsEXT preparation{};preparation.structSize=sizeof(preparation);
     auto begun=std::chrono::steady_clock::now();
     unsigned readyFrames=0,submittedFrames=0;
-+   PreparationTrace trace(scene.generation,scene.width,scene.height,static_cast<unsigned>(frames));
++   PreparationTrace trace(scene.generation,scene.width,scene.height,static_cast<unsigned>(frames),begun);
     while(readyFrames<frames&&submittedFrames<20000){
      require(!fs::exists(cancel),"cancelled");require(std::chrono::steady_clock::now()-begun<std::chrono::minutes(10),"render time limit");check(api.PumpEvents(),"PumpEvents");remixapi_WindowState window{};check(api.GetWindowState(&window),"GetWindowState");require(!window.closeRequested,"window closed/cancelled");
      scene.draw(api);check(api.Present(nullptr),"Present");++submittedFrames;check(caps(&capability),"backend capabilities");check(prep(&preparation),"preparation statistics");

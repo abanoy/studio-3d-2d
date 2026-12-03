@@ -1,36 +1,44 @@
-# Preparation diagnostics v3 — bounded source review
+# Preparation diagnostics v3 r2 — frozen source review
 
-This is a **diagnostics-only helper successor** for the failed epoch1 run. It adds observations of the preparation and capability structs that the existing loop already queries. It is not a renderer rewrite, hardening adoption or readiness fix.
+The original laptop trial failed preparation. This **diagnostics-only** helper successor observes the same existing prep/capability queries; it does not fix or weaken readiness, change the renderer, or adopt launcher hardening.
 
-[Exact source](helper_prep_diag_v3.cpp), [bounded diff](helper-prep-diag-v3.patch), [candidate pins](candidate.json), [four CPU API-double cases](cpu-checks.json).
+[Source](helper_prep_diag_v3.cpp), [bounded diff](helper-prep-diag-v3.patch), [exact pins](candidate.json), [CPU evidence with retained supervision failure](cpu-checks.json).
 
-The failed original run, its inputs and release remain preserved. Original helper/source, v2 launcher and all prior archives are unchanged. No actual OpenRemix DLL, GPU or driver was initialized to build/test this candidate.
+## Exact observations
 
-## Change to review
+- pending/loading/failed and requested/completed/failed pipeline counters;
+- requested/active backend, supported bits and separately bounded/control/quote-sanitized caps.unavailableReason and prep.failureReason;
+- maximum consecutive ready streak and observed flag/counter/reason transitions;
+- monotonic elapsed_ms from the existing helper-loop clock;
+- last_pre_present_drawable_width/height from GetWindowState BEFORE Present, distinct from actual presented/readback dimensions; requested output size and generation.
 
-- Copy existing queried pending/loading/failed, requested/completed/failed pipeline counters, requested/active backend, supported bits and unavailableReason into a local trace.
-- Track max ready streak and transitions; log actual GetWindowState drawable width/height separately from requested output size and frame generation.
-- Emit at most64 changes, every1000th presentation (at most20) and one final cached summary. Reason is bounded and control/quote sanitized; local logs still need privacy review.
-- Cached destructor summary uses no API query, wait, submission or readback.
-- **All existing readiness guards,64-frame default,20k cap,10minute helper deadline, active-pathtrace refusal and output checks remain unchanged.** No raster fallback is accepted and no frame is relabeled ready.
+There are no additional runtime/device queries, waits, submissions or readbacks. Clock reads/log output are CPU observations. At most64 change records,20 periodic records and1 cached final record are emitted at the unchanged20k cap. Local real logs still need privacy review.
 
-A final summary can distinguish never-ready max_ready=0 from interrupted short streaks. It cannot by itself identify upstream cause or prove an image correct. API counters are named exactly as supplied; do not infer that a log's pipeline-created count means preparation is complete.
+All original guards remain: default64 consecutive ready frames, pending/loading reset, failed-prep and active-pathtrace refusal,20k cap,10minute helper deadline, output generation and opacity checks. Neither raising the cap nor accepting busy/raster frames is part of this patch.
 
-## Build identity
+## CPU evidence: six cases across two supervision runs
 
-Original raw source SHA256 d9ec36dc5a15d947a331d893367465c67f577262a0da7cbaf017afd78a3bb685.
-New source SHA256 3dc9ddf199f79b8bb1d0ff124c9a2d36c33873ac74f67f95074bf221ef1330e2.
-Diff SHA256 b891758bdf3f47a6010f1b6cd5d669a324d391638429e49f5868ff3ba613adaa.
-CPU-built helper SHA256 081c8ce29ab256bda366e74d3efe2ca9a3acefafd197914b3f1533f0a4623926.
+Actual identical final diagnostic PE + CPU API double were used with real Sleep5/20k/10min guards; no accelerated helper variant and no actual OpenRemix DLL or GPU.
 
-Source retains the frozen relative ../upstream SDK includes. For a build, place it as src/helper_prep_diag_v3.cpp beside the original source, with the same two pinned headers under upstream/. Existing LLVM-MinGW clang++22.1.2, x64C++17, -Wall -Wextra -Werror -O2 -static -municode produced the named local PE. The binary remains local under the isolated worker build directory, not in GitHub.
+Five cases passed in the first harness: success, transient pending→ready, raster refusal, failed-preparation refusal, and full20k alternating pending (max ready1,20k transitions,85-record bound). Their passing console/assertion provenance and rechecked zero fake resource counts are carried forward; raw per-case diagnostic rows were not persisted when the later permanent case hit the harness's220s timeout. That supervision failure is explicitly retained, not called a helper/GPU failure.
 
-## Focused checks and limits
+ONLY permanent pending was rerun using a named CPU successor with650s outer supervision, leaving the candidate's own limits unchanged. It exited2 after314.337s at20k presents, max ready0,1 transition,22 records, no BMP/receipt and zero fake resource handles. Final cached reasons, requested backend1, dimensions and monotonic timing were checked. Wait times are observed aggregates; no independent system timer-resolution measurement is claimed.
 
-Four real helper executions used the CPU-only API double: immediate success, two pending frames then three ready frames, raster-backend refusal and failed-preparation refusal. Final cached counters/max streak matched expected values, original failure exits remained and fake handles cleaned up. Original helper SHA was rechecked unchanged. Mock images are kept only in clearly marked internal CPU evidence, not published or transferred as renders.
+[Initial harness](cpu_test_driver.py), [permanent-only successor](cpu_permanent_successor.py), [CPU-only API double source](cpu_test_double.cpp). Test sources expect the original worker layout under src/build/evidence and the pinned headers under upstream; the double is never a real rendering backend. Do not package it as one.
 
-This does not exercise actual OpenRemix preparation, hardware, image quality, laptop cancellation or real device cleanup. A new reviewed helper hash, exact selected launcher, report pin schema and fresh run request/committed coordinator grant are required. No automatic rerun is authorized.
+## Immutable identity and build
 
-## Keep other changes separate
+Original raw helper source SHA256 d9ec36dc5a15d947a331d893367465c67f577262a0da7cbaf017afd78a3bb685.
+New r2 source SHA256 431ec3e518fd56009e6680bf14857d3b33a2456f0b45d1596e641fa412fc948a.
+r2 helper PE SHA256 d77bdf7e220e763136cfe192223a9789bf66c0ff16c5643d0c2c7b2b08b748ec.
+r2 diff SHA256 d5b3d66b2cbe716931ca747e861008108d62e0c8bdf786a29ca8038b68c9edeb.
 
-Audit04's exact receipt format/frame-count patch27357db9... was identity/syntax checked but is not included. Worker02's report claims suspended Job assignment and strict receipt checks, but its ca52b421 committed folder had only report.md when read; actual source was requested via issue3comment7385423871. Do not stack either claim/patch into this diagnostic helper. Launcher containment, inherited environment, non-DLL/runtime-plugin inventory and license/toolchain provenance remain explicit separate review items. Main still owns shared adapter reservation.
+r1 commit16a4fe0518fdb6c3c99b606786433696772c56d7 and its081c8... PE remain preserved. These new pins do not describe r1.
+
+Build the source as src/helper_prep_diag_v3.cpp with its frozen ../upstream SDK headers. Existing x64 LLVM-MinGW clang++22.1.2 used -std=c++17 -Wall -Wextra -Werror -O2 -static -municode. MSVC/other toolchains may produce a different PE and require an explicit separate pin review. The final binary stays local, not in GitHub.
+
+## Scope still open
+
+A new diagnostic transfer must pin this changed helper in its own runtime-pin.json; the original manifest correctly rejects it. Runtime/fixture remain unchanged and separate. Exact launcher selection, input review, NEW run ID and committed coordinator grant are required before any GPU trial. No new run is authorized by this review artifact.
+
+Audit04's receipt patch27357db9... is not stacked here. Worker02's ca52b421 report had no actual source when read; source was requested in issue3comment7385423871. Suspended Job assignment/strict receipt claims remain unadopted until that source is compared. Original/v2 launcher containment, inherited environment, non-DLL/plugin inventory and runtime/toolchain notice provenance gaps remain explicit. Main still owns source reservation. No runtime rebundling clearance, image quality, GPU performance or HAS integration pass is claimed.
