@@ -1,0 +1,274 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HAS RTX coordination status",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "revision",
+    "updated_at_utc",
+    "authoritative_branch",
+    "results_issue",
+    "qualification",
+    "runtime_gate",
+    "workers",
+    "evidence_limits"
+  ],
+  "properties": {
+    "format": {
+      "const": "has_rtx_coordination_1"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "updated_at_utc": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "authoritative_branch": {
+      "const": "rtx-laptop-coordination-20261203"
+    },
+    "results_issue": {
+      "const": "https://github.com/abanoy/studio-3d-2d/issues/3"
+    },
+    "qualification": {
+      "type": "string"
+    },
+    "runtime_gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "run_id",
+        "report_path",
+        "report_commit"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "not_started",
+            "running",
+            "blocked",
+            "failed",
+            "passed"
+          ]
+        },
+        "run_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "report_path": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^coordination/rtx-laptop/reports/runtime/[a-zA-Z0-9_-]+/report\\.json$"
+        },
+        "report_commit": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{40}$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "passed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "run_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "report_path": {
+                "type": "string"
+              },
+              "report_commit": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "workers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "01-runtime",
+        "02-adapter",
+        "03-image",
+        "04-audit"
+      ],
+      "properties": {
+        "01-runtime": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "report_branch",
+            "report_path"
+          ],
+          "properties": {
+            "state": {
+              "enum": [
+                "not_started",
+                "cpu_work",
+                "waiting_for_runtime",
+                "running_gpu",
+                "blocked",
+                "completed",
+                "deferred"
+              ]
+            },
+            "report_branch": {
+              "const": "rtx-worker-01-runtime-20261203"
+            },
+            "report_path": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "02-adapter": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "report_branch",
+            "report_path"
+          ],
+          "properties": {
+            "state": {
+              "enum": [
+                "not_started",
+                "cpu_work",
+                "waiting_for_runtime",
+                "running_gpu",
+                "blocked",
+                "completed",
+                "deferred"
+              ]
+            },
+            "report_branch": {
+              "const": "rtx-worker-02-adapter-20261203"
+            },
+            "report_path": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "not": {
+            "properties": {
+              "state": {
+                "const": "running_gpu"
+              }
+            }
+          }
+        },
+        "03-image": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "report_branch",
+            "report_path"
+          ],
+          "properties": {
+            "state": {
+              "enum": [
+                "not_started",
+                "cpu_work",
+                "waiting_for_runtime",
+                "running_gpu",
+                "blocked",
+                "completed",
+                "deferred"
+              ]
+            },
+            "report_branch": {
+              "const": "rtx-worker-03-image-20261203"
+            },
+            "report_path": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "not": {
+            "properties": {
+              "state": {
+                "const": "running_gpu"
+              }
+            }
+          }
+        },
+        "04-audit": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "report_branch",
+            "report_path"
+          ],
+          "properties": {
+            "state": {
+              "enum": [
+                "not_started",
+                "cpu_work",
+                "waiting_for_runtime",
+                "running_gpu",
+                "blocked",
+                "completed",
+                "deferred"
+              ]
+            },
+            "report_branch": {
+              "const": "rtx-worker-04-audit-20261203"
+            },
+            "report_path": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "not": {
+            "properties": {
+              "state": {
+                "const": "running_gpu"
+              }
+            }
+          }
+        }
+      }
+    },
+    "evidence_limits": {
+      "const": {
+        "text_bytes_per_file": 262144,
+        "image_bytes_per_file": 1048576,
+        "max_image_dimension": 2048,
+        "max_images_per_run": 4,
+        "total_bytes_per_run": 5242880
+      }
+    }
+  }
+}
