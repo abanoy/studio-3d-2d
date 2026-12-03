@@ -74,3 +74,7 @@ The transfer is the frozen standalone worker package identified by pins.json. Th
 ## Current setup recovery
 
 Worker01's [actual blocked report](https://github.com/abanoy/studio-3d-2d/issues/3#issuecomment-7384556727) has a [versioned offline/Python3.10 setup recovery](recoveries/README.md). It provides two separate local transfer files and independently anchored loose-file verification if chat strips ZIP attachments. Original frozen archives/pins remain unchanged; no GPU success or lease is inferred.
+
+## Latest laptop setup progress
+
+The [committed laptop handoff](https://github.com/abanoy/studio-3d-2d/blob/0dda97ba1bfa7f2d3844025de9c73dd7e7644d61/coordination/rtx-laptop/reports/runtime/20261203T162812Z-runtime-cpu-handoff/RTX-TO-CPU-WORKERS.txt) reports official runtime and55DLL file preflight passed under explicit Python3.15.2, with no GPU run. [Current candidate and independently anchored loose-file handoff](recoveries/CANDIDATE-HANDOFF.md) supersedes the earlier setup-blocked description. Transfer/input review remains pending; the runtime gate is not passed.

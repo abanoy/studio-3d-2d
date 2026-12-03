@@ -1,19 +1,19 @@
 {
   "format": "has_rtx_coordination_1",
-  "revision": 1,
-  "updated_at_utc": "2026-12-03T16:30:23Z",
+  "revision": 2,
+  "updated_at_utc": "2026-12-03T16:35:14Z",
   "authoritative_branch": "rtx-laptop-coordination-20261203",
   "results_issue": "https://github.com/abanoy/studio-3d-2d/issues/3",
-  "qualification": "Actual laptop report on issue3 is blocked by empty transferred ZIP, GitHub DNS and Python3.10 hashing compatibility. Versioned v2 setup recovery prepared; no GPU run or HAS integration verified.",
+  "qualification": "Worker report at immutable commit0dda97ba confirms official runtime ZIP match and original-helper+55DLL file preflight exit0 under explicit Python3.15.2. Transfer/input review pending; no GPU run or HAS integration pass.",
   "runtime_gate": {
     "state": "blocked",
-    "run_id": "rtx-20261203T161444Z",
+    "run_id": "20261203T162812Z-runtime-cpu-handoff",
     "report_path": null,
     "report_commit": null
   },
   "workers": {
     "01-runtime": {
-      "state": "blocked",
+      "state": "cpu_work",
       "report_branch": "rtx-worker-01-runtime-20261203",
       "report_path": null
     },
