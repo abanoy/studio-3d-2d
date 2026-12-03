@@ -1,0 +1,59 @@
+{
+  "scope": "CPU/build/API-double ONLY; no actual OpenRemix DLL/device/GPU run",
+  "original_helper_unchanged": true,
+  "tests": [
+    {
+      "case": "success",
+      "expected_exit": 0,
+      "observed_exit": 0,
+      "submitted": 3,
+      "max_ready": 3,
+      "diagnostic_lines": [
+        "HAS_PREP_DIAG_V3 kind=change generation=1 submitted=1 requested_frames=3 ready=1 max_ready=1 transitions=1 pending=0 loading=0 failed=0 pipelines_requested=0 pipelines_completed=0 pipelines_failed=0 backend_requested=0 backend_active=1 supported_bits=3 drawable_width=640 drawable_height=360 output_width=640 output_height=360 reason=\"\"",
+        "HAS_PREP_DIAG_V3 kind=final generation=1 submitted=3 requested_frames=3 ready=3 max_ready=3 transitions=1 pending=0 loading=0 failed=0 pipelines_requested=0 pipelines_completed=0 pipelines_failed=0 backend_requested=0 backend_active=1 supported_bits=3 drawable_width=640 drawable_height=360 output_width=640 output_height=360 reason=\"\""
+      ],
+      "cleanup": "all fake resource handles destroyed",
+      "passed": true
+    },
+    {
+      "case": "pending",
+      "expected_exit": 0,
+      "observed_exit": 0,
+      "submitted": 5,
+      "max_ready": 3,
+      "diagnostic_lines": [
+        "HAS_PREP_DIAG_V3 kind=change generation=1 submitted=1 requested_frames=3 ready=0 max_ready=0 transitions=1 pending=1 loading=0 failed=0 pipelines_requested=0 pipelines_completed=0 pipelines_failed=0 backend_requested=0 backend_active=1 supported_bits=3 drawable_width=640 drawable_height=360 output_width=640 output_height=360 reason=\"\"",
+        "HAS_PREP_DIAG_V3 kind=change generation=1 submitted=3 requested_frames=3 ready=1 max_ready=1 transitions=2 pending=0 loading=0 failed=0 pipelines_requested=0 pipelines_completed=0 pipelines_failed=0 backend_requested=0 backend_active=1 supported_bits=3 drawable_width=640 drawable_height=360 output_width=640 output_height=360 reason=\"\"",
+        "HAS_PREP_DIAG_V3 kind=final generation=1 submitted=5 requested_frames=3 ready=3 max_ready=3 transitions=2 pending=0 loading=0 failed=0 pipelines_requested=0 pipelines_completed=0 pipelines_failed=0 backend_requested=0 backend_active=1 supported_bits=3 drawable_width=640 drawable_height=360 output_width=640 output_height=360 reason=\"\""
+      ],
+      "cleanup": "all fake resource handles destroyed",
+      "passed": true
+    },
+    {
+      "case": "fallback",
+      "expected_exit": 2,
+      "observed_exit": 2,
+      "submitted": 1,
+      "max_ready": 0,
+      "diagnostic_lines": [
+        "HAS_PREP_DIAG_V3 kind=change generation=1 submitted=1 requested_frames=3 ready=0 max_ready=0 transitions=1 pending=0 loading=0 failed=0 pipelines_requested=0 pipelines_completed=0 pipelines_failed=0 backend_requested=0 backend_active=0 supported_bits=3 drawable_width=640 drawable_height=360 output_width=640 output_height=360 reason=\"\"",
+        "HAS_PREP_DIAG_V3 kind=final generation=1 submitted=1 requested_frames=3 ready=0 max_ready=0 transitions=1 pending=0 loading=0 failed=0 pipelines_requested=0 pipelines_completed=0 pipelines_failed=0 backend_requested=0 backend_active=0 supported_bits=3 drawable_width=640 drawable_height=360 output_width=640 output_height=360 reason=\"\""
+      ],
+      "cleanup": "all fake resource handles destroyed",
+      "passed": true
+    },
+    {
+      "case": "failed",
+      "expected_exit": 2,
+      "observed_exit": 2,
+      "submitted": 1,
+      "max_ready": 0,
+      "diagnostic_lines": [
+        "HAS_PREP_DIAG_V3 kind=change generation=1 submitted=1 requested_frames=3 ready=0 max_ready=0 transitions=1 pending=0 loading=0 failed=1 pipelines_requested=0 pipelines_completed=0 pipelines_failed=0 backend_requested=0 backend_active=1 supported_bits=3 drawable_width=640 drawable_height=360 output_width=640 output_height=360 reason=\"\"",
+        "HAS_PREP_DIAG_V3 kind=final generation=1 submitted=1 requested_frames=3 ready=0 max_ready=0 transitions=1 pending=0 loading=0 failed=1 pipelines_requested=0 pipelines_completed=0 pipelines_failed=0 backend_requested=0 backend_active=1 supported_bits=3 drawable_width=640 drawable_height=360 output_width=640 output_height=360 reason=\"\""
+      ],
+      "cleanup": "all fake resource handles destroyed",
+      "passed": true
+    }
+  ]
+}

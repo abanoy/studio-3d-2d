@@ -1,0 +1,45 @@
+{
+  "format": "has_prep_diag_candidate_3",
+  "status": "CPU-built diagnostics-only successor; Root review and fresh grant required",
+  "base_source_sha256": "d9ec36dc5a15d947a331d893367465c67f577262a0da7cbaf017afd78a3bb685",
+  "original_source_sha256": "d9ec36dc5a15d947a331d893367465c67f577262a0da7cbaf017afd78a3bb685",
+  "diagnostic_source_sha256": "3dc9ddf199f79b8bb1d0ff124c9a2d36c33873ac74f67f95074bf221ef1330e2",
+  "diagnostic_helper_sha256": "081c8ce29ab256bda366e74d3efe2ca9a3acefafd197914b3f1533f0a4623926",
+  "patch_sha256": "b891758bdf3f47a6010f1b6cd5d669a324d391638429e49f5868ff3ba613adaa",
+  "runtime_commit": "c43ea6bdcbb3dfe18151b5a85d1079d4854f6f44",
+  "api": "0.1003.0",
+  "runtime_archive_sha256": "8f806f293809691f77f04629e743912a756ba4073fe4faffe19bfcb98e312f29",
+  "fixture_sha256": "3d326cba8c0b8c0a32d7bc5bd8465be150512eee71e7ff3de1ebd4f7f0524ba4",
+  "original_helper_sha256": "bbf86573ef244563095bf8e60d7bcaef9d9d926de6e046eebd3766a0a0e56d9b",
+  "unchanged_launcher_lanes": {
+    "original": "99e7ef222acde4e4e022ddcd4837e8d89e75471d640170227eb784ea89954dfc",
+    "optional_hash_compat_v2": "b622da8a7918ae1968f570566e22ce01a4ecead6e77c90d33b427daf55a2d0fb"
+  },
+  "unchanged_guards": {
+    "presentation_cap": 20000,
+    "helper_deadline_minutes": 10,
+    "consecutive_ready_frames_required": true,
+    "failed_preparation_refused": true,
+    "active_pathtrace_required": true,
+    "output_generation_and_opacity_guard": true
+  },
+  "observations": [
+    "existing preparation pending/loading/failed",
+    "pipelines requested/completed/failed",
+    "requested/active backend and supported bits",
+    "bounded sanitized unavailableReason",
+    "maximum consecutive ready streak",
+    "state/counter transitions",
+    "drawable/output dimensions and generation/requested frames"
+  ],
+  "logging_bound": "at most64 change records +20 periodic records +1 final record at the unchanged presentation cap; local logs require review before public excerpts",
+  "actual_renderer_or_gpu_executed": false,
+  "actual_api_double_cases": 4,
+  "unresolved": [
+    "Root must review source/patch and choose exact launcher before any trial",
+    "02 adapter actual source handoff pending; no suspended-job/strict-receipt claim adopted",
+    "04 process containment/environment/nonDLL runtime inventory/provenance findings remain open for launcher/package",
+    "No runtime redistribution clearance; runtime stays separate",
+    "Main shared source reservation still pending"
+  ]
+}
