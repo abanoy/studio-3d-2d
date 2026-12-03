@@ -1,11 +1,11 @@
 {
   "format": "has_rtx_gpu_lock_1",
-  "epoch": 0,
-  "state": "free",
-  "worker_id": null,
-  "run_id": null,
-  "granted_at_utc": null,
+  "epoch": 1,
+  "state": "held",
+  "worker_id": "01-runtime",
+  "run_id": "20261203T163509Z-runtime-laptop",
+  "granted_at_utc": "2026-12-03T16:41:57Z",
   "last_heartbeat_utc": null,
-  "stop_confirmed": true,
-  "note": "Unassigned. Coordinator must grant a run before any GPU execution."
+  "stop_confirmed": false,
+  "note": "Sole operator: Run OpenRemix RTX trial. Grant applies only to this run ID. Acknowledge the committed grant before starting."
 }
