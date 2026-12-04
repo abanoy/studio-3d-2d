@@ -1,0 +1,7 @@
+# Worker 02 CPU receipt
+
+- Environment: Windows x64 Python 3.10.1 with psutil 5.9.5. Observer executable SHA-256 `8eaa62b6ca393ac1b8651b39f51de8e8bf8d22aca2627222d078e1c98ed875ad`. Native psutil module SHA-256 `67c17558b635d6027ddbb781ea4e79fc0618bbec7485bd6d84b0ebcd9ef6a478`.
+- `python -B -m unittest -v`: nine passed. An initial test pass attempt had eight passes and a sandbox-denied temporary-directory rename in the profile replacement case. The final test supplies a distinct real directory identity instead.
+- Dry CLI smoke: staged copies of the four pinned r2 files, verified the existing 55 runtime DLLs and frozen observer, and used a harmless text file as the fake renderer interpreter identity. Exit 0 with `{"state":"dry_observation","launches":0,"writes":0}`. Watched results/state roots stayed empty. This check did not establish renderer interpreter compatibility or live process binding.
+- Frozen observer SHA-256 `c9ae6e0d034eb28f64c5f20d97dc2990276b333d326cddec38a1d056b7b7c40d`. Its fake-clock fixture admitted the exact 32.000-second check, refused 32.001 seconds before issue, and reproduced creation after 32 seconds when final validation crossed the boundary. Unresolved first collection suppressed the second. Tests used temporary fake profiles.
+- No renderer launched, no runtime DLL loaded, and no real-profile marker created. Source distribution uses this binder, docs and CPU fixtures plus independently verified dependencies. Live approval and transition to the separately reviewed deadline-fixed observer are pending.
