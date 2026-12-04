@@ -1,0 +1,168 @@
+{
+  "scope": "Existing local archive read only; no DLL load or vendor binary download",
+  "archive": {
+    "bytes": 332011880,
+    "sha256": "8f806f293809691f77f04629e743912a756ba4073fe4faffe19bfcb98e312f29",
+    "git_blob_sha1": "985329cb2fff1f4ee7af968bdac63dc6b3f00ea4"
+  },
+  "dlls": {
+    "OpenImageDenoise_core.dll": {
+      "bytes": 50634160,
+      "sha256": "18557e4424297ed892f2a0285dd565ec9065234a84bac1b84d16fd995371a422",
+      "git_blob_sha1": "6a77844678a59ef7805b9ad834dc5e3d0239c407"
+    },
+    "ur_loader.dll": {
+      "bytes": 1109112,
+      "sha256": "bd41294460d41eabf1e25a58cd924b02148f569251167398c2b60e65ecfc3a50",
+      "git_blob_sha1": "c76ee411695c8451e290ec8076c17fe18f7d69cf"
+    },
+    "ur_win_proxy_loader.dll": {
+      "bytes": 43640,
+      "sha256": "1b84f40be694c2046c1bfb79454f02e73b32ed6f0efc649c00207cd9a8da7b8a",
+      "git_blob_sha1": "f1fcd4c675afaf5dfccf413f38ea766f3cd7b644"
+    },
+    "OpenImageDenoise_device_hip.dll": {
+      "bytes": 14472624,
+      "sha256": "8eeca7e5d2a1a07e48d1b7d52821c1d3fb7b51a6a87decfa400545250e1b1385",
+      "git_blob_sha1": "f30dfbfd1c09e8d69e1883de2f982f501710c69f"
+    },
+    "ur_adapter_level_zero.dll": {
+      "bytes": 1357432,
+      "sha256": "7c3d21adc1a43c6ffa9a2d6d9332dec3dc8be0a14882d1bf3668b0584b9cfeec",
+      "git_blob_sha1": "2a85f0c5256e5617423493c2a468283dbd924961"
+    },
+    "OpenImageDenoise.dll": {
+      "bytes": 190384,
+      "sha256": "64ceb78b1e10342a5323ead6f346d7f2b2e1c69fe17c399bebbcef3df26bed16",
+      "git_blob_sha1": "acaa05a59fd7c4c7ff2b3d6d9e7e14a768fc9114"
+    },
+    "tbbbind.dll": {
+      "bytes": 290184,
+      "sha256": "613a327bb40bbb94de51bf44e340cd3507f69bd756af78f65aa68a56acbe24a3",
+      "git_blob_sha1": "6eb9479e06c2572ad2f724227e518846a2e1d4f9"
+    },
+    "tbbbind_2_5.dll": {
+      "bytes": 53136,
+      "sha256": "f6e5705d2958c6469613631ac204395e2eb323bf21208bb407d1ab5b0dbe95da",
+      "git_blob_sha1": "46234da578fa53de14bc1ee007db6dc7e9272854"
+    },
+    "OpenImageDenoise_device_sycl.dll": {
+      "bytes": 715696,
+      "sha256": "efdc2cc3ed34f3e2a3cf121bbb30971c189df1860b3eef5e22032ebca13acf4c",
+      "git_blob_sha1": "c4392309b479218c898a5756c7851038e563afa5"
+    },
+    "tbb12.dll": {
+      "bytes": 352144,
+      "sha256": "454ea95817cd33b837540bbfe21f6bf415f6fbf2ad712c2353896d17492e763d",
+      "git_blob_sha1": "b5de12765d5922a8b3f4a857928b74dbb029f8af"
+    },
+    "OpenImageDenoise_device_cuda.dll": {
+      "bytes": 3251632,
+      "sha256": "2216a1f96ae5c1c0b0a879b6a1f6c5fdaee409473dafb96751b1c27c29d321ba",
+      "git_blob_sha1": "560091a57cb54eb795f2486d062556c3b9134bf1"
+    },
+    "ur_adapter_level_zero_v2.dll": {
+      "bytes": 1266808,
+      "sha256": "ce584f1fe8cf15b8b4c761819d3e00a1e621bbda461ccf97475209121919ceb3",
+      "git_blob_sha1": "b375a0927d9281841efc8904b4e950241db694f3"
+    },
+    "tbbbind_2_0.dll": {
+      "bytes": 51080,
+      "sha256": "079c0b806deb20f25373dc8ccec25e7177b1c0122d4de62581511e3e2ad62a10",
+      "git_blob_sha1": "efe0c7390d35bbed20e8b88332dcf2f42e37d25e"
+    },
+    "OpenImageDenoise_device_cpu.dll": {
+      "bytes": 663984,
+      "sha256": "e22617f115ae4056c3417983545aebed1d75ac7c1baca086c39d18a84bf47d78",
+      "git_blob_sha1": "1268908f03b0f96ffdc7d353a37d7dcf6c86e704"
+    },
+    "sycl9.dll": {
+      "bytes": 3364984,
+      "sha256": "284f530ea2628b82ac390f7a3fbd9f59c0ac49441d99014533c5142b21a4e05b",
+      "git_blob_sha1": "fecf08c78321d2f15f4eb638fbef3e74b3867055"
+    }
+  },
+  "notices": {
+    "licenses/OIDN/third-party-programs-DPCPP.txt": {
+      "bytes": 6116,
+      "sha256": "b380a1f21de07193e8dcdd7c6cadfb9c1452c9c99fa0b9c1f9fc26e55c5f41d1",
+      "git_blob_sha1": "544bea2b04fc7e22b169af07434a42bde3b8f73c",
+      "source_text_normalized_newlines_equal": true,
+      "source_saved_bytes": {
+        "bytes": 6007,
+        "sha256": "242954fdf0d15929537acc5739954fc6e656617ff4fa98eafceebd5b2288304b",
+        "git_blob_sha1": "278dda710cb713ec66d50bdec8dda6f70b094004"
+      },
+      "starts_with": "\r\nThe oneAPI DPC++ Compiler can be found here:\r\n\r\n  https://github.com/intel/llvm\r\n\r\nIt uses various components with fol"
+    },
+    "licenses/OIDN/third-party-programs.txt": {
+      "bytes": 34574,
+      "sha256": "43905db59c86bc1de8cee0f24878d9a127c319d87c57f53f68d904043eefe98f",
+      "git_blob_sha1": "5752f575c9b255eefdc539fdd6ba2ce2f9631ff8",
+      "source_text_normalized_newlines_equal": true,
+      "source_saved_bytes": {
+        "bytes": 33940,
+        "sha256": "2ee54ef2389a5bd0803c94fe744e4cf501b733730ac57c8470174307336d83f8",
+        "git_blob_sha1": "f1c6c8d39ad4ce8e7dea8e61ad04f952a3ebf497"
+      },
+      "starts_with": "Intel(R) Open Image Denoise Third Party Programs File\r\n\r\nThis file contains the list of third party software (\"third par"
+    },
+    "licenses/OIDN/third-party-programs-oneTBB.txt": {
+      "bytes": 11828,
+      "sha256": "c4e2b169bc786e478a914aea11f19f2ef4c0985c1b61e2154e8deb42b92591b6",
+      "git_blob_sha1": "721c7f5db81bb3371be924512af255678719139f",
+      "source_text_normalized_newlines_equal": true,
+      "source_saved_bytes": {
+        "bytes": 11632,
+        "sha256": "38a8005996c3f7d5903b11dcbc7a9a29a25bf05767b2236b7c8ec3111ac7044c",
+        "git_blob_sha1": "94e5ced2151bc2ad38136639b05b0b990b92bc27"
+      },
+      "starts_with": "oneAPI Threading Building Blocks (oneTBB) Third Party Programs File\r\n\r\nThis file is the \"third-party-programs.txt\" file "
+    },
+    "licenses/OIDN/LICENSE.txt": {
+      "bytes": 11560,
+      "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+      "git_blob_sha1": "75b52484ea471f882c29e02693b4f02dba175b5e",
+      "source_text_normalized_newlines_equal": true,
+      "source_saved_bytes": {
+        "bytes": 11359,
+        "sha256": "8c6db340475136df3c1201d458fa5755698eace76e510471ecc9d857d6083dac",
+        "git_blob_sha1": "6b0b1270ff0ca8f03867efcd09ba6ddb6392b1e1"
+      },
+      "starts_with": "\r\n                                 Apache License\r\n                           Version 2.0, January 2004\r\n               "
+    }
+  },
+  "manifest_members": [],
+  "pe_version_observations": {
+    "OpenImageDenoise": "All six DLLs: 2.5.1",
+    "oneTBB": "tbb12, tbbbind, tbbbind_2_0, tbbbind_2_5: 2023.1.0",
+    "method": "Windows file version resource inspection, no load"
+  },
+  "upstream": {
+    "openremix": "c43ea6bdcbb3dfe18151b5a85d1079d4854f6f44",
+    "oidn": "6602ee2ca38a1a2a02135beed8f6e68eed630180",
+    "vendor_source_blobs": [
+      {
+        "path": "LICENSE.txt",
+        "git_blob_sha1": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+      },
+      {
+        "path": "doc/BINARY-LICENSE.txt",
+        "git_blob_sha1": "5b39b4985154ecb30b3e39fa03c52a96fba13c8c"
+      },
+      {
+        "path": "third-party-programs-DPCPP.txt",
+        "git_blob_sha1": "0e55972e72626d6af00c1c642f94233a06fd795b"
+      },
+      {
+        "path": "third-party-programs-oneTBB.txt",
+        "git_blob_sha1": "c088429c2eb0b35fe798686c7bd172e99f30b22f"
+      },
+      {
+        "path": "third-party-programs.txt",
+        "git_blob_sha1": "5752f575c9b255eefdc539fdd6ba2ce2f9631ff8"
+      }
+    ]
+  },
+  "comparison_limit": "Notice comparison normalizes CRLF/LF and trailing newlines. Saved vendor-text files add a newline; source_saved_bytes are local comparison artifacts, not exact upstream blob anchors. Only main third-party-programs.txt has direct matching archive/source Git blob."
+}
