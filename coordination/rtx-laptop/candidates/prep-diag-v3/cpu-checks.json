@@ -1,0 +1,126 @@
+{
+  "scope": "CPU/build/API-double ONLY; actual identical diagnostic PE, real Sleep5/20k/10min guards, no actual OpenRemix DLL/device/GPU",
+  "revision": "prep-diag-v3-r2",
+  "helper_sha256": "d77bdf7e220e763136cfe192223a9789bf66c0ff16c5643d0c2c7b2b08b748ec",
+  "case_count": 6,
+  "carried_successful_cases": [
+    {
+      "case": "success",
+      "passed_assertions": true,
+      "exit_code_confirmed_by_assertion": 0,
+      "submitted_confirmed_by_assertion": 3,
+      "max_ready_confirmed_by_assertion": 3,
+      "transitions_confirmed_by_assertion": 1,
+      "console_duration_seconds": 0.568,
+      "fake_resource_cleanup_file_sha256": "43006f7e26d0f2e5ac9dc0fd288dd162eb7159dd5f5e448fceca566d035bf8dc",
+      "resource_counts_zero_rechecked": true,
+      "provenance": "Passing console output from first harness before later permanent supervision timeout; checked assertions in exact source; raw per-case diagnostic records not persisted",
+      "harness_sha256": "faa03b39459dc5af1042cc433cf1ce6beccf431ccb6cf940e19a821c1a64cefe"
+    },
+    {
+      "case": "pending",
+      "passed_assertions": true,
+      "exit_code_confirmed_by_assertion": 0,
+      "submitted_confirmed_by_assertion": 5,
+      "max_ready_confirmed_by_assertion": 3,
+      "transitions_confirmed_by_assertion": 2,
+      "console_duration_seconds": 0.518,
+      "fake_resource_cleanup_file_sha256": "cfdaa6efb6265fd7cbdc2758136ba7bc860a63f1939e5777c99b920a050fda68",
+      "resource_counts_zero_rechecked": true,
+      "provenance": "Passing console output from first harness before later permanent supervision timeout; checked assertions in exact source; raw per-case diagnostic records not persisted",
+      "harness_sha256": "faa03b39459dc5af1042cc433cf1ce6beccf431ccb6cf940e19a821c1a64cefe"
+    },
+    {
+      "case": "fallback",
+      "passed_assertions": true,
+      "exit_code_confirmed_by_assertion": 2,
+      "submitted_confirmed_by_assertion": 1,
+      "max_ready_confirmed_by_assertion": 0,
+      "transitions_confirmed_by_assertion": 1,
+      "console_duration_seconds": 0.039,
+      "fake_resource_cleanup_file_sha256": "52ea3acf021796e1d4b83452517eebe156e5450e96f0d1a91cb40984a2e0e9b4",
+      "resource_counts_zero_rechecked": true,
+      "provenance": "Passing console output from first harness before later permanent supervision timeout; checked assertions in exact source; raw per-case diagnostic records not persisted",
+      "harness_sha256": "faa03b39459dc5af1042cc433cf1ce6beccf431ccb6cf940e19a821c1a64cefe"
+    },
+    {
+      "case": "failed",
+      "passed_assertions": true,
+      "exit_code_confirmed_by_assertion": 2,
+      "submitted_confirmed_by_assertion": 1,
+      "max_ready_confirmed_by_assertion": 0,
+      "transitions_confirmed_by_assertion": 1,
+      "console_duration_seconds": 0.057,
+      "fake_resource_cleanup_file_sha256": "52ea3acf021796e1d4b83452517eebe156e5450e96f0d1a91cb40984a2e0e9b4",
+      "resource_counts_zero_rechecked": true,
+      "provenance": "Passing console output from first harness before later permanent supervision timeout; checked assertions in exact source; raw per-case diagnostic records not persisted",
+      "harness_sha256": "faa03b39459dc5af1042cc433cf1ce6beccf431ccb6cf940e19a821c1a64cefe"
+    },
+    {
+      "case": "alternating",
+      "passed_assertions": true,
+      "exit_code_confirmed_by_assertion": 2,
+      "submitted_confirmed_by_assertion": 20000,
+      "max_ready_confirmed_by_assertion": 1,
+      "transitions_confirmed_by_assertion": 20000,
+      "console_duration_seconds": 156.393,
+      "fake_resource_cleanup_file_sha256": "8bfdba8b832b419b9baa34627db0ceb8f1babd0e26da20a8870ee55b917ed067",
+      "resource_counts_zero_rechecked": true,
+      "provenance": "Passing console output from first harness before later permanent supervision timeout; checked assertions in exact source; raw per-case diagnostic records not persisted",
+      "harness_sha256": "faa03b39459dc5af1042cc433cf1ce6beccf431ccb6cf940e19a821c1a64cefe"
+    }
+  ],
+  "permanent_successor": {
+    "scope": "CPU-only permanent successor; unchanged candidatePE/Sleep5/20k/10min; outer650s",
+    "helper_sha256": "d77bdf7e220e763136cfe192223a9789bf66c0ff16c5643d0c2c7b2b08b748ec",
+    "test": {
+      "case": "permanent",
+      "expected_exit": 2,
+      "observed_exit": 2,
+      "duration_seconds": 314.337,
+      "submitted": 20000,
+      "max_ready": 0,
+      "transitions": 1,
+      "diagnostic_records": 22,
+      "first_record": "HAS_PREP_DIAG_V3 kind=change elapsed_ms=0 generation=1 submitted=1 requested_frames=3 ready=0 max_ready=0 transitions=1 pending=1 loading=1 failed=0 pipelines_requested=70 pipelines_completed=70 pipelines_failed=0 backend_requested=1 backend_active=1 supported_bits=3 last_pre_present_drawable_width=640 last_pre_present_drawable_height=360 output_width=640 output_height=360 caps_reason=\"CPU_ONLY capability  fixture \" prep_failure_reason=\"CPU_ONLY prep  fixture \"",
+      "final_record": "HAS_PREP_DIAG_V3 kind=final elapsed_ms=314276 generation=1 submitted=20000 requested_frames=3 ready=0 max_ready=0 transitions=1 pending=1 loading=1 failed=0 pipelines_requested=70 pipelines_completed=70 pipelines_failed=0 backend_requested=1 backend_active=1 supported_bits=3 last_pre_present_drawable_width=640 last_pre_present_drawable_height=360 output_width=640 output_height=360 caps_reason=\"CPU_ONLY capability  fixture \" prep_failure_reason=\"CPU_ONLY prep  fixture \"",
+      "fake_handles_cleaned": true,
+      "passed": true
+    }
+  },
+  "initial_supervision_failure": {
+    "scope": "CPU-only API-double harness; not a renderer/GPU failure",
+    "harness": "check_prep_diag_v3_final_cpu.py",
+    "terminal_exit": 1,
+    "failed_case": "permanent",
+    "reason": "Outer subprocess supervision timed out at220seconds before the unchanged20k/Sleep5 helper guard completed",
+    "candidate_helper_sha256": "d77bdf7e220e763136cfe192223a9789bf66c0ff16c5643d0c2c7b2b08b748ec",
+    "passing_assertion_cases": [
+      {
+        "case": "success",
+        "duration_seconds": 0.568
+      },
+      {
+        "case": "pending",
+        "duration_seconds": 0.518
+      },
+      {
+        "case": "fallback",
+        "duration_seconds": 0.039
+      },
+      {
+        "case": "failed",
+        "duration_seconds": 0.057
+      },
+      {
+        "case": "alternating",
+        "duration_seconds": 156.393
+      }
+    ],
+    "evidence_limits": "Five passing console assertions retained; raw per-case diagnostic rows not persisted after parent exception. Permanent resource cleanup NOT proven; no six-case pass.",
+    "next": "One new CPU-only permanent successor with650s outer supervision; same PE and unchanged helper10min/20k/Sleep5; do not rerun five proven cases."
+  },
+  "raw_diagnostic_record_bound": 85,
+  "readiness_cap_and_deadline_unchanged": true,
+  "original_helper_unchanged": true
+}
