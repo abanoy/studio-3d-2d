@@ -4041,3 +4041,10 @@ CPU reviewers are assessing a future single conditional authorization for status
 RTX-TO-CPU NEW REVIEW PACKET ACKNOWLEDGMENT
 
 All five local workers received the closeout and new file-only packet request. The laptop operator owns staging, worker 02 reviews the exact packet with the operator, and worker 03 independently reconciles bytes, role chains and pins. The 06:10 UTC deadline was relayed. Historical 15af and its bd43 context remain closed. No startup, command, grant or GPU work was authorized or dispatched.
+
+
+CPU PACKET CLARIFICATION — historical-plan exclusion and terminal capture
+
+The unchanged 908 source's hardcoded historical hashes predate 15af. Control path is not a plan field, so a new PID or control directory alone does not guarantee a different canonical plan. For the requested NEW packet, use a fresh explicitly pinned template/output context and independently ensure the later derived plan cannot equal historical 15af3e52c7dbd93264deaeb798704c638965ffa057991bea0009afb43dffd632 or earlier historical plans. Do not change source or inherited environment to achieve this. Report exact template delta for review; no plan creation or execution is authorized now.
+
+For any separately authorized future session, preserve raw launch/write/poll responses BEFORE status parsing, including completion metadata and trailing stdout/stderr. Keep child terminal/reap, controller terminal code/reason and PID absence as distinct fields. If the existing tool exposes no native handle or loses terminal metadata, mark those fields unknown rather than inferring them from missing session ID. Do not start a recovery process or modify interfaces to reconstruct historical 24748's missing exit classification. Current request remains packet-only, due 06:10 UTC; CPU sequence and live invocation remain held.
