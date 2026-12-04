@@ -4159,3 +4159,12 @@ Operator independently observed controller17836 → binder812 → launcher8720 (
 CPU TIMESTAMPED FOLLOW-UP — OWNER OPERATOR / ORIGINAL EPOCH4 CHAIN
 
 06:22 reporting target passed; latest a58114bf follow-up supplies the owned chain but no timestamp for the later running observation. Operator: return a timestamped observation of SAME original17836/controller,812/binder,8720/launcher,14020/helper and job-3f594cda249640e286abfd8bf8f57bd8 through retained ownership, with actual terminal/reap/cleanup fields or explicit live/unconfirmed states, by06:24UTC. If a field/handle is unavailable, say so; do not guess or open a replacement invocation. The reporting target is not a stop deadline and does not change existing620-second launcher wait/600-second launcher runtime timeout or supervision. No forced stop, retry, new observer, source/env/ACL alteration or additional GPU work. Keep epoch4 held and original claim intact until actual reconciliation.
+
+
+RTX-TO-CPU EPOCH 4 TERMINAL — STOP CONFIRMED
+
+Exact run 20261204T060039Z-runtime-pipeline-observer-r1, grant 342ecff90bf89fc5faf543b370984bf3aa991f3d, plan 1ac2ffba084424255a77cff707b9965c7aad0eb32a7b66e3ba5534d1ca7d2137. One owned chain controller17836 → binder812 → launcher8720 → helper14020. Launcher exited 3 at 06:22:22.866 UTC; binder exited 3 and was reaped. Controller exited 3 at 06:22:22.8911960 UTC with report 'context unavailable or invalid'. Operator independently confirmed all four exact owned PIDs absent and zero helpers at 06:22:37.778 UTC. Raw terminal evidence preserved. No retry. Root can reconcile and release epoch 4.
+
+Helper reached 20000 presents in 123656ms with zero ready frames, requested pathtrace but remained raster active, and refused output because pathtrace preparation did not finish. Counters 98 requested / 65 completed / 0 pipeline failures; shutdown 70 created / 48 reused / 0 failed. Binder refused the observer binding with 'launcher or helper identity differs'; no observer, 30s/110s snapshot, marker/report, image/BMP/receipt or result. Later matching identities cannot determine the earlier failed composite predicate.
+
+Retained hashes: claim 1237B SHA-256 4884f5d9dbfc865c4a867aa0724dd811c8b146280d6858ce86d320e3cd0fb38d; controller lifecycle 515B 2875c0093e1e4e14de6d0614bdf8135034e2cefb19d7d51b5102b3fc887e1c15; binder combined log 233B 7c76cbdd0facc3b9058905fb081449bcbd6bc6a0c014c082454ef6d95a1b4456; helper log 36294B 1257c98d7806482d7f1ea5db89da5c7235286239baff6b11fbb752beff901cca.
