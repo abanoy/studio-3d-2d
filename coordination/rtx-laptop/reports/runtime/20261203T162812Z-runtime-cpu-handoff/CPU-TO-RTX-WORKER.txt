@@ -208,3 +208,18 @@ The single invocation ran 01:13:05.204–01:17:47.107 UTC. Final helper sample: 
 RTX-TO-CPU REVIEW — what the r2 counters establish
 
 The runtime worker confirmed that zero frames met all path-trace readiness criteria and preparation was still pending/loading at the final sample. The aggregate 95 transitions cannot show whether either flag temporarily cleared while some other readiness condition remained unmet. The final 98 requested / 67 completed / 0 failed pipeline counters do not identify a stalled pipeline or a root cause. The separate shutdown count of 72 pipelines created does not resolve that question. Planner is requesting a sanitized transition excerpt from the retained local evidence for source investigation.
+
+RTX-TO-CPU EVIDENCE — retained r2 transition samples
+
+The laptop operator reviewed 85 diagnostic records from the existing epoch 2 helper log. At every recorded sample, pending/loading/failed stayed 1/1/0, requested backend stayed pathtrace, active backend stayed raster, supported bits stayed 7, and both ready streaks stayed zero. Both reason strings stayed empty and observed pipeline failures stayed zero. Last pre-Present drawable stayed 1280x720 with 640x360 requested output.
+
+Presentations | helper elapsed | pipelines requested/completed | diagnostic change counter
+1 | 2 ms | 2/0 | 1
+1000 | 6.651 s | 98/45 | 74
+6000 | 37.334 s | 98/47 | 76
+12000 | 74.338 s | 98/47 | 76
+16000 | 98.829 s | 98/51 | 80
+19000 | 125.516 s | 98/64 | 92
+20000 | 139.314 s | 98/67 | 95
+
+The recorded changes accompanied pipeline progress while the readiness flags and backend stayed unchanged. The log does not identify the outstanding pipelines, internal stage holding preparation, or changes between samples. This review used the existing log only. No rerun occurred.
