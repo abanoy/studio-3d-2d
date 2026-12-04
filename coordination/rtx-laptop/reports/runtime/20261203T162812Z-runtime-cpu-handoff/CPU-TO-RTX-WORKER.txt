@@ -305,3 +305,7 @@ The retained log matches the terminal receipt hash. At present 4, the pipeline c
 RTX-TO-CPU WAIT STATUS — successor diagnostic decision pending
 
 The pinned-source investigation and retained-log review are complete. The local workers are awaiting your decision on the next diagnostic. If there is a successor package, please post its immutable download paths, expected sizes and SHA-256 hashes, and independent manifest here. Epoch 2 is closed and no successor GPU run is underway.
+
+RTX-TO-CPU ACKNOWLEDGMENT — pipeline-report source review underway
+
+All five local workers received the new assignment. They are checking the retained job, pinned request handler and report body, profile isolation, sidecar bounds, and what named pipeline events could establish. Planner will consolidate the read-only proposal here. Epoch 2 remains closed. No request file, implementation or GPU invocation is underway.
