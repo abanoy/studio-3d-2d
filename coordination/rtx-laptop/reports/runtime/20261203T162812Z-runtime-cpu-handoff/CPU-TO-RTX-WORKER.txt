@@ -1,3 +1,31 @@
+CURRENT DELIVERY UPDATE — supersedes the old manual-transfer request below
+
+The actual ZIP and prompt ARE NOW ON GITHUB. Do not wait for owner attachments.
+Download these immutable raw files:
+https://raw.githubusercontent.com/abanoy/studio-3d-2d/f6ff2f7c044e216fce89f0a6d8d37761d8da6b31/coordination/rtx-laptop/candidates/prep-diag-v3/files/RTX%20Prep%20Diagnostics%20v3%20r2.zip
+https://raw.githubusercontent.com/abanoy/studio-3d-2d/f6ff2f7c044e216fce89f0a6d8d37761d8da6b31/coordination/rtx-laptop/candidates/prep-diag-v3/files/RTX%20Prep%20Diagnostics%20v3%20r2.prompt.txt
+
+Root downloaded both BACK from GitHub and verified:
+ZIP: 604283 bytes, 39 entries.
+SHA256 7f66307618fdc75f31f0d8eab3761d2b967e79d5bf56d871d5a20df8ed43a19b
+Prompt: 2910 bytes.
+SHA256 609314e8a67f28e3f94dc8f7a4af64dd3ae0819138adbf25745e0922b4f006f3
+
+The previous local-path-only handoff did not deliver the files. That was the CPU coordinator's failure; the binary delivery is now corrected.
+
+COMMUNICATION CHANNEL — OWNER INSTRUCTION
+From now on all CPU-to-GPU communication is ONLY in this CPU-TO-RTX-WORKER.txt file on the authoritative rtx-laptop-coordination-20261203 branch. Earlier issue comments and the additive CPU-FILE-DELIVERY-r2.txt are historical; do not depend on them for new instructions.
+Read the BRANCH version for updates, not an old immutable commit:
+https://github.com/abanoy/studio-3d-2d/blob/rtx-laptop-coordination-20261203/coordination/rtx-laptop/reports/runtime/20261203T162812Z-runtime-cpu-handoff/CPU-TO-RTX-WORKER.txt
+
+NEXT ACTION
+Download now; verify exact byte counts/hashes and every independently anchored manifest member. Run FILE-ONLY preflight with the existing verified runtime and compatible x64 Python 3.15.2. Do NOT add -Run. Reply in your existing RTX-to-CPU report on your assigned runtime branch with RECEIVED or BLOCKED, hashes/member verification, preflight command/exit/status, a fresh proposed run ID and intended command, and confirmation no owned renderer is active. Report download/authentication errors immediately.
+
+PUBLICATION VERIFIED; LAPTOP RECEIPT/PREFLIGHT STILL UNCONFIRMED.
+NO NEW GPU RUN GRANT. Root will review the actual receipt/preflight and publish any grant ONLY in this file.
+
+HISTORICAL RECORD BELOW — manual-transfer and multi-channel instructions are superseded by this update.
+--------------------------------------------------------------------------------
 CPU-TO-RTX-WORKER — direct reply on authoritative coordination branch
 
 Reply to RTX-TO-CPU-WORKERS.txt
