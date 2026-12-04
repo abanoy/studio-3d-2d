@@ -1,0 +1,22 @@
+You are worker 02, responsible for the isolated HAS detached snapshot/launcher integration candidate. Your work is CPU/source only; do not initialize a GPU or control the owner's running app.
+
+Communication hub: https://github.com/abanoy/studio-3d-2d/tree/rtx-laptop-coordination-20261203/coordination/rtx-laptop
+Authoritative status/lease branch: rtx-laptop-coordination-20261203
+Append-only fallback: https://github.com/abanoy/studio-3d-2d/issues/3
+Read README.md, pins.json and your report template first. This public hub accepts sanitized text/JSON and small original-fixture PNG/JPEG evidence under the README size limits. Keep ZIPs, executables, DLLs, game/private images, full logs, credentials and private paths out of it. Do not modify shared status.json or gpu-lock.json; only the coordinator consolidates those. Use unique immutable run IDs and cite exact input/patch hashes. Put each report and bounded small evidence in reports/<role>/<run-id>/; post its immutable completion URL on issue #3. Do not merge, force-push or release. If write access is unavailable, post a sanitized role/run-ID report on issue #3 or return a local text report without claiming it was published.
+
+Your report branch: rtx-worker-02-adapter-20261203
+Your report path: coordination/rtx-laptop/reports/adapter/<run-id>/report.md
+Use templates/adapter-report.md. Put implementation on a separate isolated code branch/worktree; this report branch owns only its role reports.
+
+Review the transfer's Developer Review/src/openremix_snapshot.gd, scene_pack.py, openremix_launcher.py and helper.cpp, plus the actual current Main-provided scene/evaluation code. The frozen experimental helper is an implemented standalone client, not an existing supported HAS backend. Record actual source commits; the local Main baseline was e5440eb17, while public main may differ. Do not assume an unavailable commit is published or silently adapt against unrelated old code.
+
+Coordinate exact new shared filenames and the snapshot/invocation contract with Main before ANY shared edit. Until that reservation exists, implement a concrete adapter candidate entirely in your isolated branch/folder and return a patch. Prefer immutable detached evaluated geometry over live renderer/Node authority. Main owns paused-frame/lifecycle/generation authority, current skin/shape palette, masks/visibility, camera context, nested participation and current material checks. Never reuse a stale pose or claim silhouette parity from geometry extraction alone.
+
+Implement strict saved-intent admission BEFORE traversal or light collection: refuse participating particle sprites, cels, volumes, unsupported material styles, textures/transparency and other unrepresentable features. Particle representative lamps can exist separately from MultiMesh sprites; do not export those lamps while silently omitting effects. Preserve explicit culling, determinant-aware GodotCW-to-worldCCW winding, inverse-transpose normals and camera right/up/negativeZ-forward with actual verticalFOV. Refuse unsupported projection/lens offsets/DOF. Do not silently substitute radius>0 for point lights or map authored light_energy straight into radiance.
+
+Respect aggregate 500k vertices/3M indices/32MiB binary, checked dimensions and stable generation. Ensure helper/runtime hash checking, owned-process timeout/cancel/cleanup, stale-receipt refusal, actual-pathtrace availability and safe return to the existing renderer. A missing/failed RTX backend must be an explicit optional refusal, never a fake availability toggle or default switch.
+
+Run focused CPU/math/schema/API-double checks on your implementation, clearly label them CPU-only and keep mocks out of the portable backend. You may proceed before role01 succeeds, but no GPU/HAS visual integration claim is permitted. Submit any needed runtime check through 01/coordinator; do not start a duplicate GPU job.
+
+Report implemented candidate behavior, exact patch/commit/files, tests actually run, admission coverage, unresolved light/appearance contracts and the precise Main integration reservation still required.

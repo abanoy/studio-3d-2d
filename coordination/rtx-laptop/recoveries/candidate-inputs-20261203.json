@@ -1,0 +1,38 @@
+{
+  "format": "has_rtx_candidate_input_handoff_1",
+  "observed_update_utc": "2026-12-03T16:35:14Z",
+  "actual_worker_report": "https://github.com/abanoy/studio-3d-2d/blob/0dda97ba1bfa7f2d3844025de9c73dd7e7644d61/coordination/rtx-laptop/reports/runtime/20261203T162812Z-runtime-cpu-handoff/RTX-TO-CPU-WORKERS.txt",
+  "setup_state": "file_preflight_passed_transfer_and_input_review_pending",
+  "actual_gpu_execution": false,
+  "runtime_gate_passed": false,
+  "candidate": "Same reviewed standalone neutral-room helper; no newer CPU renderer or HAS integration pass",
+  "runtime": {
+    "commit": "c43ea6bdcbb3dfe18151b5a85d1079d4854f6f44",
+    "api": "0.1003.0",
+    "archive_sha256": "8f806f293809691f77f04629e743912a756ba4073fe4faffe19bfcb98e312f29"
+  },
+  "unchanged_helper_sha256": "bbf86573ef244563095bf8e60d7bcaef9d9d926de6e046eebd3766a0a0e56d9b",
+  "unchanged_fixture_sha256": "3d326cba8c0b8c0a32d7bc5bd8465be150512eee71e7ff3de1ebd4f7f0524ba4",
+  "original_lane": {
+    "launcher_sha256": "99e7ef222acde4e4e022ddcd4837e8d89e75471d640170227eb784ea89954dfc",
+    "worker_reported_interpreter": "explicit Python3.15.2 x64; reported file-preflight exit0",
+    "manifest_path": "coordination/rtx-laptop/recoveries/original-handoff-file-manifest.json",
+    "manifest_sha256": "fea5b8cd0988b1dc5c78ebfe89f1fb1674069e45a61b2a6dedce2ec2e697f6dd",
+    "manifest_bytes": 11298,
+    "manifest_files": 85,
+    "zip_bytes": 752348,
+    "zip_entries": 86,
+    "zip_sha256": "59b56fba0246ab75c7224a9bb5485f56440ea50fd851e9ab45f0df75aee47286"
+  },
+  "optional_v2_lane": {
+    "change": "Only digest() becomes streaming SHA256 for Python3.10; no renderer changes",
+    "launcher_source_path": "coordination/rtx-laptop/recoveries/launch-v2.py",
+    "launcher_sha256": "b622da8a7918ae1968f570566e22ce01a4ecead6e77c90d33b427daf55a2d0fb",
+    "package_metadata": "coordination/rtx-laptop/recoveries/runtime-setup-v2.json",
+    "zip_bytes": 609099,
+    "zip_entries": 42,
+    "zip_sha256": "68854e94ddada3049962d03be2c032670b042dd31c7cd8893be77104ebf2dc30",
+    "manifest_sha256": "b2d5b77e2c48e86652a47e1ed1662a5e61688881b5c528063bf5f62be0ca84fb"
+  },
+  "next_step": "Verify full original detached manifest against independent anchor and all85 files. Keep original lane with explicit working interpreter, OR copy optional v2 source into a new isolated candidate and verify its exact SHA. Report chosen inputs, command, runID and no-running-GPU confirmation; await coordinator's committed serial grant. No retransferring runtime needed if all pinned files remain valid."
+}

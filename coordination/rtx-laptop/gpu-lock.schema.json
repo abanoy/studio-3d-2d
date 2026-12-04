@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cooperative GPU lease record, not a process lock",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "epoch",
+    "state",
+    "worker_id",
+    "run_id",
+    "granted_at_utc",
+    "last_heartbeat_utc",
+    "stop_confirmed",
+    "note"
+  ],
+  "properties": {
+    "format": {
+      "const": "has_rtx_gpu_lock_1"
+    },
+    "epoch": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "state": {
+      "enum": [
+        "free",
+        "held",
+        "blocked"
+      ]
+    },
+    "worker_id": {
+      "enum": [
+        null,
+        "01-runtime"
+      ]
+    },
+    "run_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "granted_at_utc": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "last_heartbeat_utc": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "stop_confirmed": {
+      "type": "boolean"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "held"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "worker_id": {
+            "const": "01-runtime"
+          },
+          "run_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "granted_at_utc": {
+            "type": "string"
+          },
+          "stop_confirmed": {
+            "const": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "free"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "worker_id": {
+            "const": null
+          },
+          "run_id": {
+            "const": null
+          },
+          "stop_confirmed": {
+            "const": true
+          }
+        }
+      }
+    }
+  ]
+}

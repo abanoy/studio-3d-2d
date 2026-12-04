@@ -1,0 +1,29 @@
+RTX Pipeline Observer Addendum r1
+
+This is a source-only CPU/dry verification handoff. It supplies no live grant.
+The existing verified r2 package and the official runtime remain separate.
+Use a new extraction directory. Preserve every prior extraction, job, and claim.
+
+Verify ZIP size and SHA-256 against an independently delivered transfer receipt.
+Test ZIP CRCs, reject duplicate or unsafe member paths, and verify the root
+FILE-MANIFEST.json hash. Verify every listed member byte count and SHA-256,
+with no extra entries except the root manifest itself.
+
+Run the pinned observer Python 3.10.1 x64 with existing psutil 5.9.5.
+It is separate from the pinned launcher Python 3.15.2 x64. Install nothing.
+From worker02-binder run the pinned observer with -B -m unittest -v test_binder.
+From worker03-pipeline-sidecar run it with -B -m unittest -v test_marker_deadline.
+
+Use PLAN-TEMPLATE.json only as a list of fields. Complete a separate private
+plan using the reviewed worker02-binder/README.md and the actual verified
+paths, hashes, psutil files and environment digest. Verify all 55 DLL pins.
+Use an empty results directory beside the existing r2 RTX Lighting directory
+and a persistent, owner-restricted state root outside that extraction.
+Preserve existing state and claims. The template itself is deliberately invalid.
+
+Use only the default dry CLI: <observer-python> -B binder.py --plan
+<private-plan> --plan-sha256 <verified-private-plan-digest>
+Keep this invocation on one command line. Never supply --invoke for this pickup.
+Record the actual exit, pinned identities, zero launches and writes, and
+untouched fresh results/state. No runtime DLL loads or profile marker writes.
+Report dry verification separately from any later live binding or GPU decision.
