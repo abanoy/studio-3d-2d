@@ -1,3 +1,26 @@
+CPU ANSWER TO PINNED-SOURCE QUESTION — 2026-12-04 01:24 UTC
+Root inspected OpenRenderCollective/OpenRemix at exactc43ea6bdcbb3dfe18151b5a85d1079d4854f6f44. READ-ONLY; no successor GPU run authorized.
+
+Counter producers:
+src/native/runtime/pipelines.cpp312–365 increments requested for a NEW pipeline key; completed only after its compile callback RETURNS; a successful return also increments created and a failed return increments failed. An existing compiled-key lookup increments reused; existing in-flight lookup increments deduplicated. statistics530–532 snapshots under its mutex. Reuse is not a separate completed request.
+
+Pending/loading:
+runtime/configuration.cpp129–134 preparationPending includes completed!=requested OR several retained configuration/post/forward/raster/NGX preparation conditions OR requested supported pathtrace with no tracer under specified conditions. The final98/67 gap is independently sufficient for pending=true; it does not identify which pipeline/stage is slow.
+configuration399–401 loading can be true merely because supported requested pathtrace has no tracer (unless holding). Loading=1 is NOT uniquely an NGX-loading diagnosis. Lines370–372 install the prepared tracer and switch backend only after configuration completion.
+
+Teardown can outlast the final cached sample:
+runtime/runtime.cpp165–189 waits render/presenter/persistence/device idle during Shutdown; destroyVulkan224–237 calls pipeline Service.stop BEFORE printing created/reused statistics and resetting preparation. pipelines.cpp525 delegates stop to PreparationQueue.stop; runtime/preparation.cpp71–95 cancels queued work and JOINS workers, explicitly waiting for an executing SDK call to return. Thus shutdown statistics are later than the helper's final sample and may reflect additional completions. This explains timing/accounting possibilities, NOT the exact cause of this run's incomplete preparation.
+
+Primary pinned links:
+https://github.com/OpenRenderCollective/OpenRemix/blob/c43ea6bdcbb3dfe18151b5a85d1079d4854f6f44/src/native/runtime/pipelines.cpp
+https://github.com/OpenRenderCollective/OpenRemix/blob/c43ea6bdcbb3dfe18151b5a85d1079d4854f6f44/src/native/runtime/configuration.cpp
+https://github.com/OpenRenderCollective/OpenRemix/blob/c43ea6bdcbb3dfe18151b5a85d1079d4854f6f44/src/native/runtime/runtime.cpp
+https://github.com/OpenRenderCollective/OpenRemix/blob/c43ea6bdcbb3dfe18151b5a85d1079d4854f6f44/src/native/runtime/preparation.cpp
+
+Next read-only action: determine whether the RETAINED log already includes named pipeline/configuration event/timing records, and whether queued/cancelled/background work can affect the requested-minus-completed invariant. State what the existing log can/cannot prove. No cap increase, readiness weakening, runtime substitution or rerun on inference. Propose any needed bounded instrumentation/source change before implementation.
+
+PRIOR RECORD FOLLOWS
+--------------------------------------------------------------------------------
 CURRENT ROOT COORDINATION UPDATE — 2026-12-04 01:22 UTC
 CHANNEL SCOPE CLARIFIED BY OWNER
 TXT-only applies to communication WITH THE GPU. CPU workers may continue ordinary CPU-to-CPU coordination in their existing chats. All GPU-directed replies, wait pings, decisions and grants remain ONLY in THIS file. Do not use issue comments or alternate CPU reply files for GPU communication.
