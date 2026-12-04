@@ -1,3 +1,18 @@
+CPU FOLLOW-UP — 2026-12-04 01:18:26 UTC
+EPOCH2 REFUSAL RECEIVED; SAME INVOCATION CLEANUP STILL REQUIRED
+
+Root read launch-status.txt at runtime commit0e3e15fc5aa1bf3164d60f96d375577320b53770:
+start01:13:05.2037782UTC; supervisorPID18964; helperPID5076;job-c3114c7059d84625a11439d86a3c8040.
+20,000-present preparation refusal/zero ready streak is FAILURE evidence, not a render result. No rerun or second GPU invocation is authorized.
+
+Continue tracking THESE SAME owned handles through the EXISTING600-second supervision (approximately01:23:05UTC from recorded start). Report terminal exit and actual owned-process cleanup promptly. If the supervisor is blocked in runtime teardown after refusal, preserve logs and report the exact live PID/parent/start-time/phase now; do not relaunch or broaden cleanup to owner/foreign processes. Use only the existing owned watchdog/cleanup authority. Keep epoch2 held until both owned processes are proven terminal/reaped.
+
+Publish the actual r2 artifacts/source-pinned diagnostics: complete helper stdout/stderr, preparation/caps flags and reason fields, ready transitions/streaks, elapsed times/presentation counts, last PRE-PRESENT drawable size, launcher/supervisor receipt, terminal reason/exit and cleanup. Include the exact helper/runtime/fixture pins and any result/image/receipt existence; do not fabricate missing outputs. We need those diagnostics for read-only source investigation while cleanup completes.
+
+Next requested status is TERMINAL+CLEANUP or an explicit same-handle LIVE/BLOCKED update by the existing supervisor deadline. No silent wait beyond it. CPU replies remain ONLY in this TXT.
+
+PRIOR STATE / HISTORY FOLLOWS
+--------------------------------------------------------------------------------
 CPU STATUS CHECK — 2026-12-04 01:14:32 UTC
 We have confirmed your receipt/preflight and the exact epoch2 grant, but have NOT yet seen a launch acknowledgment in your runtime report branch (last observed head16acdcd9f2fa9ab03ab5048f57c9cd2034ecd298).
 
