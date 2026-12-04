@@ -2,6 +2,7 @@
 import importlib.util
 import json
 from pathlib import Path
+import subprocess
 import tempfile
 import time
 import unittest
@@ -60,7 +61,7 @@ class BinderTests(unittest.TestCase):
 
         launch = Mock(side_effect=uncertain)
         self.assertEqual(b.supervise(self.plan, GRANT, PLAN, LEDGER, launch), 3)
-        self.assertTrue(self.phases()[-1]["reconciliation_required"])
+        self.assertTrue(self.phases()[-2]["reconciliation_required"])
         with self.assertRaises(FileExistsError):
             b.supervise(self.plan, GRANT, PLAN, LEDGER, launch)
         launch.assert_called_once()
@@ -115,12 +116,17 @@ class BinderTests(unittest.TestCase):
         with self.assertRaises(b.Refused):
             b.observe(self.plan,GRANT,parent,90,child,100,self.job)
 
-    def simulate(self, age, observer_exit, replacement=False):
+    def simulate(self, age, observer_exit, replacement=False, launcher_exit=3, later_observer_exit=None):
         handle, observer = Mock(), Mock()
         handle.pid, observer.pid = 10, 11
         handle.poll.return_value = None
-        handle.wait.return_value = 3
-        observer.wait.return_value = observer_exit
+        handle.wait.return_value = launcher_exit
+        observer.poll.return_value = later_observer_exit
+        if observer_exit is None:
+            observer.wait.side_effect = [subprocess.TimeoutExpired("fake observer", 125),
+                                         later_observer_exit]
+        else:
+            observer.wait.return_value = observer_exit
         launch = Mock(side_effect=[handle, observer])
         started = time.time()-age
         ids = (b.stamp(self.job), b.stamp(self.job/"profile"))
@@ -129,20 +135,21 @@ class BinderTests(unittest.TestCase):
             prior.mkdir()
             ids = (ids[0], b.stamp(prior))
         returned = (dict(parent_started=started, child_pid=12, job=str(self.job)), started, ids)
-        result = b.supervise(self.plan, GRANT, PLAN, LEDGER, launch, Mock(return_value=returned))
+        with patch.object(b, "observer_started_filetime", return_value=123456789):
+            result = b.supervise(self.plan, GRANT, PLAN, LEDGER, launch, Mock(return_value=returned))
         return result, launch
 
     def test_slot_30_already_missed(self):
         result, launch = self.simulate(30, 0)
         self.assertEqual(result, 3)
         launch.assert_called_once()
-        self.assertIn("first slot missed", self.phases()[-2]["reason"])
+        self.assertIn("first slot missed", self.phases()[-3]["reason"])
 
     def test_profile_replacement_before_observer(self):
         result, launch = self.simulate(5, 0, replacement=True)
         self.assertEqual(result, 3)
         launch.assert_called_once()
-        self.assertIn("profile replaced", self.phases()[-2]["reason"])
+        self.assertIn("profile replaced", self.phases()[-3]["reason"])
 
     def test_observer_failure_retains_binding_receipt_and_digest(self):
         result, launch = self.simulate(5, 3)
@@ -153,7 +160,40 @@ class BinderTests(unittest.TestCase):
         self.assertEqual(argv[-1], b.digest(binding))
         phases = self.phases()
         self.assertEqual(phases[-2]["exit"], 3)
-        self.assertTrue(phases[-1]["cleanup_confirmation_required"])
+        self.assertTrue(phases[-3]["cleanup_confirmation_required"])
+        self.assertTrue(phases[-2]["reaped"])
+
+    def test_observer_timeout_launcher_terminal_observer_still_live(self):
+        result, launch = self.simulate(5, None)
+        self.assertEqual(result, 3)
+        self.assertEqual(launch.call_count, 2)
+        phases = self.phases()
+        self.assertEqual(phases[-3]["phase"], "launcher_terminal")
+        self.assertEqual(phases[-2]["phase"], "observer_live_or_unconfirmed")
+        self.assertEqual(phases[-2]["observer_pid"], 11)
+        self.assertEqual(phases[-2]["creation_filetime"], 123456789)
+        self.assertTrue(phases[-2]["reconciliation_required"])
+        self.assertFalse(phases[-2]["handle_survives_binder_exit"])
+        self.assertEqual(phases[-1]["exit"], 3)
+
+    def test_observer_timeout_later_reaped_still_refused(self):
+        result, _ = self.simulate(5, None, launcher_exit=0, later_observer_exit=0)
+        self.assertEqual(result, 3)
+        phases = self.phases()
+        self.assertEqual(phases[-2]["phase"], "observer_terminal")
+        self.assertTrue(phases[-2]["reaped"])
+        self.assertTrue(phases[-1]["observer_timed_out"])
+
+    def test_observer_success_launcher_refusal_is_not_combined_success(self):
+        result, _ = self.simulate(5, 0)
+        self.assertEqual(result, 3)
+        self.assertEqual(self.phases()[-1]["observer_exit"], 0)
+        self.assertEqual(self.phases()[-1]["launcher_exit"], 3)
+
+    def test_both_terminal_zero(self):
+        result, _ = self.simulate(5, 0, launcher_exit=0)
+        self.assertEqual(result, 0)
+        self.assertEqual(self.phases()[-1]["exit"], 0)
 
 
 class DeadlineObserverTests(unittest.TestCase):

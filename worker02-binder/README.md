@@ -38,6 +38,10 @@ The deadline observer controls the 30/110 second slots, two-second admission tol
 
 ## Live approval issues
 
+The receipt records the observer PID and creation FILETIME obtained from its owned Windows process handle. After a 125-second observer wait timeout, the binder preserves that handle, waits for the existing launcher, and then polls and reaps the observer if terminal. If the observer is still live or its state is unconfirmed, the receipt explicitly requires reconciliation. The binder cannot transfer the handle across its own exit. Retain the PID and creation FILETIME and verify both before any subsequent individual-process reconciliation. Launcher exit does not confirm observer or helper cleanup. The binder never terminates or retries either process.
+
+The final receipt records separate launcher and observer exit codes. Binder exit 0 requires both exits to be zero and no observer timeout. A launcher refusal therefore remains binder exit 3 even if the observer completed its report. A later observer exit 0 does not erase an earlier observer timeout. Neither exit code substitutes for the independently required render and cleanup evidence.
+
 The separately reviewed deadline observer at source commit `c4dc15c0d19d49eb25fc2733f4be43f9cbd7a2aa` checks elapsed time after final identity and stale-file validation, immediately before the exclusive-create attempt. It records elapsed time before and after the call. A measured overrun stays unconfirmed, leaves the marker, and suppresses the next slot. The last pre-create check cannot prove the exact on-disk creation time. The binder hands off to a separate observer process, which takes its own job/profile identity baseline. The reviewed state and extraction directories must remain under single-operator control across that handoff.
 
 Structural completeness does not attest runtime success or guarantee all trailing events were written. Collection limits do not cap the runtime's own report allocation or write. No receipt from this package qualifies GPU, HAS integration, or an active pathtrace backend.

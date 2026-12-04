@@ -1,5 +1,7 @@
 """Future-grant binder for the unchanged OpenRemix r2 launcher and observer."""
 import argparse
+import ctypes
+from ctypes import wintypes
 import hashlib
 import json
 import os
@@ -247,6 +249,18 @@ def exclusive(path, data):
         os.fsync(stream.fileno())
 
 
+def observer_started_filetime(handle):
+    """Read creation identity from the owned Windows process handle, not a PID lookup."""
+    get_times = ctypes.WinDLL("kernel32", use_last_error=True).GetProcessTimes
+    get_times.argtypes = (wintypes.HANDLE,)+(ctypes.POINTER(wintypes.FILETIME),)*4
+    get_times.restype = wintypes.BOOL
+    creation, exit_time, kernel, user = (wintypes.FILETIME() for _ in range(4))
+    if not get_times(int(handle._handle), ctypes.byref(creation), ctypes.byref(exit_time),
+                     ctypes.byref(kernel), ctypes.byref(user)):
+        raise ctypes.WinError(ctypes.get_last_error())
+    return (creation.dwHighDateTime << 32) | creation.dwLowDateTime
+
+
 def supervise(plan, grant, plan_pin, ledger_pin, launch=subprocess.Popen, bind=bind_child):
     key = f"{grant['grant_commit']}-{grant['epoch']}-{grant['run_id']}"
     plan.fresh()
@@ -256,8 +270,10 @@ def supervise(plan, grant, plan_pin, ledger_pin, launch=subprocess.Popen, bind=b
         append(receipt, "claimed", **grant, plan_sha256=plan_pin, ledger_sha256=ledger_pin,
                binder_sha256=plan.data["binder_sha256"], sidecar_sha256=SIDECAR,
                launcher_sha256=plan.data["launcher_sha256"], observer_sha256=plan.data["observer_sha256"])
-        handle = None
-        result = 3
+        handle = observer = None
+        observer_attempted = observer_timed_out = False
+        creation_filetime = observer_exit = launcher_exit = None
+        interrupted = False
         try:
             plan.fresh()
             append(receipt, "launcher_spawn_intent")
@@ -281,14 +297,21 @@ def supervise(plan, grant, plan_pin, ledger_pin, launch=subprocess.Popen, bind=b
                     "--write-markers", "--approved-binding-sha256", sha(data)]
             with log_path.open("xb") as output:
                 append(receipt, "observer_spawn_intent")
+                observer_attempted = True
                 observer = launch(argv, cwd=plan.state, env=plan.environment, stdout=output,
                                   stderr=subprocess.STDOUT)
-                append(receipt, "observer_started", observer_pid=observer.pid)
-                observer_exit = observer.wait(timeout=125)
-            append(receipt, "observer_terminal", exit=observer_exit, artifact_sha256=digest(log_path))
-            if observer_exit == 0:
-                result = 0
+                append(receipt, "observer_handle_acquired", observer_pid=observer.pid)
+                creation_filetime = observer_started_filetime(observer)
+                append(receipt, "observer_started", observer_pid=observer.pid,
+                       creation_filetime=creation_filetime)
+                try:
+                    observer_exit = observer.wait(timeout=125)
+                except subprocess.TimeoutExpired:
+                    observer_timed_out = True
+                    append(receipt, "observer_wait_timeout", observer_pid=observer.pid,
+                           creation_filetime=creation_filetime)
         except (OSError, Refused, ValueError, psutil.Error, subprocess.TimeoutExpired) as exc:
+            interrupted = True
             append(receipt, "refused_or_unconfirmed", reason=str(exc) if isinstance(exc, Refused)
                    else type(exc).__name__)
         finally:
@@ -298,11 +321,34 @@ def supervise(plan, grant, plan_pin, ledger_pin, launch=subprocess.Popen, bind=b
                 # Only the original launcher owns its child and cleanup. Keep the
                 # owned handle for terminal evidence without terminating it.
                 try:
-                    exit_code = handle.wait(timeout=620)
-                    append(receipt, "launcher_terminal", exit=exit_code, cleanup_confirmation_required=True)
-                except subprocess.TimeoutExpired:
+                    launcher_exit = handle.wait(timeout=620)
+                    append(receipt, "launcher_terminal", exit=launcher_exit, cleanup_confirmation_required=True)
+                except (OSError, subprocess.TimeoutExpired):
                     append(receipt, "launcher_live_or_unconfirmed", reconciliation_required=True)
-                    result = 3
+            if observer is not None:
+                identity = dict(observer_pid=observer.pid, creation_filetime=creation_filetime)
+                try:
+                    if observer_exit is None and observer.poll() is not None:
+                        observer_exit = observer.wait(timeout=0)
+                except (OSError, subprocess.TimeoutExpired):
+                    observer_exit = None
+                if observer_exit is None:
+                    append(receipt, "observer_live_or_unconfirmed", **identity,
+                           reconciliation_required=True, handle_survives_binder_exit=False)
+                else:
+                    try:
+                        artifact = digest(log_path)
+                    except OSError:
+                        artifact = None
+                        interrupted = True
+                    append(receipt, "observer_terminal", **identity, exit=observer_exit, reaped=True,
+                           artifact_sha256=artifact)
+            elif observer_attempted:
+                append(receipt, "observer_unbound", reconciliation_required=True)
+        result = 0 if (not interrupted and not observer_timed_out
+                       and launcher_exit == 0 and observer_exit == 0) else 3
+        append(receipt, "binder_terminal", exit=result, launcher_exit=launcher_exit,
+               observer_exit=observer_exit, observer_timed_out=observer_timed_out)
         return result
 
 
