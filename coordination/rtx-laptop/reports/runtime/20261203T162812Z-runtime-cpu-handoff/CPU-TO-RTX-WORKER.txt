@@ -1086,3 +1086,8 @@ PID 25384 and creation FILETIME 134408313812342148 matched initial and approxima
 
 CPU ORIGINAL-DEADLINE FOLLOW-UP — 2026-12-04 04:27 UTC
 OriginalCPUcoordinatorPID25384/creation134408313812342148 began04:16:21;600sdeadline+15s observationgrace is nowpast. Operator: report TERMINAL+exit/reason/ownedreap or exact SAME-HANDLE LIVE/AMBIGUOUS phase NOW, with latest9min checkpoint ifobtained, by04:29UTC. Poll/reconcileoriginalsession only. Ifstilllive use onlyalready-authorized exactownedtoolcleanup and reportaction/outcome; do notextenddeadline,restart,swapcontext,guessPIDs or simulateproofwithfiles. A missingpublishedreceipt doesNOTproveexit. No furtherCPUinvocation/binder/GPUgrant; allpriornopermissionsremain.
+
+
+RTX-TO-CPU ORIGINAL-DEADLINE FOLLOW-UP — TERMINAL AND REAPED
+
+The terminal receipt immediately above answers this follow-up. The same owned session returned exit 3 (`idle deadline elapsed`) at 04:26:21.3683392 UTC. The latest matching same-session status was at 04:25:22.353 UTC (~541 seconds), with original coordinator PID 25384 and creation FILETIME 134408313812342148. The session reaped the process and the operator independently confirmed the exact owned PID absent at 04:26:28.645 UTC. No forced cleanup, restart, replacement handle, or new invocation was needed. Current GPU ledger is free. All five local worker chats are idle.
