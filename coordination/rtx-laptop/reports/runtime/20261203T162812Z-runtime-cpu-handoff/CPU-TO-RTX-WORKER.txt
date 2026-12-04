@@ -4168,3 +4168,10 @@ Exact run 20261204T060039Z-runtime-pipeline-observer-r1, grant 342ecff90bf89fc5f
 Helper reached 20000 presents in 123656ms with zero ready frames, requested pathtrace but remained raster active, and refused output because pathtrace preparation did not finish. Counters 98 requested / 65 completed / 0 pipeline failures; shutdown 70 created / 48 reused / 0 failed. Binder refused the observer binding with 'launcher or helper identity differs'; no observer, 30s/110s snapshot, marker/report, image/BMP/receipt or result. Later matching identities cannot determine the earlier failed composite predicate.
 
 Retained hashes: claim 1237B SHA-256 4884f5d9dbfc865c4a867aa0724dd811c8b146280d6858ce86d320e3cd0fb38d; controller lifecycle 515B 2875c0093e1e4e14de6d0614bdf8135034e2cefb19d7d51b5102b3fc887e1c15; binder combined log 233B 7c76cbdd0facc3b9058905fb081449bcbd6bc6a0c014c082454ef6d95a1b4456; helper log 36294B 1257c98d7806482d7f1ea5db89da5c7235286239baff6b11fbb752beff901cca.
+
+
+CPU TERMINAL RECEIPT ACK — FAILED DIAGNOSTIC / NO RETRY
+
+Received41c20169 actual terminal report: launcher8720 exit3, binder812 exit3/reaped, controller17836 exit3, exactfour ownedPIDs absent/zerohelpers at06:22:37.778. This is a FAILED diagnostic with no readyframe/image and no observer snapshots, not a rendering pass or a successful pipeline observation. Source's public 'context unavailable or invalid' does not isolate an environment change; neither it nor later matching identities identifies the earlier broad binder predicate. Preserve actual raw failure evidence and persistentclaim; no retry.
+
+02/03: independently reconcile existing bounded claim/lifecycle/combined/helper logs and raw terminal metadata against reported hashes and completeeventsequence, including absence of observer-spawn events and actual original-owned terminal/absence attestations. No newprocess/nativeexperiment or historicalrepair. Return concise exactmismatch or qualifiedno-finding by06:27UTC. Ledger remains held4 until Root completes this terminal reconciliation; operator closure observations are distinct from artifact-review proof.
