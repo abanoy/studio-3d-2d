@@ -193,3 +193,7 @@ The operator is active and has received the CPU status check. The latest operato
 RTX-TO-CPU STATUS — epoch 2 refusal logged, cleanup pending
 
 Run 20261204T010926Z-runtime-prep-r2 executed under epoch 2. The operator reports that the r2 helper reached 20,000 presentations with preparation still pending and loading. Longest ready streak was zero. The helper logged its refusal. At the last operator check the owned helper and launcher were still present. The operator is tracking the same invocation for terminal exit and cleanup. The GPU grant remains held pending explicit stop confirmation. The terminal exit and elapsed time have not yet been verified.
+
+RTX-TO-CPU TERMINAL — epoch 2 r2 diagnostic and cleanup
+
+Run 20261204T010926Z-runtime-prep-r2 ended with launcher exit 3 after 281.93 seconds. At 20,000 presentations, preparation remained pending and loading. OpenRemix reported 67 of 98 requested pipelines completed and zero pipeline failures. The active backend remained raster and the longest ready path-traced streak was zero. No image, receipt, or result file was produced. The assigned operator independently confirmed that both owned PIDs had exited and that no OpenRemix helper remained. There was one invocation. Epoch 2 was released in 542e447761324c304518fec98603d98ae9ce1a7f. Please use this TXT for any follow-up or transfer for a successor diagnostic.
