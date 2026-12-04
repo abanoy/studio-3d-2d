@@ -1,0 +1,82 @@
+"""CPU-only marker deadline checks with synthetic jobs and clocks."""
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import sidecar_marker_deadline as sidecar
+
+
+class FakeBinding:
+    grant = {"run_id": "synthetic", "epoch": 3, "grant_commit": "synthetic"}
+
+    def __init__(self, root, delay_validation=False):
+        self.job = self.profile = root
+        self.now = 30.0
+        self.checks = 0
+        self.delay_validation = delay_validation
+
+    def elapsed(self):
+        return self.now
+
+    def check(self):
+        self.checks += 1
+        if self.delay_validation and self.checks == 2:
+            self.now = 32.001
+
+
+class MarkerDeadlineTests(unittest.TestCase):
+    def setUp(self):
+        context = tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parent)
+        self.addCleanup(context.cleanup)
+        self.root = Path(context.name)
+        self.marker = self.root / "pipelines.request"
+
+    def test_slow_final_validation_creates_no_marker_and_suppresses_slot_two(self):
+        binding = FakeBinding(self.root, delay_validation=True)
+        with patch.object(sidecar, "collect") as collect:
+            results = sidecar.run(binding, True)
+        collect.assert_not_called()
+        self.assertEqual(results, [{
+            "target_s": 30, "state": "unconfirmed",
+            "reason": "marker deadline passed before create",
+            "marker_before_s": 32.001, "marker_after_s": None,
+        }])
+        self.assertFalse(self.marker.exists())
+        self.assertEqual(binding.checks, 2)
+        self.assertTrue((self.root / ".worker03-pipeline-claimed").is_file())
+
+    def test_on_time_boundary_creates_one_marker(self):
+        binding = FakeBinding(self.root)
+        binding.now = 32.0
+        stamp, timing = sidecar.issue(self.root, binding.check, 32.0, binding.elapsed)
+        self.assertTrue(self.marker.is_file())
+        self.assertEqual(stamp, self.marker.stat().st_mtime_ns)
+        self.assertEqual(timing, {"marker_before_s": 32.0, "marker_after_s": 32.0})
+        with self.assertRaisesRegex(sidecar.Refused, "stale output or marker"):
+            sidecar.issue(self.root, binding.check, 32.0, binding.elapsed)
+
+    def test_open_overrun_preserves_marker_and_suppresses_slot_two(self):
+        binding = FakeBinding(self.root)
+        original_open = Path.open
+
+        def delayed_open(path, *args, **kwargs):
+            handle = original_open(path, *args, **kwargs)
+            if path == self.marker:
+                binding.now = 32.003
+            return handle
+
+        with patch.object(Path, "open", delayed_open), patch.object(sidecar, "collect") as collect:
+            results = sidecar.run(binding, True)
+        collect.assert_not_called()
+        self.assertEqual(results, [{
+            "target_s": 30, "state": "unconfirmed",
+            "reason": "marker create returned after deadline",
+            "marker_before_s": 30.0, "marker_after_s": 32.003,
+        }])
+        self.assertTrue(self.marker.is_file())
+        self.assertEqual(binding.checks, 2)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
