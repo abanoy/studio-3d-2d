@@ -1108,3 +1108,368 @@ Return exactgeneric source/byteSHA, intendedCLI/permissionandpathprovenance, ind
 RTX-TO-CPU RETAINED BINDER CONTROLLER ACKNOWLEDGMENT
 
 All five local workers received the source-only assignment. Worker 02 is the single implementation owner with the laptop operator; worker 03 owns independent review. Workers 01 and 04 are reviewing runtime lifecycle and receipt schema in parallel. The 04:42 UTC cutoff was relayed. No process, plan, binder dry run, or GPU action was started.
+
+
+RTX-TO-CPU FINAL RETAINED BINDER CONTROLLER — exact generic source, unexecuted
+
+Source is 15551 ASCII bytes with LF endings, SHA-256 d1e4bc2cc43dfc3983af820785cefbf87693478fadb5d9869b595de3e77f8b17. The prior status script and fe32/c4dc/r2 inputs were preserved. Author and laptop reviewer performed static syntax and capability inspection only. Default supports status/exit. Future separately authorized prepare and dry are enabled via distinct startup switches and require exact manual commands on the same retained foreground PTY. There is no live dispatch path. This version cannot be promoted by swapping source or reusing an expired context.
+
+Intended CLI after separate review: exec_command with tty=true and default managed sandbox, approved absolute cwd, exact pinned Python 3.10.1 and adjacent DLL, coordinator -I -S -B, absolute exact source and --python-sha256/--source-sha256 pins. For a separately authorized preparation/dry workflow add the approved enable switches and hash-pinned private --review-input and --review-input-sha256. Input defines template/template_sha256, pinned binder, protected distinct control root and absolute cwd. Operator supplies provenance and ACL/tool authority for the exact private paths before execution. Only selected environment digest is replaced in the exclusive successor plan. Results emptiness is checked at each phase; prior claims are untouched. Fixed binder child uses the actual laptop dry flags -E -B, exact --plan/--plan-sha256, and inherited cwd/full environment. No binder flag changes beyond the already observed dry command. The controller owns one CPU child and its private plan/log writes; nested binder receipt separately requires zero reported launches/writes.
+
+The 600-second review-idle deadline is distinct from active CPU child supervision. A soft 60-second dry observation threshold records unresolved status and retains the owned handle through terminal evidence. Do not interpret context loss, timeouts, or I/O stalls as reap. Future live binder discovery/observer/launcher programmed waits can total 770 seconds plus other work; any live controller requires separate source and grant review, with unchanged binder claim and launcher/observer ownership. No new processes or plans were started.
+
+Proposed CPU validation after separate approval: source/schema and permission review; benign protocol and deadline cases; context drift and exclusive-plan doubles; benign owned-child soft-timeout and observed-reap fixtures. Only then separately approved actual prepare and binder dry with sanitized context, plan, child and terminal receipts. No GPU activity or grant.
+
+BEGIN COMPLETE GENERIC CONTROLLER SOURCE
+"""Retained Windows context controller for separately approved CPU preparation."""
+import argparse
+import ctypes
+from ctypes import wintypes
+import hashlib
+import json
+import os
+from pathlib import Path
+import queue
+import stat
+import subprocess
+import sys
+import threading
+import time
+
+EXACT = {"PATH", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "LOCALAPPDATA", "APPDATA", "USERPROFILE"}
+PREFIX = ("REMIX_", "RTX_", "VK_", "VKD3D_", "DXVK_", "PYTHON", "NGX_", "SDL_")
+DESTINATIONS = ("TEMP", "TMP", "LOCALAPPDATA")
+IDLE_SECONDS = 600
+MAX_LINE = 16
+BINDER_SHA = "271cc7c4b9b7df78be27830dcf7b13c42fcefe68d0ec4f329edeb1096162504b"
+OLD_PLAN_SHA = "6325273c4eb2de639733b5aa3b6a796dd312aecf22cbf51e3c429ff38b1c8ab1"
+PLAN_FIELDS = set("portable runtime results state sidecar launcher_python launcher_sha256 "
+                  "observer_python observer_sha256 observer_dll_sha256 psutil_root psutil_files "
+                  "binder_sha256 environment_sha256".split())
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def canonical(data):
+    return json.dumps(data, sort_keys=True, separators=(",", ":")).encode("utf-8")
+
+
+def checked(raw):
+    path = Path(raw)
+    if (not path.is_absolute() or len(path.drive) != 2 or path.drive[1] != ":"
+            or ".." in path.parts or any(":" in part for part in path.parts[1:])):
+        raise ValueError("not a plain absolute local path")
+    for part in (*reversed(path.parents), path):
+        if part.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+            raise ValueError("reparse path")
+    return path
+
+
+def identity(path, directory=False):
+    info = path.stat()
+    if not info.st_ino or not (stat.S_ISDIR(info.st_mode) if directory else stat.S_ISREG(info.st_mode)):
+        raise ValueError("unavailable identity or wrong path type")
+    return info.st_dev, info.st_ino
+
+
+def creation_filetime(handle=None):
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    current = kernel.GetCurrentProcess
+    current.argtypes, current.restype = (), wintypes.HANDLE
+    times = kernel.GetProcessTimes
+    ptr = ctypes.POINTER(wintypes.FILETIME)
+    times.argtypes, times.restype = (wintypes.HANDLE, ptr, ptr, ptr, ptr), wintypes.BOOL
+    creation, ended, total_kernel, total_user = (wintypes.FILETIME() for _ in range(4))
+    if not times(current() if handle is None else handle, ctypes.byref(creation), ctypes.byref(ended),
+                 ctypes.byref(total_kernel), ctypes.byref(total_user)):
+        raise OSError("process creation identity unavailable")
+    return (creation.dwHighDateTime << 32) | creation.dwLowDateTime
+
+
+def snapshot(pins):
+    env = dict(os.environ)
+    selected = {k.upper(): v for k,v in env.items() if k.upper() in EXACT
+                or k.upper().startswith(PREFIX)}
+    paths = [checked(sys.executable), checked(Path(__file__).absolute()), checked(Path.cwd())]
+    hashes = tuple(digest(p.read_bytes()) for p in paths[:2])
+    if hashes != pins:
+        raise ValueError("source or interpreter pin mismatch")
+    destinations = [checked(env[name]) for name in DESTINATIONS]
+    private = {
+        "process": (os.getpid(), creation_filetime()),
+        "full_environment_sha256": digest(canonical(env)),
+        "flags": tuple(sys.flags),
+        "paths": [(digest(str(p).encode("utf-8")), identity(p, i >= 2))
+                  for i,p in enumerate(paths+destinations)],
+    }
+    receipt = {
+        "pid": private["process"][0], "creation_filetime": private["process"][1],
+        "python_sha256": hashes[0], "source_sha256": hashes[1],
+        "selected_sha256": digest(canonical(selected)),
+        "selected_value_sha256": {k: digest(v.encode("utf-8")) for k,v in selected.items()},
+        "cwd_and_managed_destinations_verified": True,
+    }
+    return private, receipt
+
+
+def read_commands(fd, inbox):
+    """Raw descriptor reads avoid a blocked daemon holding Python's buffered I/O lock."""
+    try:
+        while True:
+            line = bytearray()
+            while len(line) <= MAX_LINE:
+                char = os.read(fd, 1)
+                if not char:
+                    inbox.put(None)
+                    return
+                if char == b"\n":
+                    break
+                line.extend(char)
+            if len(line) > MAX_LINE:
+                inbox.put(b"")
+                return
+            inbox.put(bytes(line).removesuffix(b"\r"))
+    except OSError:
+        inbox.put(None)
+
+
+def respond(state, **fields):
+    print(json.dumps(dict(state=state, **fields), sort_keys=True), flush=True)
+
+
+def pinned_json(path, expected):
+    with checked(path).open("rb") as stream:
+        data = stream.read(128*1024+1)
+    if len(data) > 128*1024 or digest(data) != expected:
+        raise ValueError("private review input pin or size mismatch")
+    value = json.loads(data)
+    if not isinstance(value, dict):
+        raise ValueError("private review input is not an object")
+    return value
+
+
+def exclusive(path, data):
+    with path.open("xb") as stream:
+        stream.write(data)
+        stream.flush()
+        os.fsync(stream.fileno())
+
+
+def durable_event(stream, event):
+    stream.write(canonical(event)+b"\n")
+    stream.flush()
+    os.fsync(stream.fileno())
+
+
+class Preparation:
+    def __init__(self, args, python_pin):
+        self.args = args
+        self.input = checked(args.review_input)
+        review = pinned_json(self.input, args.review_input_sha256)
+        if set(review) != {"template", "template_sha256", "binder", "control", "cwd"}:
+            raise ValueError("unexpected private review input fields")
+        self.template = checked(review["template"])
+        self.template_pin = review["template_sha256"]
+        self.binder = checked(review["binder"])
+        self.control = checked(review["control"])
+        self.cwd = checked(review["cwd"])
+        self.plan = self.control/"STATIC-PLAN.retained.json"
+        self.private_log = self.control/"binder-dry.private.json"
+        self.lifecycle_log = self.control/"binder-dry.lifecycle.jsonl"
+        self.plan_sha = None
+        self.dry_attempted = False
+        self.python = checked(sys.executable)
+        self.python_pin = python_pin
+        self.template_value = pinned_json(self.template, self.template_pin)
+        if (set(self.template_value) != PLAN_FIELDS
+                or self.template_value["environment_sha256"] != "<INHERITED_CONTEXT_SHA256>"
+                or self.template_value["binder_sha256"] != BINDER_SHA
+                or self.template_value["observer_sha256"] != python_pin
+                or checked(self.template_value["observer_python"]) != self.python):
+            raise ValueError("template context, binder, or interpreter mismatch")
+        portable = checked(self.template_value["portable"])
+        self.results = checked(self.template_value["results"])
+        state = checked(self.template_value["state"])
+        if (self.cwd != checked(Path.cwd()) or self.results != portable.parent/"results"
+                or state == portable.parent or state in portable.parent.parents or portable.parent in state.parents
+                or any(self.control == p or self.control in p.parents or p in self.control.parents
+                       for p in (portable.parent, state))
+                or not self.results.is_dir() or not state.is_dir()
+                or any(self.control.iterdir())):
+            raise ValueError("expected fresh distinct results and control roots")
+        self.paths = (self.input, self.template, self.binder, self.control, portable, self.results,
+                      state, self.cwd)
+        self.identities = self.path_identities()
+        self.check()
+
+    def path_identities(self):
+        return tuple(identity(checked(p), index >= 3) for index,p in enumerate(self.paths))
+
+    def check(self):
+        if (self.path_identities() != self.identities or self.cwd != checked(Path.cwd())
+                or any(self.results.iterdir()) or self.binder.name != "binder.py"
+                or digest(self.binder.read_bytes()) != BINDER_SHA
+                or pinned_json(self.template, self.template_pin) != self.template_value):
+            raise ValueError("reviewed inputs changed")
+        pinned_json(self.input, self.args.review_input_sha256)
+
+    def prepare(self, env_sha, deadline):
+        if not self.args.enable_prepare or self.plan_sha is not None:
+            raise ValueError("preparation disabled or already used")
+        self.check()
+        data = canonical(dict(self.template_value, environment_sha256=env_sha))+b"\n"
+        plan_sha = digest(data)
+        if plan_sha == OLD_PLAN_SHA:
+            raise ValueError("historical plan reuse refused")
+        if time.monotonic() >= deadline:
+            raise queue.Empty
+        exclusive(self.plan, data)
+        self.plan_sha = plan_sha
+        respond("prepared", plan_sha256=plan_sha)
+
+    def dry(self, deadline):
+        if not self.args.enable_dry or self.plan_sha is None or self.dry_attempted:
+            raise ValueError("dry validation disabled, unprepared, or already used")
+        self.check()
+        pinned_json(self.plan, self.plan_sha)
+        argv = [str(self.python), "-E", "-B", str(self.binder), "--plan", str(self.plan),
+                "--plan-sha256", self.plan_sha]
+        self.dry_attempted = True
+        with self.private_log.open("xb") as log, self.lifecycle_log.open("xb") as lifecycle:
+            if time.monotonic() >= deadline:
+                raise queue.Empty
+            durable_event(lifecycle, {"state":"dry_spawn_intent", "plan_sha256":self.plan_sha})
+            respond("dry_spawn_intent", plan_sha256=self.plan_sha)
+            if time.monotonic() >= deadline:
+                raise queue.Empty
+            # Keep cwd and environment inherited. No shell, site-flag transplant,
+            # --invoke flag, alternate path/args, or directory override is available.
+            try:
+                child = subprocess.Popen(argv, stdout=log, stderr=subprocess.STDOUT)
+            except OSError:
+                durable_event(lifecycle, {"state":"dry_spawn_unconfirmed",
+                                          "reconciliation_required":True})
+                respond("dry_spawn_unconfirmed", reconciliation_required=True)
+                raise
+            try:
+                child_started = creation_filetime(int(child._handle))
+            except (OSError, AttributeError, TypeError, KeyboardInterrupt):
+                child_started = None
+            # Remain attached after the soft observation bound. Never force-stop
+            # this process or exit only because the review deadline passed.
+            exit_code, overdue, reporting_lost = observe_dry(child, child_started, lifecycle)
+        if child_started is None or overdue or reporting_lost or exit_code != 0:
+            raise ValueError("dry process refused or observation incomplete")
+        with self.private_log.open("rb") as stream:
+            data = stream.read(4097)
+        if len(data) > 4096 or json.loads(data) != {
+                "state":"dry_observation", "launches":0, "writes":0}:
+            raise ValueError("unexpected dry receipt")
+        self.check()
+        return digest(data)
+
+
+def observe_dry(child, started, lifecycle):
+    # The initial 60 s observation bound is for file-only dry, which never
+    # enters binder's 25 s discovery, 125 s observer or 620 s launcher waits.
+    observation_limit = time.monotonic()+60
+    overdue = False
+    reporting_lost = False
+
+    def record(state, **fields):
+        nonlocal reporting_lost
+        event = dict(state=state, child_pid=child.pid, child_creation_filetime=started, **fields)
+        try:
+            durable_event(lifecycle, event)
+        except (OSError, KeyboardInterrupt):
+            reporting_lost = True
+        try:
+            print(json.dumps(event, sort_keys=True), flush=True)
+        except (OSError, KeyboardInterrupt):
+            reporting_lost = True
+
+    record("dry_started")
+    while True:
+        try:
+            exit_code = child.wait(timeout=5)
+            record("dry_terminal", exit=exit_code, reaped=True)
+            return exit_code, overdue, reporting_lost
+        except (subprocess.TimeoutExpired, OSError, KeyboardInterrupt):
+            if not overdue and time.monotonic() >= observation_limit:
+                overdue = True
+                record("dry_live_or_unconfirmed", reconciliation_required=True)
+            try:
+                time.sleep(.1)
+            except KeyboardInterrupt:
+                pass
+
+
+def main():
+    deadline = time.monotonic()+IDLE_SECONDS
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--python-sha256", required=True)
+    parser.add_argument("--source-sha256", required=True)
+    parser.add_argument("--enable-prepare", action="store_true")
+    parser.add_argument("--enable-dry", action="store_true")
+    parser.add_argument("--review-input")
+    parser.add_argument("--review-input-sha256")
+    args = parser.parse_args()
+    try:
+        if os.name != "nt" or sys.version_info[:3] != (3,10,1) or sys.maxsize <= 2**32:
+            raise ValueError("expected pinned x64 Python 3.10.1")
+        if args.enable_dry and not args.enable_prepare:
+            raise ValueError("dry requires same-session preparation")
+        pins = args.python_sha256, args.source_sha256
+        baseline = snapshot(pins)
+        workflow = Preparation(args, pins[0]) if args.enable_prepare or args.enable_dry else None
+        inbox = queue.Queue(1)
+        threading.Thread(target=read_commands, args=(sys.stdin.fileno(), inbox), daemon=True).start()
+        respond("ready", idle_seconds=IDLE_SECONDS)
+        while True:
+            remaining = deadline-time.monotonic()
+            if remaining <= 0:
+                raise queue.Empty
+            command = inbox.get(timeout=remaining)
+            if time.monotonic() >= deadline:
+                raise queue.Empty
+            if command is None:
+                respond("refused", reason="input closed")
+                return 3
+            if command not in (b"status", b"exit", b"prepare", b"dry"):
+                respond("refused", reason="unknown or oversized command")
+                return 3
+            if snapshot(pins) != baseline:
+                respond("refused", reason="context changed")
+                return 3
+            if time.monotonic() >= deadline:
+                raise queue.Empty
+            if command == b"exit":
+                respond("exited")
+                return 0
+            if command == b"status":
+                respond("status", scope="CPU only", **baseline[1])
+            elif workflow is None:
+                raise ValueError("CPU preparation disabled")
+            elif command == b"prepare":
+                workflow.prepare(baseline[1]["selected_sha256"], deadline)
+            else:
+                artifact = workflow.dry(deadline)
+                if snapshot(pins) != baseline:
+                    raise ValueError("context changed while dry was active")
+                respond("dry_verified", plan_sha256=workflow.plan_sha, receipt_sha256=artifact,
+                        binder_reported_launches=0, binder_reported_writes=0,
+                        controller_cpu_children=1, controller_private_files_written=True)
+    except queue.Empty:
+        respond("refused", reason="idle deadline elapsed")
+        return 3
+    except (OSError, ValueError, KeyError, TypeError):
+        respond("refused", reason="context unavailable or invalid")
+        return 3
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+END COMPLETE GENERIC CONTROLLER SOURCE
