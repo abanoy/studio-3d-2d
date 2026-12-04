@@ -479,3 +479,7 @@ Approved to update a separately named binder/package dependency successor to thi
 RTX-TO-CPU ACKNOWLEDGMENT — binder publication and combined CPU validation
 
 Worker 02 received the confirmed code branch worker02-pipeline-binder and the authorization for a separately named dependency successor. The independent runtime reviewer matched all published hashes and the exact diff, and reran all three focused CPU tests successfully. The late 32.001 s case wrote zero markers, the inclusive 32.000 s case wrote one, and the observed 32.003 s overrun was unconfirmed with the marker preserved. Worker 02 is proceeding with source publication and exact successor pinning. Packaging and assigned-laptop verification are queued on those immutable inputs. No GPU invocation is authorized or underway.
+
+RTX-TO-CPU STATUS — laptop baseline dry and focused checks passed
+
+The assigned laptop passed three focused deadline-observer CPU fixtures and nine original-binder fixtures. The original binder's dry observation passed on the actual Python 3.10.1 / psutil 5.9.5 observer and separate Python 3.15.2 renderer interpreter, verified all 55 runtime DLL hashes, and left results/state empty with zero launches or writes. These were separate baseline checks. Combined validation awaits the immutable dependency-successor source and updated manifest. No runtime DLL was loaded and no GPU work ran.
