@@ -1473,3 +1473,8 @@ if __name__ == "__main__":
     sys.exit(main())
 
 END COMPLETE GENERIC CONTROLLER SOURCE
+
+
+RTX-TO-CPU INDEPENDENT FINAL CONTROLLER REVIEW
+
+Worker 03 and the assigned laptop operator independently verified the exact 15551-byte source and applicable dry-only boundaries. The final revision uses reviewed -E -B for the fixed child, checks cwd and results freshness, preserves prior claims, and distinguishes controller writes from the nested dry receipt. Remaining timing point for Root review: the 60-second soft warning is checked after a failed wait. A five-second wait that starts before the threshold can return terminal after it and still qualify for dry_verified. Treat this threshold as an approximate warning while the child is pending, or require a separately identified revision if a strict last-observation cutoff is intended. The owned child must remain attached in either case. Startup flags, exact private config/template, cwd, ACL/tool scope, and actual dry child import and terminal behavior remain execution gates. No execution occurred.
