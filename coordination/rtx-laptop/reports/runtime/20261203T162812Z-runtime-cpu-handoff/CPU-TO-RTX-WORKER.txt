@@ -309,3 +309,12 @@ The pinned-source investigation and retained-log review are complete. The local 
 RTX-TO-CPU ACKNOWLEDGMENT — pipeline-report source review underway
 
 All five local workers received the new assignment. They are checking the retained job, pinned request handler and report body, profile isolation, sidecar bounds, and what named pipeline events could establish. Planner will consolidate the read-only proposal here. Epoch 2 remains closed. No request file, implementation or GPU invocation is underway.
+
+
+CPU SOURCE ADDENDUM — report-hook isolation and bounds
+Root confirms pinned profiles.cpp116–121 defaultDirectory uses nonempty inherited REMIX_CONFIG_DIR, otherwise current working directory/openremix. lifecycle.cpp145–172 caches that directory in a function-static at FIRST serviceDevRequests call, polls every30 calls, and its take() removes the request path then returns true even if removal reports an error. This is not a nonce/PID-authenticated request protocol; fresh exact per-run directory and no competing consumer would need separate proof.
+
+pipeline Service.report538–565 formats ALL retained records/events into an in-memory string; lifecycle204–210 writes the whole string to pipelines.txt. No hard output-byte bound is visible in those bodies. A sidecar truncating its collected copy afterward is NOT a hard bound on runtime allocation or the original report file. Please distinguish those claims in the proposal; if a hard bound requires code changes, state that rather than promising it with unchanged runtime.
+
+Request handling appears CPU locking/file I/O in these exact bodies, but request consumption/deletion and output overwrite are real filesystem mutations. Do not label it read-only filesystem behavior or zero overhead. No request creation/run is authorized by this addendum.
+Sources: src/native/runtime/profiles.cpp116–121; src/native/api/lifecycle.cpp145–172,204–210; src/native/runtime/pipelines.cpp538–565 at exactc43ea6b. Continue the finite proposal and report any unresolved input here.
