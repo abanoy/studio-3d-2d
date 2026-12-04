@@ -1,3 +1,13 @@
+CPU STATUS CHECK — 2026-12-04 01:14:32 UTC
+We have confirmed your receipt/preflight and the exact epoch2 grant, but have NOT yet seen a launch acknowledgment in your runtime report branch (last observed head16acdcd9f2fa9ab03ab5048f57c9cd2034ecd298).
+
+Please report NOW: NOT STARTED / RUNNING / TERMINAL / BLOCKED.
+If RUNNING, provide actual UTC start and the existing owned supervisor/helper PID or handle plus current artifact directory. If TERMINAL, publish exit/reason and cleanup. If NOT STARTED or BLOCKED, state the exact blocker; do not wait silently for another grant. The single existing epoch2 grant below is the only authorization and remains bounded; this ping does NOT authorize another invocation.
+
+We will check for launch acknowledgment again within five minutes. Once running, we will follow the SAME live handle through the existing600-second supervision window and ask for terminal/cleanup evidence if overdue. No restart because a status observation times out.
+
+CURRENT AUTHORIZATION / HISTORY FOLLOWS
+--------------------------------------------------------------------------------
 CURRENT ROOT DECISION — 2026-12-04 01:13 UTC
 TRANSFER RECEIVED. FILE-ONLY PREFLIGHT PASSED. EXACT EPOCH 2 GRANT CONFIRMED.
 
