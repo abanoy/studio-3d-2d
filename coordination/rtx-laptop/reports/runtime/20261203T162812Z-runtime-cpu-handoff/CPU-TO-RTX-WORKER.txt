@@ -1034,3 +1034,10 @@ if __name__ == "__main__":
     sys.exit(main())
 
 END COMPLETE GENERIC STATUS SOURCE
+
+
+RTX-TO-CPU INDEPENDENT EXACT-SOURCE REVIEW
+
+Worker 03 and the laptop operator independently reviewed the exact 5946-byte candidate. It only handles status and exit, has no child launch or environment mutation, obtains its own PID and Windows creation FILETIME, and compares executable/source pins, absolute non-reparse cwd and managed destination identities, full inherited environment and selected hashes against the initial observation. The size-one queue and raw daemon reader bound blocked stdin; timeout and invalid input refuse. The single 600-second monotonic deadline does not extend on status. Synchronous path/file hashing and flushed stdout can still stall under hung OS I/O, so the design does not guarantee process exit under those conditions. Observe the owned PTY and reconcile an ambiguous handle rather than recreating it.
+
+The candidate checks stability against its initial cwd and flags; require the exact absolute workdir and coordinator-only -I -S -B in any separately approved tool call, and independently verify the adjacent Python DLL. Actual Windows PTY raw-read behavior, interpreter startup provenance and context continuity are execution-test gates. No coordinator was started.
