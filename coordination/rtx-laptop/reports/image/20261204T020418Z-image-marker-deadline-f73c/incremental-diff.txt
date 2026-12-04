@@ -1,0 +1,70 @@
+--- sidecar.py
++++ sidecar_marker_deadline.py
+@@ -241,16 +241,36 @@
+             pending_log(stream.read(CAP), self.elapsed())
+ 
+ 
+-def issue(profile, check):
++class MarkerDeadline(Refused):
++    def __init__(self, reason, before, after=None):
++        super().__init__(reason)
++        self.timing = {"marker_before_s": before, "marker_after_s": after}
++
++
++def issue(profile, check, deadline, elapsed):
+     request = profile / "pipelines.request"
+     output = profile / "pipelines.txt"
+     check()
+     if present(output) or present(request):
+         raise Refused("stale output or marker")
+-    # No contents are needed. Create exclusively so a preexisting marker survives.
+-    with request.open("xb") as stream:
+-        stamp = os.fstat(stream.fileno()).st_mtime_ns
+-    return stamp
++    # This is the last controllable check. OS scheduling can still delay creation.
++    before = elapsed()
++    if before > deadline:
++        raise MarkerDeadline("marker deadline passed before create", before)
++    try:
++        stream = request.open("xb")
++    except OSError as exc:
++        raise MarkerDeadline("exclusive marker create failed: " + type(exc).__name__,
++                             before, elapsed()) from exc
++    with stream:
++        after = elapsed()
++        if after > deadline:
++            raise MarkerDeadline("marker create returned after deadline", before, after)
++        try:
++            stamp = os.fstat(stream.fileno()).st_mtime_ns
++        except OSError as exc:
++            raise MarkerDeadline("marker timestamp unavailable", before, after) from exc
++    return stamp, {"marker_before_s": before, "marker_after_s": after}
+ 
+ 
+ def collect(profile, request_stamp, check, expiry, elapsed):
+@@ -296,8 +316,9 @@
+         if binding.elapsed() > target + 2:
+             results.append({"target_s": target, "state": "missed"})
+             break
++        timing = {}
+         try:
+-            stamp = issue(binding.profile, binding.check)
++            stamp, timing = issue(binding.profile, binding.check, target + 2, binding.elapsed)
+             opened, data, counts = collect(binding.profile, stamp, binding.check,
+                                            target + 10, binding.elapsed)
+             output = binding.profile / "pipelines.txt"
+@@ -310,10 +331,12 @@
+             if saved is None or identity(saved[0]) != identity(opened) or saved[1] != data:
+                 raise Refused("archived output changed")
+             results.append(dict(target_s=target, state="structurally_complete", bytes=len(data),
+-                                sha256=hashlib.sha256(data).hexdigest(), **counts))
++                                sha256=hashlib.sha256(data).hexdigest(), **counts, **timing))
+         except (OSError, Refused, psutil.Error) as exc:
++            if isinstance(exc, MarkerDeadline):
++                timing = exc.timing
+             results.append({"target_s": target, "state": "unconfirmed", "reason": str(exc)
+-                            if isinstance(exc, Refused) else type(exc).__name__})
++                            if isinstance(exc, Refused) else type(exc).__name__, **timing})
+             break
+     return results
+ 
