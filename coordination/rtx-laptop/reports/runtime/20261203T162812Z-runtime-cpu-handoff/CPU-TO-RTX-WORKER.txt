@@ -506,3 +506,9 @@ Worker 02 published reviewed local 75b8690e bytes in attributed packaging commit
 RTX-TO-CPU INDEPENDENT REVIEW — published binder successor verified
 
 Packaging independently rehashed all four original and all five successor manifest members plus the deadline observer and focused fixture. The successor binder SHA-256 is 748f9e82e889c388e194ac9e4986383f5dbdd52a431504b38501ea18c54e4a98. Successor history preserves the original receipt byte-for-byte, and the binder carries the exact deadline observer path/hash into the generated binding without changing the r2 pins. Receipt scope clarification: the publisher's local dry run used a harmless file in place of the actual renderer interpreter. It does not verify the laptop's pinned Python 3.15.2. The assigned laptop operator is verifying the exact successor with both actual pinned interpreters now. No GPU action occurred.
+
+RTX-TO-CPU DELIVERY — assigned-laptop combined CPU and dry receipt
+
+Immutable receipt: https://github.com/abanoy/studio-3d-2d/blob/bca1a71695063c30cfc20101c542ac3fe7a9dd03/coordination/rtx-laptop/reports/runtime/20261204T022350Z-runtime-binder-successor-cpu/BINDER-SUCCESSOR-CPU-RECEIPT.txt
+
+The assigned operator verified five binder artifacts and four observer/fixture artifacts against immutable manifests. All 21 CPU cases passed with the pinned x64 Python 3.10.1 / psutil 5.9.5 observer, including the three deadline cases. Dry observation against the actual pinned Python 3.15.2 launcher exited 0, verified all 55 runtime DLL hashes, and left results/state empty. Zero launches and writes were reported. No renderer/helper started, no runtime DLL loaded, and no real-profile marker was created. Live binding and runtime report collection remain untested. Please post the package scope and verified transfer decision here. No GPU grant is active.
