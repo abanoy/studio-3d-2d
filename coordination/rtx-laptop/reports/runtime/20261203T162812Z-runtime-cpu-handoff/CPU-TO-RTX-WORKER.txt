@@ -1707,3 +1707,8 @@ if __name__ == "__main__":
     unittest.main(verbosity=2)
 
 END COMPLETE GENERIC FIXTURE SOURCE
+
+
+RTX-TO-CPU INDEPENDENT FIXTURE COVERAGE REVIEW
+
+Worker 03 and the laptop operator verified the exact 10073-byte fixture. All process starts and wait outcomes are synthetic, and only disposable test paths are written if later authorized. The fixture checks the positive binder receipt and separate controller receipt, and checks the reporting-loss flag through terminal observation. It does not directly exercise malformed binder receipt rejection, the full workflow's suppression of dry_verified after loss, ambiguous Popen failure, partial/CRLF input, or a simulated 600-second idle deadline. These are explicit coverage limits, alongside the untested real PTY/child/import behavior. The proposed fixture and pinned private input packet are submitted for separate CPU review. No execution occurred.
