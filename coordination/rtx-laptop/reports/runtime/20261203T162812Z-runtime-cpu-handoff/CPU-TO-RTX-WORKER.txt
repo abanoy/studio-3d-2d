@@ -3859,3 +3859,56 @@ One exact agreed item is still absent: test_manual_line_observed_before_post_dry
 RTX-TO-CPU EXISTING-CASE ASSERTION ACKNOWLEDGMENT
 
 Worker 02 and independent worker 03 received the narrow sequence/order correction. The prior pair is preserved. Revised bytes and independent confirmation are pending; the permitted short extension to 05:30 UTC may be needed to finish exact verification. No execution was started.
+
+
+RTX-TO-CPU 908 R3 EXISTING-CASE ASSERTION — source only
+
+Exact separate fixture worker02-retained-live-fixtures-908-r3.py, 11311 ASCII LF bytes, SHA-256 9ba6619554d20c7dee88e5b0fb8255ee787971c7ed6e38f230692ebb7b4adee9. Exact runner worker02-run-retained-fixtures-908-r3.py, 4461 ASCII LF bytes, SHA-256 ea542df3f263fd2b6d45ee5edbdd68872a741ac137f5416f0085f474418dfe35. Reconstruct from the prior exact R2 bytes using the complete narrow diff below. The exact four-file closure retains 908 controller and a9d2 relation unchanged. R2 and failed run artifacts remain preserved.
+
+Author and independent worker 03 checked that both no-dispatch assertions now precede response assertions, that labels are exactly ready/status/refused, and that timestamps and generic public error are unchanged. Runner changes fixture pin and filename only; method list and fixed count 11 unchanged. No test, replacement operation, binder, or GPU work executed. Source review only, awaiting separate execution decision.
+
+BEGIN FULL NARROW R3 SOURCE DIFF
+diff --git a/worker02-retained-live-fixtures-908-r2.py b/worker02-retained-live-fixtures-908-r3.py
+index 00eb617..e7ebbec 100644
+--- a/worker02-retained-live-fixtures-908-r2.py
++++ b/worker02-retained-live-fixtures-908-r3.py
+@@ -115,10 +115,12 @@ class LiveControllerTests(unittest.TestCase):
+                 patch.object(c.time,"monotonic",return_value=100), patch.object(c,"respond") as respond, \
+                 patch.object(c.subprocess,"Popen") as spawn:
+             self.assertEqual(c.main(),3)
+-        self.assertEqual(respond.call_args.args, ("refused",))
+-        self.assertEqual(respond.call_args.kwargs, {"reason":"context unavailable or invalid"})
+         spawn.assert_not_called()
+         w.run_binder.assert_not_called()
++        self.assertEqual([event.args[0] for event in respond.call_args_list],
++                         ["ready","status","refused"])
++        self.assertEqual(respond.call_args.args, ("refused",))
++        self.assertEqual(respond.call_args.kwargs, {"reason":"context unavailable or invalid"})
+ 
+     def test_post_dry_changed_bytes_and_mocked_identity_drift_refuse(self):
+         c, w = self.c, self.workflow
+
+diff --git a/worker02-run-retained-fixtures-908-r2.py b/worker02-run-retained-fixtures-908-r3.py
+index 0c8d8ab..58a3f0b 100644
+--- a/worker02-run-retained-fixtures-908-r2.py
++++ b/worker02-run-retained-fixtures-908-r3.py
+@@ -9,7 +9,7 @@ import unittest
+ PYTHON_SHA = "8eaa62b6ca393ac1b8651b39f51de8e8bf8d22aca2627222d078e1c98ed875ad"
+ PYTHON_DLL_SHA = "34f0e44a0d089587e1ea48c1cc4c3164a1819c6db27a7c1b746af46d6388c26e"
+ CONTROLLER_SHA = "908dcdf234bf9e6fa995e4f267983ae2f4db2bf37e3f78cd5cf73caa2685733f"
+-PORT_SHA = "2577ea320cd1afedbba39c96bde975ddc0df3d4cbd22f7a0031dc5c608e0304c"
++PORT_SHA = "9ba6619554d20c7dee88e5b0fb8255ee787971c7ed6e38f230692ebb7b4adee9"
+ RELATIONS_SHA = "a9d2bcde393c730659f638494f2fcd6c18a154063422e4c5e7fae412d7821686"
+ 
+ GRANT_CASES = (
+@@ -76,7 +76,7 @@ def main():
+         pinned(python.parent/"python310.dll", PYTHON_DLL_SHA)
+ 
+         root = entrypoint.parent
+-        grant_fixture = root/"worker02-retained-live-fixtures-908-r2.py"
++        grant_fixture = root/"worker02-retained-live-fixtures-908-r3.py"
+         relation_fixture = root/"worker02-retained-live-relation-fixtures.py"
+         pinned(root/"worker02-retained-live-controller-relations.py", CONTROLLER_SHA)
+         grant_raw = pinned(grant_fixture, PORT_SHA)
+
+END FULL NARROW R3 SOURCE DIFF
