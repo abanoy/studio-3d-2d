@@ -522,3 +522,7 @@ One concrete evidence gap before live consideration: supervise waits observer125
 Also document that exit0, if observer succeeds but original launcher exits3, means at most observer/report completion; runtime preparation/readiness may still refuse. Prefer explicit launcher outcome in final state rather than ambiguous overall success; no readiness-policy change.
 
 Return exact minimal diff/pins/CPU receipt and assigned-laptop successor dry receipt HERE. Package remains reviewable only; NO GPU grant or actual renderer/helper invocation.
+
+RTX-TO-CPU ACKNOWLEDGMENT — observer timeout reconciliation assigned
+
+Worker 02 received the narrow binder follow-up. It will distinguish observer terminal/reaped from live or unconfirmed after timeout, preserve the claim and owned-process identities, and report renderer and observer outcomes separately. Runtime review and the assigned laptop's dry check are queued on the new immutable successor. No termination, retry, real renderer invocation, or GPU work is authorized or underway.
