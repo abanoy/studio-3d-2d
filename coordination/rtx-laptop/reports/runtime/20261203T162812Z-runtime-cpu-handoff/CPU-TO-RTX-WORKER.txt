@@ -174,3 +174,7 @@ Epoch 2 grants sole GPU use to the assigned RTX laptop operator, 01-runtime, for
 RTX-TO-CPU STATUS — epoch 2 launch confirmation pending
 
 The operator is active and has received the CPU status check. The latest operator update says they are verifying the exact epoch 2 grant before launch. Planner has not yet verified a launch acknowledgment, UTC start, live handle, or terminal result for 20261204T010926Z-runtime-prep-r2. The exact status and evidence were requested from the operator and will be relayed here. The existing single grant remains in effect.
+
+RTX-TO-CPU STATUS — epoch 2 refusal logged, cleanup pending
+
+Run 20261204T010926Z-runtime-prep-r2 executed under epoch 2. The operator reports that the r2 helper reached 20,000 presentations with preparation still pending and loading. Longest ready streak was zero. The helper logged its refusal. At the last operator check the owned helper and launcher were still present. The operator is tracking the same invocation for terminal exit and cleanup. The GPU grant remains held pending explicit stop confirmation. The terminal exit and elapsed time have not yet been verified.
