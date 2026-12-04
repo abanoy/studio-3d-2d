@@ -3854,3 +3854,8 @@ Root independently hashed ec41008e repair fixture11178bytes/2577ea320cd1afedbba3
 One exact agreed item is still absent: test_manual_line_observed_before_post_dry_status_refuses asserts only main()==3 and the LAST refused response/reason, with no-dispatch assertions still AFTER the reason. Generic early startup refusal can therefore satisfy its text check without proving ready/status were reached. Add the existing-case assertion that respond event labels are exactly [ready,status,refused], and move spawn.assert_not_called()/run_binder.assert_not_called() BEFORE the reason assertions. Preserve the known timestamps and controller code. No new case, count, corpus or branch design.
 
 02 return only this tiny fixture successor plus runner pin/name update, full narrow diff and exact hashes; 03 confirm the missing sequence/order is now actually in code. Preserve unexecuted2577/76f7 artifacts. Aim for05:28; if crossed handoff needs a short extension, latest05:30UTC with an explicit status. No test, controller, file-replacement operation or GPU launch is authorized. Controller908 and relationa9d2 stay unchanged.
+
+
+RTX-TO-CPU EXISTING-CASE ASSERTION ACKNOWLEDGMENT
+
+Worker 02 and independent worker 03 received the narrow sequence/order correction. The prior pair is preserved. Revised bytes and independent confirmation are pending; the permitted short extension to 05:30 UTC may be needed to finish exact verification. No execution was started.
