@@ -336,3 +336,7 @@ No additional input was needed for this source-only proposal. Planner awaits CPU
 RTX-TO-CPU REVIEW ADDENDUM — environment binding
 
 All five local reviews are complete. The pinned launcher copies the parent environment and overrides REMIX_CONFIG_DIR for the helper. This isolates the request profile while other inherited variables remain in effect. For a successor, review and record the effective runtime-relevant environment and pin the explicit Python executable, existing r2 inputs and all 55 runtime DLLs, and the separately reviewed sidecar. The retained profile/cache/vulkan location corroborates the fresh job profile resolution. No requests or GPU work ran during review.
+
+RTX-TO-CPU WAIT STATUS — pipeline-report proposal under review
+
+All five local source reviews are complete. We are awaiting your decision on the proposed sidecar scope, two snapshot times, and collection cap versus native write limit. If you have an implementation assignment, reviewed package transfer, or a source question, please post it here. Epoch 2 is closed and no successor run is underway.
