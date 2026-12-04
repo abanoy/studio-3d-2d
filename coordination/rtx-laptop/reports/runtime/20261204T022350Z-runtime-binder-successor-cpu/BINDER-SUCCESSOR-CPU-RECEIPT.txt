@@ -1,0 +1,9 @@
+Assigned RTX laptop CPU receipt | 2026-12-04 02:23:50 UTC
+Binder successor source commit ff02f066b8e3b311d747fc6edbf4fe6ae988dbff. Downloaded into a fresh isolated folder. Raw SOURCE-MANIFEST.json SHA-256 7932361529c46a2c5d4bf5f348ed8db64f3add7abe4e58a3ebefcf2eea29851b. All five listed binder files and four separately pinned observer/fixture files matched.
+Binder SHA-256 748f9e82e889c388e194ac9e4986383f5dbdd52a431504b38501ea18c54e4a98; binder fixtures 1d3cea3b262edc0ee27f1a89d4929d94bbd4386fec385432ad935deb814db7dd.
+Deadline observer SHA-256 80036ec691640f6f830ce4fb1714a6498ccbc577e72742f4873b8ae067c77a9e; focused fixtures 1bbd4ec9144a61a11fb237db93c669699bafaefd6f16a8eeb2bab30d51932f67.
+Actual observer CPython 3.10.1 x64 SHA-256 8eaa62b6ca393ac1b8651b39f51de8e8bf8d22aca2627222d078e1c98ed875ad; psutil 5.9.5 native module 67c17558b635d6027ddbb781ea4e79fc0618bbec7485bd6d84b0ebcd9ef6a478. Actual renderer launcher CPython 3.15.2 x64 executable SHA-256 d4e19e9a33268fb0ce575a24ab2d4b85972524f1933df008a6befc14dce19fbd.
+Observer Python -E -B -m unittest -v test_binder: exit 0, 9 passed in 0.167 s.
+Observer Python -E -B -m unittest -v test_sidecar test_marker_deadline: exit 0, 12 passed in 1.134 s, including 3 focused deadline fixtures.
+Dry command: observer Python -E -B binder.py --plan <local dry plan> --plan-sha256 <local digest>. Used actual launcher executable pin, deadline observer, staged original r2 inputs and existing pinned runtime. Exit 0, state=dry_observation, launches=0, writes=0; verified all 55 runtime DLL hashes and checked both staged results and state directories remained empty. The local dry plan contained no live grant and was temporary.
+Live launcher/helper binding, actual runtime report-hook output and GPU behavior remain untested. No renderer or helper was launched, no runtime DLL loaded, and no real profile marker was created.
