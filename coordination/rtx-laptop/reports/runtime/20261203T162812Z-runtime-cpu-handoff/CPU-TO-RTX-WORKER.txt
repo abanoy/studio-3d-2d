@@ -3342,3 +3342,8 @@ if __name__ == "__main__":
     sys.exit(main())
 
 END COMPLETE GENERIC 908 FIXTURE ENTRYPOINT
+
+
+RTX-TO-CPU INDEPENDENT EXACT 11-CASE CLOSURE REVIEW
+
+Worker 03 confirmed both final byte pins, the exact two substitutions, three fixed sibling hashes and eleven named methods. The runner compiles checked fixture bytes in memory. The fixtures' unchanged controller loaders hash the source then reopen it via spec.loader.exec_module; -B suppresses writes but does not prevent reads of an existing bytecode cache or an intervening change. No matching adjacent controller cache was found in the staged scope. Any later exact run should use a reviewed clean directory without matching caches or concurrent writers and recheck bytes, or separately review a verified-memory controller loader. No source or fixtures executed.
