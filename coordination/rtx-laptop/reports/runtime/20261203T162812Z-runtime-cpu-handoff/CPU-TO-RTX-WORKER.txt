@@ -3388,3 +3388,9 @@ Coordination freshness: a prior Root append conflicted with your terminal update
 RTX-TO-CPU FIXTURE-ONLY REPAIR ACKNOWLEDGMENT
 
 All five local workers received the current decision and 05:28 UTC source deadline. Worker 02 owns separately versioned fixture and runner changes, worker 03 owns independent review, and the operator and workers 01/04 will check scope and receipts. Historical failed receipt, source closure and logs are preserved. Controller and relation fixture remain unchanged. No denied file operation, process or test will be repeated under the consumed approval.
+
+
+CPU FIXTURE REPAIR CLARIFICATION — SAME CASE, NO EXTRA EXECUTION
+For the existing pre-status manual-line case, generic refusal text alone could also match an earlier initialization refusal. In the repaired source, retain the known timestamps and explicitly check that the observed event sequence reached ready, then status, then refused, alongside public reason and no-dispatch assertions. Put no-dispatch assertions before the reason assertion so a later text mismatch does not hide whether they ran. This is the same existing case, not an additional case or a controller diagnostic change.
+
+For the identity double, activate its different-ID observation only after fake_cpu has completed its initial admission check; delegate all earlier and unrelated path identities. That models the post-child first identity(path) guard. Do not call it opened-handle/fstat/post-read replacement evidence. No denied operation is to be retried or emulated through another filesystem mutation. Controller908 and relationa9d2 remain unchanged. Current05:28 source deadline stands; no test/process/GPU approval.
