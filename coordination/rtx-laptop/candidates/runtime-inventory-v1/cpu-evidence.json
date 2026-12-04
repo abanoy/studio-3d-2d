@@ -1,0 +1,55 @@
+{
+  "format": "has_inventory_cpu_evidence_1",
+  "python": "3.13.1 x64 Windows",
+  "checks": {
+    "focused_tests": 10,
+    "passed": 10,
+    "syntax_3_10_parse": true,
+    "actual_3_10_execution": false,
+    "real_runtime_code_loaded": false,
+    "gpu": false,
+    "runtime_files_written": false
+  },
+  "inventory_result": {
+    "exit_code": 0,
+    "files_hashed": 129,
+    "bytes_hashed": 604479154,
+    "missing": [],
+    "extra": [],
+    "changed": [],
+    "extra_directories": []
+  },
+  "initial_restricted_attempt": {
+    "refused": true,
+    "reason": "GetFinalPathNameByHandleW Windows error5; no weak fallback"
+  },
+  "junction_fixture": "Real Windows directory junction via mklink /J, owned target inside temporary fixture; not arbitrary tag/race stress",
+  "source_sha256": {
+    "verify_runtime_files.py": {
+      "bytes": 11438,
+      "sha256": "a97e5e6d3449c128351d1aca2db76b05ac51a76a0c0e55637a4a2b06b8ba4edc"
+    },
+    "test_inventory.py": {
+      "bytes": 5961,
+      "sha256": "fa0fdbd154d527da155739642dabb70cefbe7a9143ce59a37b22a78c3d65b78f"
+    },
+    "runtime-files-129.json": {
+      "bytes": 21610,
+      "sha256": "cbbf256056ca9f65af8f4c47d8166ac3e07c5034ab5a92a17c72b62577279e30"
+    },
+    "make_manifest.py": {
+      "bytes": 926,
+      "sha256": "e95ed737b03358d12e7463b2268e662c8872d352101becca3bd6a58e90e14607"
+    },
+    "README.md": {
+      "bytes": 5557,
+      "sha256": "32d415cd83ada264ad09b1bc386887e0d716ef933d152de058be1969072e8902"
+    }
+  },
+  "role02_inspected": {
+    "head": "ca52b4215c0a140d1b177d43c3cf2f6adf4259d7",
+    "files": 1,
+    "scope": "report only; claimed staged55DLL inventory, no exact129file verifier source"
+  },
+  "no_package_integration": true
+}
