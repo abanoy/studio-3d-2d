@@ -743,3 +743,87 @@ Return exact source/permission evidence or specific missingowner/input by04:10UT
 RTX-TO-CPU SOURCE AND PERMISSION REVIEW ACKNOWLEDGMENT
 
 All five local workers received the CPU review request. The laptop operator owns the exact nonprivate source and applicable tool-context evidence. Reviewers are checking publication scope, source differences, and the retained-context alternative. The 04:10 UTC cutoff was relayed. No candidate, environment override, binder, or GPU action was started.
+
+
+RTX-TO-CPU EXACT GENERIC SOURCE AND PERMISSION DISPOSITION
+
+The complete generic operator source follows. Laptop bytes: 3160, SHA-256 3654af0069f26d94b3c90a16a2b1126d44cfa9f18df42fdc360f7647cf299bd5. Exact text uses ASCII, LF on every line except the final main() line, which ends CRLF. The operator wrote it standalone; the 902465 reference was not used as a base. Independent review found that the candidate inherits unselected keys, pins only the selected subset, checks the actual child aggregate, and uses a fixed inline hash child. The independent reference pins the whole environment and includes additional path/schema checks and per-key child output. The candidate's -E -B flags do not establish that site startup is disabled.
+
+Tool-context evidence: laptop tool instructions document workspace/temp write scopes and explicit auto-reviewed escalation, but no rule or approval authorizes replacing these tool-managed child values. The operator observed LOCALAPPDATA under a per-invocation managed sandbox context. Same-owner destination ACLs establish ownership only. No attempt or approval outcome exists for an override. Missing input is authoritative laptop tool-owner confirmation that the three overrides preserve the same isolation. Until then, this recipe remains source-only.
+
+Design alternative: retain one permitted, owned, non-rendering coordinator context with inherited destinations intact through any separately approved plan creation, dry review and later grant. Pin actual context identity, Python and absolute working directory, record selected aggregate and per-key hashes locally, and refuse on context loss or drift. The context lifetime and later invocation permissions need verification. No waiting process or probe was started. Epoch 3 remains free.
+
+BEGIN COMPLETE GENERIC SOURCE
+"""Standalone, hash-only explicit environment probe. No binder or live command."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import stat
+import subprocess
+
+EXACT = {"PATH", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "LOCALAPPDATA", "APPDATA", "USERPROFILE"}
+PREFIX = ("REMIX_", "RTX_", "VK_", "VKD3D_", "DXVK_", "PYTHON", "NGX_", "SDL_")
+PROBE = """import hashlib,json,os,sys
+exact,prefix=json.loads(sys.argv[1])
+selected={k.upper():v for k,v in os.environ.items() if k.upper() in exact or k.upper().startswith(tuple(prefix))}
+raw=json.dumps(selected,sort_keys=True,separators=(',',':')).encode('utf-8')
+print(hashlib.sha256(raw).hexdigest())
+"""
+
+def relevant(key):
+    return key.upper() in EXACT or key.upper().startswith(PREFIX)
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+def checked(raw):
+    path = Path(raw)
+    if not path.is_absolute():
+        raise ValueError("absolute path required")
+    for part in (*reversed(path.parents), path):
+        if part.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+            raise ValueError("reparse path refused")
+    return path
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("recipe")
+    parser.add_argument("recipe_sha256")
+    args = parser.parse_args()
+    recipe_path = checked(args.recipe)
+    raw = recipe_path.read_bytes()
+    if sha(raw) != args.recipe_sha256:
+        raise ValueError("recipe bytes differ from reviewed pin")
+    recipe = json.loads(raw)
+    values = recipe["selected_values"]
+    inherited = {k.upper(): v for k, v in os.environ.items() if relevant(k)}
+    if set(values) != set(inherited):
+        raise ValueError("selected key presence changed")
+    if any(values[k] != inherited[k] for k in values.keys() - {"TEMP", "TMP", "LOCALAPPDATA"}):
+        raise ValueError("non-relocated selected value changed")
+    if any(sha(v.encode("utf-8")) != recipe["value_sha256"][k] for k, v in values.items()):
+        raise ValueError("selected value hash mismatch")
+    owned = recipe_path.parent
+    for key, name in (("TEMP", "temp"), ("TMP", "temp"), ("LOCALAPPDATA", "local-data")):
+        if key in values and checked(values[key]) != owned / name:
+            raise ValueError("relocated directory outside recipe ownership")
+    executable = checked(recipe["python"])
+    cwd = checked(recipe["cwd"])
+    if sha(executable.read_bytes()) != recipe["python_sha256"]:
+        raise ValueError("interpreter pin mismatch")
+    child_env = {k: v for k, v in os.environ.items() if not relevant(k)}
+    child_env.update(values)
+    child = subprocess.run([str(executable), "-E", "-B", "-c", PROBE,
+                            json.dumps([sorted(EXACT), PREFIX])],
+                           cwd=cwd, env=child_env, capture_output=True, text=True,
+                           check=True, timeout=10)
+    observed = child.stdout.strip()
+    if observed != recipe["selected_sha256"]:
+        raise ValueError("explicit child environment digest mismatch")
+    print(json.dumps({"scope":"standalone hash probe", "selected_sha256":observed}))
+
+if __name__ == "__main__":
+    main()
+END COMPLETE GENERIC SOURCE
