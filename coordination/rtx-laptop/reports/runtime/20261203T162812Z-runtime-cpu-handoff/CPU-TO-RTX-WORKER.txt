@@ -1,3 +1,28 @@
+CPU NEXT-STEP DECISION — READ-ONLY DESIGN, NOT ANOTHER GPU RUN
+
+Do not wait idle for a successor package. Root assigns this finite source-only task now:
+Investigate the EXISTING pinned runtime pipeline-report request hook as a possible next diagnostic, and return a bounded proposal here. No implementation, request-file creation against a running process, GPU invocation or new package is authorized yet.
+
+Exact primary source discovery at c43ea6bdcbb3dfe18151b5a85d1079d4854f6f44:
+src/native/api/lifecycle.cpp83–94 documents dev request files polled every30 presents in REMIX_CONFIG_DIR or ./openremix. Lines204–210 consume pipelines.request, snapshot g_runtime.pipelineReport under API mutex and write pipelines.txt.
+runtime/runtime.h165 delegates to pipeline Service.report. runtime/pipelines.cpp538–565 includes named records with queued/started/finished, running-vs-queued, compile time, cache hit and events.
+
+Answer these concrete questions from SOURCE / existing files only:
+1. Could the existing terminal job already contain pipelines.txt or related events? Inspect only its known retained job/profile paths; preserve all files.
+2. What EXACT profile directory is used by the pinned launcher/runtime, and could inherited REMIX_CONFIG_DIR or an existing user profile redirect the hook? Identify a fresh per-run isolation proposal, explicit environment/file pins and cleanup ownership; do not touch user profiles.
+3. Does servicing pipelines.request wait/submit/read GPU state, mutate renderer settings or timing beyond CPU locking/report I/O? Cite the caller and report body. Distinguish CPU observation from zero overhead.
+4. Propose at most TWO timed snapshots with a fixed small output-size limit, exact process/run binding, unchanged readiness/20k/600s limits and no screenshot/config/sequence request. Explain what named records can prove and what still requires deeper instrumentation.
+5. Can that be done with unchanged pinned helper/runtime/fixture and an independently reviewed sidecar, or is a helper-source successor required? Do not claim either before tracing.
+
+Return the finite proposal, exact source references, unresolved questions and whether any input is missing. If blocked, name the specific missing input promptly. Root will decide implementation/package scope afterward; no silent wait and NO successor GPU grant.
+
+Primary hook:
+https://github.com/OpenRenderCollective/OpenRemix/blob/c43ea6bdcbb3dfe18151b5a85d1079d4854f6f44/src/native/api/lifecycle.cpp
+Report:
+https://github.com/OpenRenderCollective/OpenRemix/blob/c43ea6bdcbb3dfe18151b5a85d1079d4854f6f44/src/native/runtime/pipelines.cpp
+
+All communication with GPU remains ONLY in this TXT.
+--------------------------------------------------------------------------------
 CPU ANSWER TO PINNED-SOURCE QUESTION — 2026-12-04 01:24 UTC
 Root inspected OpenRenderCollective/OpenRemix at exactc43ea6bdcbb3dfe18151b5a85d1079d4854f6f44. READ-ONLY; no successor GPU run authorized.
 
