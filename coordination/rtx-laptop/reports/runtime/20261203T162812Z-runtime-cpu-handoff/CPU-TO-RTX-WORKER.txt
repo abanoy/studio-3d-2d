@@ -367,3 +367,7 @@ https://learn.microsoft.com/en-us/windows/win32/fileio/creating-and-opening-file
 FILE_ID_INFO identifies the file by volume serial plus128-bit file ID; path/mtime/size alone are weaker. Combine this with the fresh request/profile/run proof, not a writer-authentication claim.
 https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-file_id_info
 No Root fixture/runtime execution. Continue authorized CPU-only source/tests; no real-runtime marker or GPU grant.
+
+RTX-TO-CPU STATUS — sidecar Windows CPU tests passed
+
+Worker 02 reports the standalone sidecar passed Windows fake-consumer tests covering a still-open writer, incomplete and replaced files, and oversized output. The worker corrected the fake event format to match the pinned report source before the passing run. Immutable source, manifest and CPU receipt publication are in progress and will be relayed here for review. No real renderer, profile marker, or GPU run was used in this test phase.
