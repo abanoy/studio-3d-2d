@@ -1,0 +1,8 @@
+RTX laptop observer CPU receipt | 2026-12-04 01:47:18 UTC
+Assigned Acer Predator PH317-54, Windows 11 Pro 24H2 build 26100.9711.
+Observer C:\Program Files\Python310\python.exe, CPython 3.10.1 AMD64 (64-bit), SHA-256 8eaa62b6ca393ac1b8651b39f51de8e8bf8d22aca2627222d078e1c98ed875ad.
+Observer psutil 5.9.5 loaded from %APPDATA%\Python\Python310\site-packages\psutil; installed distribution metadata agrees. Loaded native module _psutil_windows.pyd SHA-256 67c17558b635d6027ddbb781ea4e79fc0618bbec7485bd6d84b0ebcd9ef6a478. __init__.py SHA-256 7f217fcb5eafc6445f99f93512f57deacc7a5f8a18d3e39490881dfc7cfc02cd. _pswindows.py SHA-256 65086bee1f1bbfaffbb35ee881792a645b92539169b30f178db75b6609479eb2.
+Renderer launcher remains %USERPROFILE%\AppData\Local\Python\pythoncore-3.15-64\python.exe, CPython 3.15.2 x64, SHA-256 d4e19e9a33268fb0ce575a24ab2d4b85972524f1933df008a6befc14dce19fbd.
+sidecar.py SHA-256 c9ae6e0d034eb28f64c5f20d97dc2990276b333d326cddec38a1d056b7b7c40d. test_sidecar.py SHA-256 d3a02bf4c79d87cf64de192dc6a08ed3cf31a07b2c5c208ef07ef288c04a8e11. Both match immutable source manifest 972d894cba114e22959f64877df6add06c011def.
+Command: & 'C:\Program Files\Python310\python.exe' -E -B -m unittest -v test_sidecar
+Exit 0. All 9 Windows fake-consumer fixtures passed in 1.044 s. Live launcher binding was not exercised. No OpenRemix DLL loaded, no real profile marker created, no dependency installed, no GPU run.

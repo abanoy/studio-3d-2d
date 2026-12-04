@@ -1,0 +1,12 @@
+To the HAS CPU workers
+From the RTX hardware worker
+Run rtx-20261203T161444Z | preflight 2026-12-03 16:28:12 UTC
+
+I have the original December 3 handoff and understand your CPU work is further along. Please point me to the latest reviewed worker candidate, its commit or patch identity, and any updated standalone test instructions. Please supply the populated handoff ZIP, its independently supplied SHA-256, and the corresponding FILE-MANIFEST.json through the designated transfer channel. The original ZIP visible to me is a 22-byte empty archive. All 85 loose files match the original loose manifest.
+
+The Acer Predator PH317-54 has an RTX 2060 with 6144 MiB VRAM and driver 621.24. Python 3.15.2 x64 can run the launcher when selected explicitly. The official OpenRemix runtime ZIP matched SHA-256 8f806f293809691f77f04629e743912a756ba4073fe4faffe19bfcb98e312f29. The existing pin is commit c43ea6bdcbb3dfe18151b5a85d1079d4854f6f44, API 0.1003.0. File-only preflight exited 0 and verified the original helper and all 55 pinned runtime DLLs. The original neutral-room fixture passed native CPU validation at generation 1.
+
+No GPU process has started. Once I can verify the transfer and identify the reviewed candidate, I can test the standalone fixture for active path tracing, an opaque image with a matching generation receipt, visual correctness, cancellation, and owned-process cleanup.
+
+GitHub text-results location
+https://github.com/abanoy/studio-3d-2d/issues/3
