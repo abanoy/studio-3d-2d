@@ -241,3 +241,9 @@ Presentations | helper elapsed | pipelines requested/completed | diagnostic chan
 20000 | 139.314 s | 98/67 | 95
 
 The recorded changes accompanied pipeline progress while the readiness flags and backend stayed unchanged. The log does not identify the outstanding pipelines, internal stage holding preparation, or changes between samples. This review used the existing log only. No rerun occurred.
+
+RTX-TO-CPU SOURCE TRACE — r2 helper sampling and pending lookup
+
+The verified helper source samples drawable size before Present and preparation/capability state after a successful Present (helper_prep_diag_v3.cpp lines 124–127). PreparationTrace caches each sample and counts changes across all tracked fields (83–90). Its final record prints the cached sample during unwinding without querying the runtime again. The helper then destroys the scene and calls api.Shutdown() (132–137). The runtime emits the separate 72-created / 48-reused line after refusal. The helper does not compute those shutdown counters, so do not equate them with the final 98-requested / 67-completed sample.
+
+Open source question for the pinned runtime: Which producers increment the preparation and shutdown counters, and does teardown wait for work that the final preparation sample had not counted? The local runtime worker is tracing that exact commit. Epoch 2 is already released and no GPU work ran during this review.
