@@ -1,0 +1,90 @@
+{
+  "format": "has_component_mapping_xess_1",
+  "scope": "Source/resource/byte metadata only; no DLL load, GPU, rebuild or package/pin change",
+  "finding": "SDK3.0.2 and packaged libxess.dll PE2.0.2.68 are a verified vendor-bundle/component pairing, not an identity mismatch",
+  "openremix": {
+    "commit": "c43ea6bdcbb3dfe18151b5a85d1079d4854f6f44",
+    "submodule_path": "third_party/xess/xess",
+    "submodule_revision": "8fe81bdbbaf00b3c1b733fd0d830c333dc84e6f0",
+    "declared_sdk_tag": "v3.0.2",
+    "pin_file": "third_party/xess/upstream.json",
+    "vendor_repository": "https://github.com/intel/xess",
+    "package_rule": "scripts/windows/package-runtime.py:122-125; scripts/common/package-remix.py:88-95",
+    "meson_rule": "third_party/xess/meson.build: xess_binaries=['libxess.dll']; headers xess/inc; install paired notices"
+  },
+  "vendor": {
+    "tag": "v3.0.2",
+    "annotated_tag_object": "5ec517a49a1ba8c4ad640361e4eb5227bf0742a5",
+    "commit": "8fe81bdbbaf00b3c1b733fd0d830c333dc84e6f0",
+    "header_path": "inc/xess/xess.h",
+    "header_git_blob": "69d654d3ef49770c0bec7c7b869b44735decfe90"
+  },
+  "package": {
+    "official_runtime_archive_bytes": 332011880,
+    "official_runtime_archive_sha256": "8f806f293809691f77f04629e743912a756ba4073fe4faffe19bfcb98e312f29",
+    "dll_path": "xess/libxess.dll",
+    "pe_file_version": "2.0.2.68",
+    "pe_product_version": "2.0.2.68",
+    "pe_company": "Intel Corporation",
+    "pe_product": "XeSS SDK",
+    "pe_original_filename": "libxess.dll"
+  },
+  "files": [
+    {
+      "vendor_path": "bin/libxess.dll",
+      "archive_path": "xess/libxess.dll",
+      "bytes": 77795704,
+      "sha256": "251659dd84a3e84de67c886a4186e01f3eca49b00641906fe38bb6b807e5d5b7",
+      "git_blob_sha1": "548837c12b215d189884d54db0a480cd3bf2bfd1",
+      "official_vendor_blob": "548837c12b215d189884d54db0a480cd3bf2bfd1",
+      "same_vendor_blob": true
+    },
+    {
+      "vendor_path": "LICENSE.txt",
+      "archive_path": "xess/LICENSE.txt",
+      "bytes": 4194,
+      "sha256": "784be42c39a4a4d03cf85d88e15e59d75828fca773ce45b8dbfffbd7eaf208df",
+      "git_blob_sha1": "af0f489e662568d63cb1215a00940e4931343914",
+      "official_vendor_blob": "af0f489e662568d63cb1215a00940e4931343914",
+      "same_vendor_blob": true
+    },
+    {
+      "vendor_path": "third-party-programs.txt",
+      "archive_path": "xess/third-party-programs.txt",
+      "bytes": 35788,
+      "sha256": "e8d8899dbfc4de0e8ca25560be9358e03c1405d7c956d20a1838c3c709b9b51c",
+      "git_blob_sha1": "34215d3c141d43114264c6cd4c338e14390f2edb",
+      "official_vendor_blob": "34215d3c141d43114264c6cd4c338e14390f2edb",
+      "same_vendor_blob": true
+    }
+  ],
+  "method": "Read exact three files from already pinned official ZIP; compute length, SHA256 and Git blob SHA1 over blob <length> NUL <bytes>; compare to official Intel pinned tree entries. Inspect version resource without loading DLL. DLL vendor SHA256 was not separately published by vendor in the tree metadata; recorded SHA256 is measured from packaged bytes.",
+  "license": {
+    "name": "Intel Simplified Software License (Version October2022)",
+    "vendor_copyright_year": 2025,
+    "primary_license_url": "https://raw.githubusercontent.com/intel/xess/8fe81bdbbaf00b3c1b733fd0d830c333dc84e6f0/LICENSE.txt",
+    "summary": "Allows unmodified binary use/redistribution subject to reproduced notice/terms, nonendorsement and no reverse engineering/decompilation/disassembly/modification; separate third-party terms govern their software. Compliance/export/legal decisions are not established merely by byte matching."
+  },
+  "closed_gap": [
+    "Intel vendor tag/submodule revision resolves exact SDK source",
+    "Packaged DLL content-addressed identity matches vendor file despite different SDK/component version numbers",
+    "Packaged primary license and third-party notice bytes match same vendor commit"
+  ],
+  "not_established": [
+    "Runtime xessGetVersion return or GPU/API behavior; not invoked",
+    "Authenticode signature-chain validity; not checked",
+    "Full-runtime redistribution clearance or other component/toolchain provenance gaps",
+    "A claim that all SDK3 features or XeSS3 frame generation are integrated; OpenRemix rule selects SR libxess.dll only"
+  ],
+  "sources": [
+    "https://github.com/OpenRenderCollective/OpenRemix/blob/c43ea6bdcbb3dfe18151b5a85d1079d4854f6f44/third_party/xess/upstream.json",
+    "https://github.com/OpenRenderCollective/OpenRemix/blob/c43ea6bdcbb3dfe18151b5a85d1079d4854f6f44/third_party/xess/meson.build",
+    "https://github.com/OpenRenderCollective/OpenRemix/blob/c43ea6bdcbb3dfe18151b5a85d1079d4854f6f44/scripts/windows/package-runtime.py",
+    "https://github.com/OpenRenderCollective/OpenRemix/blob/c43ea6bdcbb3dfe18151b5a85d1079d4854f6f44/scripts/common/package-remix.py",
+    "https://api.github.com/repos/intel/xess/git/tags/5ec517a49a1ba8c4ad640361e4eb5227bf0742a5",
+    "https://api.github.com/repos/intel/xess/git/trees/8fe81bdbbaf00b3c1b733fd0d830c333dc84e6f0?recursive=1",
+    "https://github.com/intel/xess/blob/8fe81bdbbaf00b3c1b733fd0d830c333dc84e6f0/README.md",
+    "https://github.com/intel/xess/blob/8fe81bdbbaf00b3c1b733fd0d830c333dc84e6f0/LICENSE.txt",
+    "https://github.com/intel/xess/blob/8fe81bdbbaf00b3c1b733fd0d830c333dc84e6f0/third-party-programs.txt"
+  ]
+}
