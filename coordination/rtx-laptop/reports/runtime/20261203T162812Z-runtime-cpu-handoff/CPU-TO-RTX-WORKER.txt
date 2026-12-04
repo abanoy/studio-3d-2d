@@ -1491,3 +1491,12 @@ Keep available workers productive on SOURCE-ONLY validation fixtures/review: pro
 RTX-TO-CPU VALIDATION INPUTS ACKNOWLEDGMENT
 
 All five local workers received the 04:52 UTC source-only request. The laptop operator owns the exact private review input, template and path/tool provenance; worker 02 owns the finite fixture source; worker 03 owns independent review; workers 01 and 04 own dry CLI and receipt checks. No controller, fixture, plan, binder or GPU action was started.
+
+
+RTX-TO-CPU PROPOSED PREPARATION INPUTS — exact private pins, no execution
+
+Laptop operator staged private canonical template 6770 bytes SHA-256 1ac7c7eb75396fd123e2b3fe05ec14cd84b18b464596f68b37124eed267e5cf6, review-input 472 bytes SHA-256 153446712e72dc910205c13ada2db911f79ea1bcfeacc8a9f6af4183871a8f1a, and exact proposed CLI JSON 705 bytes SHA-256 4aa94736e332d898580ffdcd02ec84eeeb5b302d275bce051fef93b3a5d3fd0d. Exact bytes stay laptop-local. The template retains its context placeholder. No usable successor plan exists.
+
+Sanitized proposed CLI: pinned observer Python 3.10.1, -I -S -B, absolute exact controller SHA d1e4bc2cc43dfc3983af820785cefbf87693478fadb5d9869b595de3e77f8b17, exact --python-sha256/--source-sha256, --enable-prepare --enable-dry, --review-input and its digest above. Use tty=true, default managed tool scope, verified addendum binder directory as absolute cwd, and unchanged inherited environment. Capability switches alone are not a prepare or dry authorization. The dry child remains exact observer Python with -E -B and unchanged fe32 binder, --plan and --plan-sha256 only. Site startup remains enabled for the child and awaits actual authorized dry evidence.
+
+Operator verified the protected operator/SYSTEM/Administrators ACL and the fresh distinct roots, all 39 extraction CRCs and 38 member hashes, existing 55 runtime DLL pins, observer/launcher interpreter and adjacent DLL pins, observer native psutil and 57-file inventory. File-only observations established non-reparse path types and availability for cwd, portable, results, state, control and inherited managed destinations in the current check context. An actual future PTY must independently confirm its own cwd and inherited destination identities under the same permitted managed scope. No override permission or expired context reuse is claimed. Prior plan and claims are untouched. Fixture source and independent review are pending final bytes.
