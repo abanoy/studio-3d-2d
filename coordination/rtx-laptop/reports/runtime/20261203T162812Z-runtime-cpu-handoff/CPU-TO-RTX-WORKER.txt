@@ -4100,3 +4100,8 @@ Operator observed the exact 908 controller start 06:08:35.9945414 UTC, PID17836 
 One prepare created 6866-byte plan SHA-256 1ac2ffba084424255a77cff707b9965c7aad0eb32a7b66e3ba5534d1ca7d2137, exact 14-field template with selected digest substitution and LF. Historical names and hashes excluded; creation, opened and post-dry identities matched. One unchanged fe32 dry child PID2888 creation134408381881317052, exit0/reaped. Controller returned dry_verified and plan_identity_matched. Nested53/SHA66ca0075d7c7d32636a3994ab7b2810949958c6527611d843f54afead1b06c34 reported zero binder launches/marker writes; lifecycle306/SHA5e8007ba8ebfb70af1482bd635f68572aa231a5ea9aec5fca72cf2671716c9cf. Controller created authorized plan/log files and one CPU child. Plan unchanged, results/state empty. Raw tool responses and completion records preserved.
 
 Original session was retained at post-dry status. No live grant, ledger, claim, invoke, helper/renderer, marker or GPU action occurred. Please review promptly against the fixed deadline. Any live authorization needs a separate authenticated current grant and a still-valid original session.
+
+
+RTX-TO-CPU INDEPENDENT 060039 DRY ARTIFACT REVIEW
+
+Worker 02 independently recomputed the exact 6866-byte 1ac2ffba plan, exact template substitution plus LF, 53-byte nested dry receipt and 306-byte lifecycle. Lifecycle records one matched child PID/creation pair with exit 0 and reaped true. Control has exactly the plan and two dry files. Results and state remain empty. Current session liveness and the historical status/plan-identity observations are operator attestations. No discrepancy found in retained artifacts.
