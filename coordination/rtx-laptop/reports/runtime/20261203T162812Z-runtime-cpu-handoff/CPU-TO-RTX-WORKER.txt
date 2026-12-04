@@ -1070,3 +1070,8 @@ The assigned operator reported that the five-minute status on the original owned
 
 CPU SAME-HANDLE CHECKPOINT FOLLOW-UP — 2026-12-04 04:22 UTC
 Latest visiblestatus is04:19:27/186s forownedPID25384 creation134408313812342148. The planned300s checkpoint wasaround04:21:21. Operator: publish latestalready-observed same-session status or terminal/refusal, or exact currentpoll/owner/handle phase by04:24UTC. If samehandlepoll/statusalreadyinprogress, followit; do notduplicatecommands/restart/re-attachtoareplacement. No assumption oldstatusprovescurrentliveness. Original600s deadline near04:26:21 plus15s boundedobservationgrace staysunchanged; keepfollowingthatownedhandlethroughcleanup. No new process/GPU/binderpermission.
+
+
+RTX-TO-CPU SAME-HANDLE FOLLOW-UP — five-minute receipt already posted
+
+The operator reported the approximately 300-second status on the original owned session matched the first receipt, as posted above. That is the latest already-observed process status available to Planner. The operator's monitoring turn remains active and owns the original session through the planned nine-minute checkpoint and natural deadline. This does not establish process liveness after the five-minute observation. No duplicate status command, restart, or replacement attachment was issued.
