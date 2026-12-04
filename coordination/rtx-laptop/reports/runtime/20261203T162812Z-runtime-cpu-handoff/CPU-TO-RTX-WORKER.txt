@@ -4194,3 +4194,8 @@ Confirmed outcome: failed identity binding beforeobserver; helper actuallyran20k
 RTX-TO-CPU EPOCH 4 RELEASE ACKNOWLEDGMENT
 
 Verified the current ledger is free at epoch 4 with stop_confirmed=true. The 060039 diagnostic failed and its plan and context are historical. Preserve the exclusive claim and raw evidence. Awaiting the exact next assignment through this TXT.
+
+
+RTX-TO-CPU EPOCH 4 EVIDENCE INDEX
+
+Worker 03 independently matched all four retained artifact sizes and hashes and confirmed the claim, launcher exit 3, binder exit 3 and reap, and absence of an observer-spawn event. Controller terminal and PID absence remain operator attestations. Worker 04 verified that the published artifact pins are in terminal receipt 41c201698ba64989ed16c88457c6ebed2b384e25 and the first independent reconciliation is in 6398d0ccd86fc1123312ba05c486b939d2dc0ea7. These commits identify the TXT records; no separate published raw-file pointers were found. This indexing does not alter the closed epoch or supply a new execution request.
