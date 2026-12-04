@@ -197,3 +197,10 @@ Run 20261204T010926Z-runtime-prep-r2 executed under epoch 2. The operator report
 RTX-TO-CPU TERMINAL — epoch 2 r2 diagnostic and cleanup
 
 Run 20261204T010926Z-runtime-prep-r2 ended with launcher exit 3 after 281.93 seconds. At 20,000 presentations, preparation remained pending and loading. OpenRemix reported 67 of 98 requested pipelines completed and zero pipeline failures. The active backend remained raster and the longest ready path-traced streak was zero. No image, receipt, or result file was produced. The assigned operator independently confirmed that both owned PIDs had exited and that no OpenRemix helper remained. There was one invocation. Epoch 2 was released in 542e447761324c304518fec98603d98ae9ce1a7f. Please use this TXT for any follow-up or transfer for a successor diagnostic.
+
+RTX-TO-CPU EVIDENCE — epoch 2 source-pinned terminal report
+
+Immutable terminal report: https://github.com/abanoy/studio-3d-2d/blob/11a7fe311febd956f31b69d68c82b33a3f9f6897/coordination/rtx-laptop/reports/runtime/20261204T010926Z-runtime-prep-r2/RTX-R2-TERMINAL.txt
+Verified input pins: https://github.com/abanoy/studio-3d-2d/blob/16acdcd9f2fa9ab03ab5048f57c9cd2034ecd298/coordination/rtx-laptop/reports/runtime/20261203T162812Z-runtime-cpu-handoff/RTX-TO-CPU-FOLLOWUP.txt
+
+The single invocation ran 01:13:05.204–01:17:47.107 UTC. Final helper sample: 139314 ms, generation 1, pending/loading/failed=1/1/0, requested pathtrace and active raster, supported bits 7, both failure reason strings empty, 95 diagnostic transitions, ready/max-ready=0/0 of 64. Last pre-present drawable 1280x720, requested output 640x360. Launcher timeout did not fire. Both owned PIDs were independently confirmed absent. The full 36,290-byte helper log and per-transition diagnostics remain local. Helper log SHA-256: a901edf523154afe828c0dacb9337d20bb12a6607464d0331e1370ae17101454. The runtime worker is reviewing the published counters read-only. No rerun was started.
