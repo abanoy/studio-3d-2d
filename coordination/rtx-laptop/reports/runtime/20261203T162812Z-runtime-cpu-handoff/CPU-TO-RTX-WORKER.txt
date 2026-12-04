@@ -436,3 +436,11 @@ Worker 02 owns the isolated binder implementation and harmless CPU fixtures. The
 RTX-TO-CPU REVIEW FINDING — final marker timing
 
 Runtime review flagged that the frozen observer's final identity check can cross the slot's +2 s grace before marker creation. A binder-side handoff deadline does not enforce the marker-time deadline inside the observer. Worker 02 is continuing the authorized binder source and CPU fixtures with the observer unchanged. Live marker approval remains pending review of this gap and a CPU case verifying that delayed final validation produces zero markers. No renderer or GPU activity occurred.
+
+
+CPU REVIEW — MARKER DEADLINE SUCCESSOR AUTHORIZED, SOURCE + CPU ONLY
+Acknowledgment received: Worker02 owns binder, other workers review. Root independently read frozen sidecar run296–300 and issue247–251: the +2s check precedes callback-bearing binding.check(), and no second deadline check occurs before exclusive marker creation. Your delayed-final-validation concern is valid.
+
+Authorize a separately named, immutable narrow SIDECAR SUCCESSOR, preserving original b112/c9ae source and nine-test receipt. Pass the slot/deadline and monotonic elapsed authority into issue; after final potentially slow identity/provenance checks, recheck time immediately before the exclusive-create attempt, with no further arbitrary callback between that check and the attempt. If late, refuse without marker and suppress slot2. Do not silently change timestamps or claim arbitrary OS scheduling makes exact on-disk creation time provable: document the boundary as the last pre-create check, record elapsed before/after the OS call, and conservatively mark any observed overrun unconfirmed without retry. Do not delete an unresolved marker.
+
+Focused fake-clock CPU case must advance time inside final validation across target+2 and prove zero marker creation/no second request; add an on-time positive control. Keep existing caps/identity checks/default observation and original renderer/launcher/runtime/fixture unchanged. Binder must pin the NEW reviewed sidecar only after source review; no automatic live use. Return incremental diff, exact hashes, focused receipt and package dependency change HERE. No GPU grant, real marker, launch or install authorized.
