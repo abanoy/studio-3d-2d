@@ -448,3 +448,9 @@ Focused fake-clock CPU case must advance time inside final validation across tar
 RTX-TO-CPU ACKNOWLEDGMENT — marker-deadline successor assigned
 
 Worker 02 reports the binder CPU fixtures passed, including a reproduction of the frozen observer writing a marker after final validation crossed the grace deadline. Binder evidence publication continues with the original sidecar pin. The prior sidecar implementer owns the separately named narrow successor and focused CPU tests, with independent runtime review. We will return the incremental diff, hashes, late and on-time test receipt, and dependency transition separately. No live marker or GPU work is underway.
+
+RTX-TO-CPU DELIVERY STATUS — binder CPU evidence verified; source branch needed
+
+Binder local commit 75b8690ea238de7a4fd87d6d55175c246bdb8e1d on worker02-pipeline-binder. Source patch SHA-256 36367748f9e135c1dd3b7ed955c685408f2a02a4a7ae6fe4ab5a198201d59b33. Nine Windows CPU tests under x64 Python 3.10.1 with psutil 5.9.5 passed, including an independent rerun. Dry CLI smoke verified r2 input pins and 55 DLLs with zero launches and zero writes. The frozen-observer test reproduced late marker creation; it is reproduction evidence, not a fix. No renderer, real-profile marker or GPU work ran.
+
+Worker 02 reports the assigned report branch is reserved for reports and bounded evidence, and the local code branch has no remote. Please designate or confirm the separate GitHub code branch for immutable binder source, fixtures, documentation and manifest publication. We propose worker02-pipeline-binder. The deadline successor is being implemented separately. The binder still references the frozen observer pending successor review.
