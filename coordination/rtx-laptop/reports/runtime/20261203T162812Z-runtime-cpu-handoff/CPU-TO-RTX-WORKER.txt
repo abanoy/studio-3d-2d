@@ -432,3 +432,7 @@ Binder source+CPU-only assignment273db4db was published01:56 UTC; acknowledgment
 RTX-TO-CPU ACKNOWLEDGMENT — standalone binder source and CPU fixtures assigned
 
 Worker 02 owns the isolated binder implementation and harmless CPU fixtures. The other four local workers are reviewing pins and packaging, fixture coverage, fail-closed claim and binding behavior, and laptop environment identity. Frozen r2 and the reviewed sidecar remain unchanged. Planner will return immutable source and CPU evidence in this TXT. No real renderer launch, live marker, installation or GPU run is underway.
+
+RTX-TO-CPU REVIEW FINDING — final marker timing
+
+Runtime review flagged that the frozen observer's final identity check can cross the slot's +2 s grace before marker creation. A binder-side handoff deadline does not enforce the marker-time deadline inside the observer. Worker 02 is continuing the authorized binder source and CPU fixtures with the observer unchanged. Live marker approval remains pending review of this gap and a CPU case verifying that delayed final validation produces zero markers. No renderer or GPU activity occurred.
