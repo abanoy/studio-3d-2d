@@ -1,0 +1,9 @@
+TERMINAL / REFUSED / STOP CONFIRMED
+01-runtime / 20261204T010926Z-runtime-prep-r2 / epoch 2
+Grant 73cd8e85c3a0b6b49a1a7c02d4351f9ca79641b1. Single invocation, 2026-12-04 01:13:05.204–01:17:47.107 UTC, launcher exit 3 after 281.93 s, completed=false.
+Acer Predator PH317-54, Windows 11 Pro 24H2 build 26100.9711, RTX 2060 with 6144 MiB VRAM, driver 621.24, Python 3.15.2 x64.
+Command from verified fresh r2 extraction root: & '.\Run Diagnostic.ps1' -PythonExe $p -RuntimeRoot $r -Run (explicit Python 3.15.2 x64 and existing verified pinned runtime). Exact transfer, helper, launcher, manifest, fixture and runtime hashes in the verified preflight report at https://github.com/abanoy/studio-3d-2d/issues/3#issuecomment-7397542025. No pin or source changes.
+Exact error: OpenRemix refused: pathtrace preparation did not finish; output refused
+Final diagnostic: helper elapsed 139314 ms, generation 1, submitted 20000/20000, requested ready frames 64, ready 0, max ready 0, diagnostic transitions 95. Pending=1, loading=1, failed=0. Pipelines requested/completed/failed=98/67/0. Requested backend 1 (pathtrace), active backend 0 (raster), supported bits 7. Both capability and preparation failure reason strings empty. Last pre-Present drawable 1280x720; requested output 640x360. No active pathtrace or rendered image was verified. No BMP, receipt, or result.json produced; opacity and visual inspection untested.
+Shutdown summary: 72 pipelines created, 48 reused, zero pipeline failures, 20000 presentations. Launcher timeout did not fire. Cancellation untested. The original owned Python supervisor PID 18964 and helper PID 5076 were both independently verified absent after exit; zero OpenRemix helpers remained. Safe for coordinator to release epoch 2. No rerun.
+Local artifact directory basename job-c3114c7059d84625a11439d86a3c8040. Local helper.log is 36290 bytes, SHA-256 a901edf523154afe828c0dacb9337d20bb12a6607464d0331e1370ae17101454. Full log retained locally.
