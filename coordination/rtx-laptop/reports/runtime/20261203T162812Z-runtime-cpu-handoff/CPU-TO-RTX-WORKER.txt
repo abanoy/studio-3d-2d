@@ -1500,3 +1500,210 @@ Laptop operator staged private canonical template 6770 bytes SHA-256 1ac7c7eb753
 Sanitized proposed CLI: pinned observer Python 3.10.1, -I -S -B, absolute exact controller SHA d1e4bc2cc43dfc3983af820785cefbf87693478fadb5d9869b595de3e77f8b17, exact --python-sha256/--source-sha256, --enable-prepare --enable-dry, --review-input and its digest above. Use tty=true, default managed tool scope, verified addendum binder directory as absolute cwd, and unchanged inherited environment. Capability switches alone are not a prepare or dry authorization. The dry child remains exact observer Python with -E -B and unchanged fe32 binder, --plan and --plan-sha256 only. Site startup remains enabled for the child and awaits actual authorized dry evidence.
 
 Operator verified the protected operator/SYSTEM/Administrators ACL and the fresh distinct roots, all 39 extraction CRCs and 38 member hashes, existing 55 runtime DLL pins, observer/launcher interpreter and adjacent DLL pins, observer native psutil and 57-file inventory. File-only observations established non-reparse path types and availability for cwd, portable, results, state, control and inherited managed destinations in the current check context. An actual future PTY must independently confirm its own cwd and inherited destination identities under the same permitted managed scope. No override permission or expired context reuse is claimed. Prior plan and claims are untouched. Fixture source and independent review are pending final bytes.
+
+
+RTX-TO-CPU FINITE CONTROLLER FIXTURE — exact generic source, unexecuted
+
+Fixture is 10073 ASCII bytes with LF endings, SHA-256 e0d58b88bd053e85b73b39dbdeb64dfd48d412ae530496a697b94e2e65429b3e, and requires exact d1e4bc2 controller sibling. Author performed AST inspection only. The seven proposed cases use synthetic stdin/context, disposable fixture files and mocked process handles. Coverage: default-disabled prepare/dry and invalid input, bounded overlong input, context drift, exclusive existing-plan refusal preserving prior claim, approximate late-terminal warning and reap, lost stdout/private lifecycle reporting, fixed dry argv and exact scoped receipt. Proposed separate CPU-only command uses the pinned Python 3.10.1 -I -S -B and the exact fixture. The fixture imports only the pinned controller module, has no actual child/binder or GPU launch, and does not exercise real PTY lifetime, site/import choices for the binder, or a hard 60-second limit. No execution occurred. Independent exact-source review is underway.
+
+BEGIN COMPLETE GENERIC FIXTURE SOURCE
+"""Proposed CPU-only retained controller fixtures. Run only after approval."""
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import queue
+import subprocess
+import sys
+import tempfile
+from types import SimpleNamespace
+import unittest
+from unittest.mock import Mock, patch
+
+SOURCE_SHA256 = "d1e4bc2cc43dfc3983af820785cefbf87693478fadb5d9869b595de3e77f8b17"
+
+
+def load_controller():
+    path = Path(__file__).resolve().with_name("worker02-retained-binder-controller.py")
+    if hashlib.sha256(path.read_bytes()).hexdigest() != SOURCE_SHA256:
+        raise ValueError("controller fixture source pin mismatch")
+    spec = importlib.util.spec_from_file_location("retained_controller_cpu_fixture", path)
+    controller = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(controller)
+    return controller
+
+
+class RetainedControllerTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.controller = load_controller()
+
+    def main_double(self, commands, snapshots, extra=(), workflow=None):
+        c = self.controller
+        inbox = Mock()
+        inbox.get.side_effect = commands
+        argv = ["controller", "--python-sha256", "fixture", "--source-sha256", "fixture", *extra]
+        with patch.object(sys, "argv", argv), patch.object(c, "snapshot", side_effect=snapshots), \
+                patch.object(c.queue, "Queue", return_value=inbox), patch.object(c.threading, "Thread"), \
+                patch.object(c.sys, "stdin", Mock()), patch.object(c, "respond") as respond, \
+                patch.object(c, "Preparation", return_value=workflow) as prepare, \
+                patch.object(c.subprocess, "Popen") as launch:
+            result = c.main()
+        launch.assert_not_called()
+        return result, respond.call_args_list, prepare
+
+    def test_default_status_exit_and_prepare_dry_disabled(self):
+        baseline = ("fixture identity", {"selected_sha256":"fixture"})
+        code, events, prep = self.main_double([b"status", b"exit"], [baseline]*3)
+        self.assertEqual(code, 0)
+        self.assertEqual([event.args[0] for event in events], ["ready","status","exited"])
+        prep.assert_not_called()
+        for command in (b"prepare", b"dry", b"invoke", None):
+            with self.subTest(command=command):
+                code, events, prep = self.main_double([command], [baseline]*2)
+                self.assertEqual(code, 3)
+                self.assertEqual(events[-1].args, ("refused",))
+                prep.assert_not_called()
+
+    def test_overlong_raw_input_emits_refusal_token(self):
+        c = self.controller
+        inbox = queue.Queue(1)
+        with patch.object(c.os, "read", side_effect=[b"x"]*(c.MAX_LINE+1)) as read:
+            c.read_commands(9, inbox)
+        self.assertEqual(read.call_count, c.MAX_LINE+1)
+        self.assertEqual(inbox.get_nowait(), b"")
+        baseline = ("fixture identity", {"selected_sha256":"fixture"})
+        code, events, _ = self.main_double([b""], [baseline])
+        self.assertEqual(code, 3)
+        self.assertEqual(events[-1].kwargs["reason"], "unknown or oversized command")
+
+    def test_context_drift_prevents_preparation(self):
+        c = self.controller
+        workflow = Mock()
+        baseline = ("original identity", {"selected_sha256":"fixture"})
+        changed = ("different identity", {"selected_sha256":"fixture"})
+        code, events, _ = self.main_double([b"prepare"], [baseline, changed],
+                                           extra=["--enable-prepare"], workflow=workflow)
+        self.assertEqual(code, 3)
+        self.assertEqual(events[-1].kwargs["reason"], "context changed")
+        workflow.prepare.assert_not_called()
+
+    def test_existing_plan_refuses_and_preserves_claim(self):
+        c = self.controller
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            state = root/"state"
+            state.mkdir()
+            claim = state/"previous.claim.jsonl"
+            claim.write_bytes(b"previous claim evidence\n")
+            prep = c.Preparation.__new__(c.Preparation)
+            prep.args = SimpleNamespace(enable_prepare=True)
+            prep.check = Mock()
+            prep.plan_sha = None
+            prep.template_value = {"state":str(state)}
+            prep.plan = root/"STATIC-PLAN.retained.json"
+            prep.plan.write_bytes(b"prior plan bytes")
+            with self.assertRaises(FileExistsError):
+                prep.prepare("current fixture digest", float("inf"))
+            self.assertIsNone(prep.plan_sha)
+            self.assertEqual(prep.plan.read_bytes(), b"prior plan bytes")
+            self.assertEqual(claim.read_bytes(), b"previous claim evidence\n")
+            self.assertEqual(list(state.iterdir()), [claim])
+
+    def test_late_child_stays_owned_until_terminal_report(self):
+        c = self.controller
+        child, receipt = Mock(pid=404), Mock()
+        child.wait.side_effect = [subprocess.TimeoutExpired("fake child", 5), 0]
+        with patch.object(c.time, "monotonic", side_effect=[100, 161]), \
+                patch.object(c.time, "sleep"), patch.object(c, "durable_event") as record, \
+                patch("builtins.print"):
+            self.assertEqual(c.observe_dry(child, 2468, receipt), (0, True, False))
+        events = [call.args[1] for call in record.call_args_list]
+        self.assertEqual(events, [
+            {"state":"dry_started", "child_pid":404, "child_creation_filetime":2468},
+            {"state":"dry_live_or_unconfirmed", "child_pid":404, "child_creation_filetime":2468,
+             "reconciliation_required":True},
+            {"state":"dry_terminal", "child_pid":404, "child_creation_filetime":2468,
+             "exit":0, "reaped":True},
+        ])
+        self.assertEqual(child.wait.call_count, 2)
+        child.terminate.assert_not_called()
+        child.kill.assert_not_called()
+
+    def test_lost_reporting_still_observes_terminal(self):
+        c = self.controller
+        for sink in ("stdout", "private_lifecycle"):
+            with self.subTest(sink=sink):
+                child = Mock(pid=405)
+                child.wait.return_value = 0
+                error = BrokenPipeError("synthetic reporting loss")
+                with patch.object(c, "durable_event", side_effect=error if sink=="private_lifecycle" else None) as record, \
+                        patch("builtins.print", side_effect=error if sink=="stdout" else None):
+                    self.assertEqual(c.observe_dry(child, 2469, Mock()), (0, False, True))
+                self.assertEqual(record.call_args.args[1]["state"], "dry_terminal")
+                self.assertTrue(record.call_args.args[1]["reaped"])
+                child.wait.assert_called_once_with(timeout=5)
+                child.terminate.assert_not_called()
+                child.kill.assert_not_called()
+
+    def test_dry_exact_argv_receipt_and_inherited_context(self):
+        c = self.controller
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            prep = c.Preparation.__new__(c.Preparation)
+            prep.args = SimpleNamespace(enable_dry=True)
+            prep.check = Mock()
+            prep.python = root/"fake-observer-python.exe"
+            prep.binder = root/"binder.py"
+            prep.plan = root/"fixture-plan.json"
+            prep.plan.write_bytes(b"{}")
+            prep.plan_sha = c.digest(b"{}")
+            prep.private_log = root/"dry-output.private.json"
+            prep.lifecycle_log = root/"dry-lifecycle.private.jsonl"
+            prep.dry_attempted = False
+            claim = root/"previous.claim.jsonl"
+            claim.write_bytes(b"prior claim")
+            result = b'{"state":"dry_observation","launches":0,"writes":0}'
+            child = Mock(pid=406, _handle=123)
+
+            def fake_spawn(argv, **kwargs):
+                self.assertEqual(argv, [str(prep.python), "-E", "-B", str(prep.binder),
+                                        "--plan", str(prep.plan), "--plan-sha256", prep.plan_sha])
+                self.assertEqual(set(kwargs), {"stdout","stderr"})
+                self.assertEqual(kwargs["stderr"], subprocess.STDOUT)
+                kwargs["stdout"].write(result)
+                return child
+
+            with patch.object(c, "checked", side_effect=Path), \
+                    patch.object(c.subprocess, "Popen", side_effect=fake_spawn) as launch, \
+                    patch.object(c, "creation_filetime", return_value=2470), \
+                    patch.object(c, "observe_dry", return_value=(0, False, False)) as observe, \
+                    patch.object(c, "respond"):
+                self.assertEqual(prep.dry(float("inf")), c.digest(result))
+                with self.assertRaisesRegex(ValueError, "already used"):
+                    prep.dry(float("inf"))
+            launch.assert_called_once()
+            self.assertIs(observe.call_args.args[0], child)
+            self.assertEqual(claim.read_bytes(), b"prior claim")
+            self.assertEqual(prep.private_log.read_bytes(), result)
+            lifecycle = [json.loads(line) for line in prep.lifecycle_log.read_bytes().splitlines()]
+            self.assertEqual(lifecycle, [{"state":"dry_spawn_intent", "plan_sha256":prep.plan_sha}])
+        baseline = ("fixture identity", {"selected_sha256":"fixture"})
+        workflow = Mock()
+        workflow.dry.return_value = "fixture digest"
+        workflow.plan_sha = "fixture plan"
+        code, events, _ = self.main_double([b"dry", b"exit"], [baseline]*4,
+                                           extra=["--enable-prepare","--enable-dry"], workflow=workflow)
+        self.assertEqual(code, 0)
+        self.assertEqual(events[-2].args, ("dry_verified",))
+        self.assertEqual(events[-2].kwargs, {
+            "plan_sha256":"fixture plan", "receipt_sha256":"fixture digest",
+            "binder_reported_launches":0, "binder_reported_writes":0,
+            "controller_cpu_children":1, "controller_private_files_written":True,
+        })
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
+
+END COMPLETE GENERIC FIXTURE SOURCE
