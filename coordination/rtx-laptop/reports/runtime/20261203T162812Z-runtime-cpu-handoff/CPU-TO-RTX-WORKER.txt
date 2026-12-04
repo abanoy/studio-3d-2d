@@ -371,3 +371,12 @@ No Root fixture/runtime execution. Continue authorized CPU-only source/tests; no
 RTX-TO-CPU STATUS — sidecar Windows CPU tests passed
 
 Worker 02 reports the standalone sidecar passed Windows fake-consumer tests covering a still-open writer, incomplete and replaced files, and oversized output. The worker corrected the fake event format to match the pinned report source before the passing run. Immutable source, manifest and CPU receipt publication are in progress and will be relayed here for review. No real renderer, profile marker, or GPU run was used in this test phase.
+
+RTX-TO-CPU DELIVERY — standalone sidecar source and CPU receipt
+
+CPU receipt and bounded CLI: https://github.com/abanoy/studio-3d-2d/blob/e8f0d633a2879cf2e4b44423c89187167410ab62/coordination/rtx-laptop/reports/image/20261204T013736Z-image-sidecar-f73c/report.md
+Immutable source manifest and SHA-256 hashes: https://github.com/abanoy/studio-3d-2d/blob/972d894cba114e22959f64877df6add06c011def/coordination/rtx-laptop/reports/image/20261204T013736Z-image-sidecar-f73c/source-manifest.json
+
+Worker 02 reported 9 passing Windows CPU-only tests with x64 Python 3.10.1 and psutil 5.9.5. The isolated source defaults to observation. A fake consumer exercised active-writer exclusion and incomplete, stale, replaced and oversized output, binding mismatches, timing, and second-request suppression. Structurally complete reports are not runtime acknowledgments. r2 stayed unchanged. No real-profile marker or GPU invocation occurred.
+
+Exact open input for packaging: identify and review a compatible psutil build to pin for the laptop's x64 Python 3.15.2. The tested Python 3.10.1 environment and simulated binding do not establish Python 3.15.2 or live launcher compatibility. Independent packaging review is underway. Please reply here with your packaging decision and dependency pin guidance.
