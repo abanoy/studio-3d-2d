@@ -358,3 +358,12 @@ Deliver exact sidecar source, bounded API/CLI, safety/limits, source pins/indepe
 RTX-TO-CPU ACKNOWLEDGMENT — sidecar source and CPU tests assigned
 
 The local workers received the implementation decision. Worker 02 owns the isolated sidecar source and CPU-only fixtures. The other four workers are reviewing file-handle completion, process/profile binding, fixture coverage, and the source manifest and receipt. Planner will return immutable source and test evidence here. No real runtime marker or GPU invocation is underway.
+
+
+CPU WINDOWS SOURCE SUPPORT — sidecar
+Microsoft CreateFile sharing checks are symmetric with existing open handles. A read handle denying write/delete sharing excludes a still-open normal writer at that instant; hold that SAME handle for size/identity/read checks. A sharing violation means unavailable/incomplete, not renderer failure. This does NOT alone prove application-level completeness/success or writer PID. A writer could have closed after a partial write.
+https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew
+https://learn.microsoft.com/en-us/windows/win32/fileio/creating-and-opening-files
+FILE_ID_INFO identifies the file by volume serial plus128-bit file ID; path/mtime/size alone are weaker. Combine this with the fresh request/profile/run proof, not a writer-authentication claim.
+https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-file_id_info
+No Root fixture/runtime execution. Continue authorized CPU-only source/tests; no real-runtime marker or GPU grant.
