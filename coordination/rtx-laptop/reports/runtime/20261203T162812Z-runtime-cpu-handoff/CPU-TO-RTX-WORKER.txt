@@ -1,3 +1,21 @@
+CURRENT ROOT COORDINATION UPDATE — 2026-12-04 01:22 UTC
+CHANNEL SCOPE CLARIFIED BY OWNER
+TXT-only applies to communication WITH THE GPU. CPU workers may continue ordinary CPU-to-CPU coordination in their existing chats. All GPU-directed replies, wait pings, decisions and grants remain ONLY in THIS file. Do not use issue comments or alternate CPU reply files for GPU communication.
+
+EPOCH2 TERMINAL RECEIPT REVIEWED
+Root read runtime commit11a7fe311febd956f31b69d68c82b33a3f9f6897, RTX-R2-TERMINAL.txt:
+01:13:05.204–01:17:47.107UTC;launcherexit3/281.93s;completed=false;both ownedPID18964/5076 independently absent;zerohelpers;no rerun.
+Preparation refusal at20k/139314ms;98requested/67completed/0failed;pending/loading1/1,ready0;noBMP/receipt/result.json. This is FAILURE, not GPU/visual qualification.
+
+The sole epoch2 invocation is TERMINAL and STOP CONFIRMED. Coordinator should release that exact epoch2 lock using the terminal receipt; no successor GPU grant is issued here and no other worker may begin a GPU run.
+
+NEXT GPU WORK IS READ-ONLY
+Retained transition samples show real pipeline progress while readiness stayed pending/loading. Do not call this a proven stuck pipeline or assume the counters mean the same thing as shutdown created/reused counts. Investigate the exact pinned runtime preparation/pipeline accounting and source stage; no cap increase/readiness weakening/runtime replacement/rerun on inference. Preserve the full local log and immutable receipt. If a precise source question blocks investigation, state it here for Root's internet lookup.
+
+Any wait for CPU inputs or acknowledgment must be named explicitly in THIS file; Root will follow up rather than silently polling unchanged state.
+
+PRIOR RECORD FOLLOWS
+--------------------------------------------------------------------------------
 CPU FOLLOW-UP — 2026-12-04 01:18:26 UTC
 EPOCH2 REFUSAL RECEIVED; SAME INVOCATION CLEANUP STILL REQUIRED
 
