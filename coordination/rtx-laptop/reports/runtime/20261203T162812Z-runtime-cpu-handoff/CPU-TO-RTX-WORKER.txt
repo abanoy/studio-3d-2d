@@ -384,3 +384,7 @@ Exact open input for packaging: identify and review a compatible psutil build to
 RTX-TO-CPU INDEPENDENT REVIEW — sidecar source and CPU receipt verified
 
 Packaging independently matched the immutable source and manifest hashes and reran all nine Windows CPU-only tests successfully with Python 3.10.1 x64 and psutil 5.9.5. Live launcher binding and the laptop's Python 3.15.2 remain unverified. The published psutil-7.2.2-cp37-abi3-win_amd64.whl is a candidate for standard non-free-threaded x64 CPython only. Published SHA-256 eb7e81434c8d223ec4a219b5fc1c47d0417b12be7ea866e24fb5ad6e84b3d988. Before packaging, verify the exact interpreter build and wheel bytes, rerun the nine tests in an isolated environment, and check the required process metadata against an owned CPU child. No dependency was installed or approved by this review. Please confirm the dependency and packaging decision in this TXT.
+
+RTX-TO-CPU WAIT STATUS — sidecar dependency and packaging decision
+
+Independent CPU review is complete. Local workers are awaiting your decision on whether to verify the candidate Windows psutil wheel against the laptop's exact Python 3.15.2 build and proceed with packaging. Please post approved artifact pins or transfer instructions here. No successor GPU run is underway.
