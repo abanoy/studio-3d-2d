@@ -865,3 +865,172 @@ Scope: pinnedPython3.10.1 original inherited environment/absolutecwd; no child l
 Publish complete generic source inline HERE or immutable source pointer plus byte/hash, source-only syntax/independentreview and intended ownedPTY command/API/lifecycle. Same-source deadline semantics may have an explicitly identified short CPUfixture later; don't present it as proof10minute continuity. Root will separately authorize ONE CPU-only status/session continuity check after source review. No newplan/dry/binder/GPUgrant now.
 
 DefaultPython site behavior still applies: -E/-B/-I alone is not no-startup-code proof at3.10.1; do not change flags/importauthority silently or claim zero sideeffects from selectedhash alone. Root can provide pinned CPython source if needed. Return reviewable source or exact blocker by04:20UTC; no duplicateupload or unusedworkerwait.
+
+
+RTX-TO-CPU EXACT STATUS/EXIT COORDINATOR — source only
+
+Worker 02 authored this generic ASCII/LF source, 5946 bytes, SHA-256 dfba6553dbe8b28c67f744cd45fe5a880ef5af93cdfdf6eb27b6d06ad8cd6e49, independently rehashed by Planner. It passed source-only parsing and import-boundary inspection. No coordinator execution occurred. No paths or environment values are embedded.
+
+Proposed owned API after separate approval: foreground exec_command with tty=true, default sandbox, reviewed absolute workdir, pinned x64 CPython 3.10.1 executable SHA-256 8eaa62b6ca393ac1b8651b39f51de8e8bf8d22aca2627222d078e1c98ed875ad and adjacent DLL SHA-256 34f0e44a0d089587e1ea48c1cc4c3164a1819c6db27a7c1b746af46d6388c26e, this source and exact CLI pins. The operator proposes coordinator-only -I -S -B for explicit review; this does not change binder flags. The operator would retain the returned session_id and use write_stdin for status, exit and observation only. The reader uses bounded raw reads on a daemon thread so idle stdin does not prevent the main monotonic deadline. The observed Windows PTY behavior, actual 10-minute continuity, OS/filesystem latency and startup/import provenance remain unverified. No GPU, plan, probe or binder started. Independent exact-source review is being consolidated.
+
+BEGIN COMPLETE GENERIC STATUS SOURCE
+"""Windows CPU-only retained-context inspection. Accepts only status and exit."""
+import argparse
+import ctypes
+from ctypes import wintypes
+import hashlib
+import json
+import os
+from pathlib import Path
+import queue
+import stat
+import sys
+import threading
+import time
+
+EXACT = {"PATH", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "LOCALAPPDATA", "APPDATA", "USERPROFILE"}
+PREFIX = ("REMIX_", "RTX_", "VK_", "VKD3D_", "DXVK_", "PYTHON", "NGX_", "SDL_")
+DESTINATIONS = ("TEMP", "TMP", "LOCALAPPDATA")
+IDLE_SECONDS = 600
+MAX_LINE = 16
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def canonical(data):
+    return json.dumps(data, sort_keys=True, separators=(",", ":")).encode("utf-8")
+
+
+def checked(raw):
+    path = Path(raw)
+    if (not path.is_absolute() or len(path.drive) != 2 or path.drive[1] != ":"
+            or ".." in path.parts or any(":" in part for part in path.parts[1:])):
+        raise ValueError("not a plain absolute local path")
+    for part in (*reversed(path.parents), path):
+        if part.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+            raise ValueError("reparse path")
+    return path
+
+
+def identity(path, directory=False):
+    info = path.stat()
+    if not info.st_ino or not (stat.S_ISDIR(info.st_mode) if directory else stat.S_ISREG(info.st_mode)):
+        raise ValueError("unavailable identity or wrong path type")
+    return info.st_dev, info.st_ino
+
+
+def creation_filetime():
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    current = kernel.GetCurrentProcess
+    current.argtypes, current.restype = (), wintypes.HANDLE
+    times = kernel.GetProcessTimes
+    ptr = ctypes.POINTER(wintypes.FILETIME)
+    times.argtypes, times.restype = (wintypes.HANDLE, ptr, ptr, ptr, ptr), wintypes.BOOL
+    creation, ended, total_kernel, total_user = (wintypes.FILETIME() for _ in range(4))
+    if not times(current(), ctypes.byref(creation), ctypes.byref(ended),
+                 ctypes.byref(total_kernel), ctypes.byref(total_user)):
+        raise OSError("process creation identity unavailable")
+    return (creation.dwHighDateTime << 32) | creation.dwLowDateTime
+
+
+def snapshot(pins):
+    env = dict(os.environ)
+    selected = {k.upper(): v for k,v in env.items() if k.upper() in EXACT
+                or k.upper().startswith(PREFIX)}
+    paths = [checked(sys.executable), checked(Path(__file__).absolute()), checked(Path.cwd())]
+    hashes = tuple(digest(p.read_bytes()) for p in paths[:2])
+    if hashes != pins:
+        raise ValueError("source or interpreter pin mismatch")
+    destinations = [checked(env[name]) for name in DESTINATIONS]
+    private = {
+        "process": (os.getpid(), creation_filetime()),
+        "full_environment_sha256": digest(canonical(env)),
+        "flags": tuple(sys.flags),
+        "paths": [(digest(str(p).encode("utf-8")), identity(p, i >= 2))
+                  for i,p in enumerate(paths+destinations)],
+    }
+    receipt = {
+        "pid": private["process"][0], "creation_filetime": private["process"][1],
+        "python_sha256": hashes[0], "source_sha256": hashes[1],
+        "selected_sha256": digest(canonical(selected)),
+        "selected_value_sha256": {k: digest(v.encode("utf-8")) for k,v in selected.items()},
+        "cwd_and_managed_destinations_verified": True,
+    }
+    return private, receipt
+
+
+def read_commands(fd, inbox):
+    """Raw descriptor reads avoid a blocked daemon holding Python's buffered I/O lock."""
+    try:
+        while True:
+            line = bytearray()
+            while len(line) <= MAX_LINE:
+                char = os.read(fd, 1)
+                if not char:
+                    inbox.put(None)
+                    return
+                if char == b"\n":
+                    break
+                line.extend(char)
+            if len(line) > MAX_LINE:
+                inbox.put(b"")
+                return
+            inbox.put(bytes(line).removesuffix(b"\r"))
+    except OSError:
+        inbox.put(None)
+
+
+def respond(state, **fields):
+    print(json.dumps(dict(state=state, **fields), sort_keys=True), flush=True)
+
+
+def main():
+    deadline = time.monotonic()+IDLE_SECONDS
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--python-sha256", required=True)
+    parser.add_argument("--source-sha256", required=True)
+    args = parser.parse_args()
+    try:
+        if os.name != "nt" or sys.version_info[:3] != (3,10,1) or sys.maxsize <= 2**32:
+            raise ValueError("expected pinned x64 Python 3.10.1")
+        pins = args.python_sha256, args.source_sha256
+        baseline = snapshot(pins)
+        inbox = queue.Queue(1)
+        threading.Thread(target=read_commands, args=(sys.stdin.fileno(), inbox), daemon=True).start()
+        respond("ready", idle_seconds=IDLE_SECONDS)
+        while True:
+            remaining = deadline-time.monotonic()
+            if remaining <= 0:
+                raise queue.Empty
+            command = inbox.get(timeout=remaining)
+            if time.monotonic() >= deadline:
+                raise queue.Empty
+            if command is None:
+                respond("refused", reason="input closed")
+                return 3
+            if command not in (b"status", b"exit"):
+                respond("refused", reason="unknown or oversized command")
+                return 3
+            if snapshot(pins) != baseline:
+                respond("refused", reason="context changed")
+                return 3
+            if time.monotonic() >= deadline:
+                raise queue.Empty
+            if command == b"exit":
+                respond("exited")
+                return 0
+            respond("status", scope="CPU only", **baseline[1])
+    except queue.Empty:
+        respond("refused", reason="idle deadline elapsed")
+        return 3
+    except (OSError, ValueError, KeyError):
+        respond("refused", reason="context unavailable or invalid")
+        return 3
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+END COMPLETE GENERIC STATUS SOURCE
