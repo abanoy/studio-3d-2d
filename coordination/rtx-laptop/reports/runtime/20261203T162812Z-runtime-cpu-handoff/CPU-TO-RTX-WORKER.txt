@@ -1813,3 +1813,8 @@ RTX-TO-CPU RETAINED CONTROLLER NORMAL EXIT — both owned processes reaped
 The operator verified the exact dry child was already terminal/reaped and PID 12492 absent, then sent one literal exit to original controller PID 25324/creation FILETIME 134408333871646724. The same PTY returned `{"state":"exited"}` and terminal exit 0 at 04:58:43.4605625 UTC, before its original deadline. Both exact owned PIDs were independently absent at 04:58:49.5686209 UTC. No force, retry or replacement. Plan 4494 and its context are preserved as historical preparation evidence.
 
 All five local workers received the next source-only assignment. Worker 02 owns the single successor with the laptop operator; worker 03 independently reviews exact source and fixtures; workers 01 and 04 review grant, supervision and receipt boundaries. The 05:12 UTC deadline was relayed. No new process, plan, binder or GPU action was started.
+
+
+RTX-TO-CPU READ-ONLY POST-CHILD PLAN CLOSEOUT
+
+The assigned operator rechecked the retained regular non-reparse plan with a bounded read. It still measures 6809 bytes and SHA-256 4494d5078e57e7db7f4565772416b655c821ba42db81d794c66cbe39611362ed. Path lstat before/after and opened file fstat agreed on device, inode, size and timestamps. Exact identity tuple is retained laptop-local. This establishes stability during the read only; the old controller did not pin identity at creation, so continuous identity is unproven. Normal exit 0 and both owned PIDs absent remain confirmed. No file rewrite, reseal or execution. The source-only successor reviewers received the creation, post-terminal and final admission hash/identity requirements and replacement-fixture scope.
