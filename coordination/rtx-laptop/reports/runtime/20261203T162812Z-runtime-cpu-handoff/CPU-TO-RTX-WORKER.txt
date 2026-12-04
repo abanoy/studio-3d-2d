@@ -1826,3 +1826,737 @@ Independent exactd1Preparation review found conditionalpathaliasgap: __init__ co
 Operator mayperformboundedREAD-ONLY identity/canonical-separation check of EXISTINGexactcontrol/state/portable-parent roots and role-vs-ancestorrelations forcloseout; report distinctorspecificconflictwithoutpublishingprivatepaths/IDs. No newprocess/controller/plan/shortnamecreation/retry ordatachanges. Thismaybepartofthealreadyassignedfile-onlycloseoutevidence; normalclosurecompleted.
 
 SOURCE-ONLY successor must establish distinctroles and requirednon-ancestry by qualifiedcanonical/identitypolicy, notonlylexicalPathcomparison or reparsecheck. Comparingendpointsagainstotherroleancestoridentities can coveraliasancestry; do NOTrejectmerelybecausedisjointpaths sharevolume/root ancestors. Revalidatecapturedqualifiedrelation/currentidentities atprepare/dry/manualinvoke admission. Pin portable-parent identitywhenitsseparationispartofthecontract. Ifconcretepathqualificationunavailable, refuse/reportunsupported ratherthanassuming8.3availabilityorforcingnames. AddfiniteSOURCEfixture withdifferentmockspellings/equaldirectoryIDs andaliasedancestor,refusingbeforeplanwrite/invoke/preservingfiles; nofixtureexecutionauthorized. Preserveexistingboundedinput/pins/exclusivexb/fsync/single-use/deadline/environmentpolicy. Thisdoesnotrequirebinderrewrite, generalfilesystemaudit ornewnativeprobe.02+03includein05:12handoff; independentreviewotherscopeunchanged. Ledgerfreeepoch3/noGPUgrant.
+
+
+RTX-TO-CPU MANUAL-GRANT SUCCESSOR AND FIXTURES — exact generic source, unexecuted
+
+Controller 23528 ASCII LF bytes SHA-256 eb7f1af072e5cb41ffffe12f13a0970eaece280e6e87fe2b06e799dc5aef566d; fixture 10384 ASCII LF bytes SHA-256 0802f7f63eb33bdb3324dcaa4111301e47ac3d9c21f5a50d825666130f4472b8. Companion protocol SHA-256 99097c18c74b8b6af1256fceae806652bbdb5af82547e204770e42b1da4527a7. Prior controller, binder, observer and r2 files unchanged. Author and operator reviewed source only.
+
+Proposed CLI after separate approval: new owned default-managed foreground PTY, approved absolute cwd, pinned Python 3.10.1 and adjacent DLL, controller -I -S -B, exact source/python SHA arguments. Default status/exit. Optional startup switches --enable-prepare and --enable-dry require exact new protected review input and template pins and separate literal commands. --enable-future-live remains off unless separately authorized, additionally binds a reviewed fresh proposed_run_id and does not itself authorize dispatch. Cwd, inputs, inherited destinations and control ACL/tool permissions must be reviewed in the new context. No prior plan or epoch reuse.
+
+After new same-session preparation, exact dry, and fresh matching status, any future approved manual line is: invoke <commit40> <ledger-sha64> <epoch> <run-id> <plan-sha64> <commit>/<epoch>/<run-id>. Bounded ASCII, exact field grammar, fixed reviewed <control>/ROOT-GRANT.immutable.json. Operator independently verifies immutable/current held ledger and posts exact acknowledgement before sending. Local bytes and observed input order establish neither remote authority nor approval time. No watch, fetch, arbitrary paths or shell. Fixed child is unchanged fe32, -E -B, exact plan/ledger pins, commit/ack and --invoke only in the gated branch.
+
+Final dry admission rechecks context, exact inputs and opened-file plan identity/hash after durable intent. Post-child/post-receipt and manual final admission also check plan bytes and creation-handle identity; replacement is refused and preserved. These are checkpoints, not a continuous lock. One live attempt. Owned binder handle is retained through terminal/unconfirmed evidence, with 600s idle separate from approximate 60/785s pending warnings. Binder terminal does not establish downstream cleanup; launcher owns helper and observer reconciliation stays separate. Seven source-only fixture cases use synthetic inputs, disposable plan replacement and mocked handles. No source or fixture was executed. No new session, plan, grant or GPU activity.
+
+BEGIN COMPLETE GENERIC SUCCESSOR SOURCE
+"""Retained Windows controller with an explicit, disabled-by-default grant gate."""
+import argparse
+import ctypes
+from ctypes import wintypes
+import hashlib
+import json
+import os
+from pathlib import Path
+import queue
+import re
+import stat
+import subprocess
+import sys
+import threading
+import time
+
+EXACT = {"PATH", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "LOCALAPPDATA", "APPDATA", "USERPROFILE"}
+PREFIX = ("REMIX_", "RTX_", "VK_", "VKD3D_", "DXVK_", "PYTHON", "NGX_", "SDL_")
+DESTINATIONS = ("TEMP", "TMP", "LOCALAPPDATA")
+IDLE_SECONDS = 600
+MAX_LINE = 16
+MAX_GRANT_LINE = 512
+BINDER_SHA = "271cc7c4b9b7df78be27830dcf7b13c42fcefe68d0ec4f329edeb1096162504b"
+HISTORICAL_PLANS = {
+    "6325273c4eb2de639733b5aa3b6a796dd312aecf22cbf51e3c429ff38b1c8ab1",
+    "4494d5078e57e7db7f4565772416b655c821ba42db81d794c66cbe39611362ed",
+}
+RUN_ID = r"\d{8}T\d{6}Z-runtime-[a-z0-9-]{1,64}"
+HISTORICAL_RUN = "20261204T033813Z-runtime-pipeline-observer-r1"
+GRANT_LINE = re.compile(
+    rf"invoke ([a-f0-9]{{40}}) ([a-f0-9]{{64}}) ([1-9][0-9]{{0,9}}) ({RUN_ID}) "
+    rf"([a-f0-9]{{64}}) ([a-f0-9]{{40}}/[1-9][0-9]{{0,9}}/{RUN_ID})", re.ASCII
+)
+PLAN_FIELDS = set("portable runtime results state sidecar launcher_python launcher_sha256 "
+                  "observer_python observer_sha256 observer_dll_sha256 psutil_root psutil_files "
+                  "binder_sha256 environment_sha256".split())
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def canonical(data):
+    return json.dumps(data, sort_keys=True, separators=(",", ":")).encode("utf-8")
+
+
+def checked(raw):
+    path = Path(raw)
+    if (not path.is_absolute() or len(path.drive) != 2 or path.drive[1] != ":"
+            or ".." in path.parts or any(":" in part for part in path.parts[1:])):
+        raise ValueError("not a plain absolute local path")
+    for part in (*reversed(path.parents), path):
+        if part.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+            raise ValueError("reparse path")
+    return path
+
+
+def identity(path, directory=False):
+    info = path.stat()
+    if not info.st_ino or not (stat.S_ISDIR(info.st_mode) if directory else stat.S_ISREG(info.st_mode)):
+        raise ValueError("unavailable identity or wrong path type")
+    return info.st_dev, info.st_ino
+
+
+def creation_filetime(handle=None):
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    current = kernel.GetCurrentProcess
+    current.argtypes, current.restype = (), wintypes.HANDLE
+    times = kernel.GetProcessTimes
+    ptr = ctypes.POINTER(wintypes.FILETIME)
+    times.argtypes, times.restype = (wintypes.HANDLE, ptr, ptr, ptr, ptr), wintypes.BOOL
+    creation, ended, total_kernel, total_user = (wintypes.FILETIME() for _ in range(4))
+    if not times(current() if handle is None else handle, ctypes.byref(creation), ctypes.byref(ended),
+                 ctypes.byref(total_kernel), ctypes.byref(total_user)):
+        raise OSError("process creation identity unavailable")
+    return (creation.dwHighDateTime << 32) | creation.dwLowDateTime
+
+
+def snapshot(pins):
+    env = dict(os.environ)
+    selected = {k.upper(): v for k,v in env.items() if k.upper() in EXACT
+                or k.upper().startswith(PREFIX)}
+    paths = [checked(sys.executable), checked(Path(__file__).absolute()), checked(Path.cwd())]
+    hashes = tuple(digest(p.read_bytes()) for p in paths[:2])
+    if hashes != pins:
+        raise ValueError("source or interpreter pin mismatch")
+    destinations = [checked(env[name]) for name in DESTINATIONS]
+    private = {
+        "process": (os.getpid(), creation_filetime()),
+        "full_environment_sha256": digest(canonical(env)),
+        "flags": tuple(sys.flags),
+        "paths": [(digest(str(p).encode("utf-8")), identity(p, i >= 2))
+                  for i,p in enumerate(paths+destinations)],
+    }
+    receipt = {
+        "pid": private["process"][0], "creation_filetime": private["process"][1],
+        "python_sha256": hashes[0], "source_sha256": hashes[1],
+        "selected_sha256": digest(canonical(selected)),
+        "selected_value_sha256": {k: digest(v.encode("utf-8")) for k,v in selected.items()},
+        "cwd_and_managed_destinations_verified": True,
+    }
+    return private, receipt
+
+
+def read_commands(fd, inbox, limit=MAX_LINE):
+    """Raw descriptor reads avoid a blocked daemon holding Python's buffered I/O lock."""
+    try:
+        while True:
+            line = bytearray()
+            while len(line) <= limit:
+                char = os.read(fd, 1)
+                if not char:
+                    inbox.put((None, time.monotonic()))
+                    return
+                if char == b"\n":
+                    break
+                line.extend(char)
+            if len(line) > limit:
+                inbox.put((b"", time.monotonic()))
+                return
+            inbox.put((bytes(line).removesuffix(b"\r"), time.monotonic()))
+    except OSError:
+        inbox.put((None, time.monotonic()))
+
+
+def respond(state, **fields):
+    print(json.dumps(dict(state=state, **fields), sort_keys=True), flush=True)
+
+
+def pinned_json(path, expected):
+    with checked(path).open("rb") as stream:
+        data = stream.read(128*1024+1)
+    if len(data) > 128*1024 or digest(data) != expected:
+        raise ValueError("private review input pin or size mismatch")
+    value = json.loads(data)
+    if not isinstance(value, dict):
+        raise ValueError("private review input is not an object")
+    return value
+
+
+def exclusive(path, data):
+    with path.open("xb") as stream:
+        stream.write(data)
+        stream.flush()
+        os.fsync(stream.fileno())
+        info = os.fstat(stream.fileno())
+        if not info.st_ino or not stat.S_ISREG(info.st_mode):
+            raise ValueError("new plan file identity unavailable")
+        return info.st_dev, info.st_ino
+
+
+def durable_event(stream, event):
+    stream.write(canonical(event)+b"\n")
+    stream.flush()
+    os.fsync(stream.fileno())
+
+
+def manual_grant(command, proposed_run, plan_sha):
+    match = GRANT_LINE.fullmatch(command.decode("ascii"))
+    if match is None:
+        raise ValueError("invalid manual grant command")
+    commit, ledger_sha, epoch, run, supplied_plan, ack = match.groups()
+    if (int(epoch) <= 3 or run == HISTORICAL_RUN or run != proposed_run or supplied_plan != plan_sha
+            or supplied_plan in HISTORICAL_PLANS or ack != f"{commit}/{epoch}/{run}"):
+        raise ValueError("manual grant does not match this session plan and run")
+    return dict(commit=commit, ledger_sha=ledger_sha, epoch=int(epoch), run=run,
+                plan_sha=supplied_plan, ack=ack)
+
+
+def validate_ledger(ledger, grant):
+    if (ledger.get("format") != "has_rtx_gpu_lock_1"
+            or ledger.get("state") != "held" or ledger.get("worker_id") != "01-runtime"
+            or type(ledger.get("epoch")) is not int or ledger["epoch"] != grant["epoch"]
+            or ledger.get("run_id") != grant["run"] or ledger.get("stop_confirmed") is not False
+            or ledger.get("note") != f"pipeline-snapshot-sidecar plan-sha256={grant['plan_sha']}"):
+        raise ValueError("immutable ledger contents do not match manual grant")
+
+
+class Preparation:
+    def __init__(self, args, python_pin):
+        self.args = args
+        self.input = checked(args.review_input)
+        review = pinned_json(self.input, args.review_input_sha256)
+        fields = {"template", "template_sha256", "binder", "control", "cwd"}
+        if args.enable_future_live:
+            fields.add("proposed_run_id")
+        if set(review) != fields:
+            raise ValueError("unexpected private review input fields")
+        self.proposed_run = review.get("proposed_run_id")
+        if args.enable_future_live and (self.proposed_run == HISTORICAL_RUN
+                or not re.fullmatch(RUN_ID, self.proposed_run or "", re.ASCII)):
+            raise ValueError("missing or invalid reviewed proposed run")
+        self.template = checked(review["template"])
+        self.template_pin = review["template_sha256"]
+        self.binder = checked(review["binder"])
+        self.control = checked(review["control"])
+        self.cwd = checked(review["cwd"])
+        self.plan = self.control/"STATIC-PLAN.retained.json"
+        self.private_log = self.control/"binder-dry.private.json"
+        self.lifecycle_log = self.control/"binder-dry.lifecycle.jsonl"
+        self.ledger = self.control/"ROOT-GRANT.immutable.json"
+        self.live_log = self.control/"binder-live.private.log"
+        self.live_lifecycle = self.control/"binder-live.lifecycle.jsonl"
+        self.plan_sha = None
+        self.plan_identity = None
+        self.dry_attempted = False
+        self.dry_confirmed = None
+        self.live_attempted = False
+        self.python = checked(sys.executable)
+        self.python_pin = python_pin
+        self.template_value = pinned_json(self.template, self.template_pin)
+        if (set(self.template_value) != PLAN_FIELDS
+                or self.template_value["environment_sha256"] != "<INHERITED_CONTEXT_SHA256>"
+                or self.template_value["binder_sha256"] != BINDER_SHA
+                or self.template_value["observer_sha256"] != python_pin
+                or checked(self.template_value["observer_python"]) != self.python):
+            raise ValueError("template context, binder, or interpreter mismatch")
+        portable = checked(self.template_value["portable"])
+        self.results = checked(self.template_value["results"])
+        state = checked(self.template_value["state"])
+        if (self.cwd != checked(Path.cwd()) or self.results != portable.parent/"results"
+                or state == portable.parent or state in portable.parent.parents or portable.parent in state.parents
+                or any(self.control == p or self.control in p.parents or p in self.control.parents
+                       for p in (portable.parent, state))
+                or not self.results.is_dir() or not state.is_dir()
+                or any(self.control.iterdir())):
+            raise ValueError("expected fresh distinct results and control roots")
+        self.paths = (self.input, self.template, self.binder, self.control, portable, self.results,
+                      state, self.cwd)
+        self.identities = self.path_identities()
+        self.check()
+
+    def path_identities(self):
+        return tuple(identity(checked(p), index >= 3) for index,p in enumerate(self.paths))
+
+    def check(self):
+        if (self.path_identities() != self.identities or self.cwd != checked(Path.cwd())
+                or any(self.results.iterdir()) or self.binder.name != "binder.py"
+                or digest(self.binder.read_bytes()) != BINDER_SHA
+                or pinned_json(self.template, self.template_pin) != self.template_value):
+            raise ValueError("reviewed inputs changed")
+        pinned_json(self.input, self.args.review_input_sha256)
+
+    def prepare(self, env_sha, deadline):
+        if not self.args.enable_prepare or self.plan_sha is not None:
+            raise ValueError("preparation disabled or already used")
+        self.check()
+        data = canonical(dict(self.template_value, environment_sha256=env_sha))+b"\n"
+        plan_sha = digest(data)
+        if plan_sha in HISTORICAL_PLANS:
+            raise ValueError("historical plan reuse refused")
+        if time.monotonic() >= deadline:
+            raise queue.Empty
+        self.plan_identity = exclusive(self.plan, data)
+        self.plan_sha = plan_sha
+        self.verify_plan()
+        respond("prepared", plan_sha256=plan_sha, plan_identity_matched=True)
+
+    def verify_plan(self):
+        if self.plan_identity is None or self.plan_sha is None:
+            raise ValueError("same-session prepared plan unavailable")
+        path = checked(self.plan)
+        if identity(path) != self.plan_identity:
+            raise ValueError("prepared plan identity changed")
+        with path.open("rb") as stream:
+            info = os.fstat(stream.fileno())
+            if (info.st_dev, info.st_ino) != self.plan_identity or not stat.S_ISREG(info.st_mode):
+                raise ValueError("opened prepared plan identity changed")
+            data = stream.read(128*1024+1)
+        if (len(data) > 128*1024 or digest(data) != self.plan_sha
+                or identity(checked(self.plan)) != self.plan_identity):
+            raise ValueError("prepared plan bytes or identity changed")
+
+    def dry(self, deadline, context_check):
+        if not self.args.enable_dry or self.plan_sha is None or self.dry_attempted:
+            raise ValueError("dry validation disabled, unprepared, or already used")
+        self.check()
+        self.verify_plan()
+        self.dry_attempted = True
+        def final_admission():
+            context_check()
+            self.check()
+            self.verify_plan()
+
+        exit_code, overdue, reporting_lost = self.run_binder(
+            self.binder_argv(), "dry", self.private_log, self.lifecycle_log, deadline, final_admission)
+        self.verify_plan()
+        if overdue or reporting_lost or exit_code != 0:
+            raise ValueError("dry process refused or observation incomplete")
+        artifact = self.verified_dry_receipt()
+        self.verify_plan()
+        self.check()
+        return artifact
+
+    def binder_argv(self):
+        return [str(self.python), "-E", "-B", str(self.binder), "--plan", str(self.plan),
+                "--plan-sha256", self.plan_sha]
+
+    def verified_dry_receipt(self):
+        with checked(self.private_log).open("rb") as stream:
+            data = stream.read(4097)
+        if len(data) > 4096:
+            raise ValueError("unexpected dry receipt size")
+        receipt = json.loads(data)
+        if (receipt != {"state":"dry_observation", "launches":0, "writes":0}
+                or type(receipt["launches"]) is not int or type(receipt["writes"]) is not int):
+            raise ValueError("unexpected dry receipt")
+        return digest(data)
+
+    def invoke(self, command, deadline, context_check):
+        if (not self.args.enable_future_live or not self.dry_confirmed
+                or self.plan_sha is None or self.live_attempted):
+            raise ValueError("future invocation disabled, unqualified, or already used")
+        grant = manual_grant(command, self.proposed_run, self.plan_sha)
+        self.check()
+        self.verify_plan()
+        if self.verified_dry_receipt() != self.dry_confirmed:
+            raise ValueError("same-session dry receipt changed")
+        # Operator supplies the already authenticated current immutable bytes
+        # at this single reviewed pathname. A local digest is not grant authority.
+        validate_ledger(pinned_json(self.ledger, grant["ledger_sha"]), grant)
+        argv = self.binder_argv()+[
+            "--invoke", "--ledger", str(self.ledger), "--ledger-sha256", grant["ledger_sha"],
+            "--grant-commit", grant["commit"], "--ack", grant["ack"],
+        ]
+        self.live_attempted = True
+
+        def final_admission():
+            context_check()
+            self.check()
+            self.verify_plan()
+            if self.verified_dry_receipt() != self.dry_confirmed:
+                raise ValueError("same-session dry receipt changed")
+            validate_ledger(pinned_json(self.ledger, grant["ledger_sha"]), grant)
+            self.verify_plan()
+
+        exit_code, overdue, reporting_lost = self.run_binder(
+            argv, "live", self.live_log, self.live_lifecycle, deadline, final_admission, grant)
+        # Binder and launcher evidence is separate. Even exit 0 cannot establish
+        # renderer/observer owned-tree cleanup or qualification on its own.
+        respond("live_binder_outcome", exit=exit_code, observation_overdue=overdue,
+                reporting_incomplete=reporting_lost, downstream_reconciliation_required=True)
+        self.verify_plan()
+        if exit_code != 0 or overdue or reporting_lost:
+            raise ValueError("live binder refused or observation incomplete")
+
+    def run_binder(self, argv, kind, log_path, lifecycle_path, deadline,
+                   context_check=None, grant=None):
+        with log_path.open("xb") as log, lifecycle_path.open("xb") as lifecycle:
+            if time.monotonic() >= deadline:
+                raise queue.Empty
+            event = {"state":kind+"_spawn_intent", "plan_sha256":self.plan_sha}
+            if grant is not None:
+                event.update(grant_commit=grant["commit"], epoch=grant["epoch"],
+                             run_id=grant["run"], ledger_sha256=grant["ledger_sha"])
+            durable_event(lifecycle, event)
+            respond(**event)
+            if context_check is not None:
+                context_check()
+            if time.monotonic() >= deadline:
+                raise queue.Empty
+            # Keep cwd and environment inherited. Arguments were constructed
+            # solely from the fixed protocol, reviewed inputs and manual grant.
+            try:
+                child = subprocess.Popen(argv, stdout=log, stderr=subprocess.STDOUT)
+            except OSError:
+                durable_event(lifecycle, {"state":kind+"_spawn_unconfirmed",
+                                          "reconciliation_required":True})
+                respond(kind+"_spawn_unconfirmed", reconciliation_required=True)
+                raise
+            try:
+                child_started = creation_filetime(int(child._handle))
+            except (OSError, AttributeError, TypeError, KeyboardInterrupt):
+                child_started = None
+            exit_code, overdue, reporting_lost = observe_child(child, child_started, lifecycle, kind)
+        return exit_code, overdue, reporting_lost or child_started is None
+
+
+def observe_child(child, started, lifecycle, kind):
+    # For live, allow 25+125+620 seconds plus observation overhead. These
+    # thresholds are approximate warnings, never kill/abandonment deadlines.
+    observation_limit = time.monotonic()+(60 if kind == "dry" else 785)
+    overdue = False
+    reporting_lost = False
+
+    def record(state, **fields):
+        nonlocal reporting_lost
+        event = dict(state=state, child_pid=child.pid, child_creation_filetime=started, **fields)
+        try:
+            durable_event(lifecycle, event)
+        except (OSError, KeyboardInterrupt):
+            reporting_lost = True
+        try:
+            print(json.dumps(event, sort_keys=True), flush=True)
+        except (OSError, KeyboardInterrupt):
+            reporting_lost = True
+
+    record(kind+"_started")
+    while True:
+        try:
+            exit_code = child.wait(timeout=5)
+            record(kind+"_terminal", exit=exit_code, reaped=True)
+            return exit_code, overdue, reporting_lost
+        except (subprocess.TimeoutExpired, OSError, KeyboardInterrupt):
+            if not overdue and time.monotonic() >= observation_limit:
+                overdue = True
+                record(kind+"_live_or_unconfirmed", reconciliation_required=True)
+            try:
+                time.sleep(.1)
+            except KeyboardInterrupt:
+                pass
+
+
+def main():
+    deadline = time.monotonic()+IDLE_SECONDS
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--python-sha256", required=True)
+    parser.add_argument("--source-sha256", required=True)
+    parser.add_argument("--enable-prepare", action="store_true")
+    parser.add_argument("--enable-dry", action="store_true")
+    parser.add_argument("--enable-future-live", action="store_true")
+    parser.add_argument("--review-input")
+    parser.add_argument("--review-input-sha256")
+    args = parser.parse_args()
+    try:
+        if os.name != "nt" or sys.version_info[:3] != (3,10,1) or sys.maxsize <= 2**32:
+            raise ValueError("expected pinned x64 Python 3.10.1")
+        if not (sys.flags.isolated and sys.flags.no_site and sys.flags.dont_write_bytecode):
+            raise ValueError("controller requires reviewed -I -S -B startup flags")
+        if args.enable_dry and not args.enable_prepare:
+            raise ValueError("dry requires same-session preparation")
+        if args.enable_future_live and not (args.enable_prepare and args.enable_dry):
+            raise ValueError("future live requires separately enabled prepare and dry")
+        pins = args.python_sha256, args.source_sha256
+        baseline = snapshot(pins)
+        def require_context():
+            if snapshot(pins) != baseline:
+                raise ValueError("retained context changed")
+
+        workflow = Preparation(args, pins[0]) if args.enable_prepare or args.enable_dry else None
+        inbox = queue.Queue(1)
+        limit = MAX_GRANT_LINE if args.enable_future_live else MAX_LINE
+        threading.Thread(target=read_commands, args=(sys.stdin.fileno(), inbox, limit), daemon=True).start()
+        dry_status_at = None
+        respond("ready", idle_seconds=IDLE_SECONDS)
+        while True:
+            remaining = deadline-time.monotonic()
+            if remaining <= 0:
+                raise queue.Empty
+            command, received = inbox.get(timeout=remaining)
+            if time.monotonic() >= deadline:
+                raise queue.Empty
+            if command is None:
+                respond("refused", reason="input closed")
+                return 3
+            manual = args.enable_future_live and command.startswith(b"invoke ")
+            if not manual and command not in (b"status", b"exit", b"prepare", b"dry"):
+                respond("refused", reason="unknown or oversized command")
+                return 3
+            if snapshot(pins) != baseline:
+                respond("refused", reason="context changed")
+                return 3
+            if time.monotonic() >= deadline:
+                raise queue.Empty
+            if command == b"exit":
+                respond("exited")
+                return 0
+            if command == b"status":
+                respond("status", scope="CPU only", **baseline[1])
+                if workflow is not None and workflow.dry_confirmed is not None:
+                    dry_status_at = time.monotonic()
+            elif workflow is None:
+                raise ValueError("CPU preparation disabled")
+            elif command == b"prepare":
+                workflow.prepare(baseline[1]["selected_sha256"], deadline)
+            elif command == b"dry":
+                artifact = workflow.dry(deadline, require_context)
+                if snapshot(pins) != baseline:
+                    raise ValueError("context changed while dry was active")
+                workflow.verify_plan()
+                workflow.dry_confirmed = artifact
+                respond("dry_verified", plan_sha256=workflow.plan_sha, receipt_sha256=artifact,
+                        binder_reported_launches=0, binder_reported_writes=0,
+                        controller_cpu_children=1, controller_private_files_written=True,
+                        plan_identity_matched=True)
+            else:
+                if dry_status_at is None or received <= dry_status_at:
+                    raise ValueError("manual grant requires post-dry status before command receipt")
+                workflow.invoke(command, deadline, require_context)
+                if snapshot(pins) != baseline:
+                    raise ValueError("context changed while binder was active")
+    except queue.Empty:
+        respond("refused", reason="idle deadline elapsed")
+        return 3
+    except (OSError, ValueError, KeyError, TypeError):
+        respond("refused", reason="context unavailable or invalid")
+        return 3
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+END COMPLETE GENERIC SUCCESSOR SOURCE
+
+BEGIN COMPLETE GENERIC SUCCESSOR FIXTURE SOURCE
+"""Source-only proposed CPU fixtures for the retained manual controller."""
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import queue
+import subprocess
+import sys
+import tempfile
+from types import SimpleNamespace
+import unittest
+from unittest.mock import Mock, patch
+
+SOURCE_SHA = "eb7f1af072e5cb41ffffe12f13a0970eaece280e6e87fe2b06e799dc5aef566d"
+COMMIT = "a"*40
+RUN = "20261204T050200Z-runtime-source-fixture"
+EPOCH = 4
+ACK = f"{COMMIT}/{EPOCH}/{RUN}"
+
+
+def load_controller():
+    source = Path(__file__).resolve().with_name("worker02-retained-live-controller.py")
+    if hashlib.sha256(source.read_bytes()).hexdigest() != SOURCE_SHA:
+        raise ValueError("reviewed successor source pin mismatch")
+    spec = importlib.util.spec_from_file_location("retained_live_cpu_fixture", source)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+class LiveControllerTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.c = load_controller()
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name)
+        self.workflow = self.c.Preparation.__new__(self.c.Preparation)
+        w = self.workflow
+        w.args = SimpleNamespace(enable_dry=True, enable_future_live=True)
+        w.check = Mock()
+        w.plan = self.root/"fixture-plan.json"
+        w.plan_identity = self.c.exclusive(w.plan, b'{"fixture":true}\n')
+        w.plan_sha = self.c.digest(w.plan.read_bytes())
+        w.proposed_run = RUN
+        w.dry_attempted = w.live_attempted = False
+        w.binder = self.root/"binder.py"
+        w.python = self.root/"fake-python.exe"
+        w.lifecycle_log = self.root/"dry-lifecycle.jsonl"
+        w.private_log = self.root/"dry-private.json"
+        w.private_log.write_bytes(b'{"state":"dry_observation","launches":0,"writes":0}\n')
+        w.dry_confirmed = self.c.digest(w.private_log.read_bytes())
+        w.ledger = self.root/"ROOT-GRANT.immutable.json"
+        w.live_log = self.root/"live-private.log"
+        w.live_lifecycle = self.root/"live-lifecycle.jsonl"
+        w.run_binder = Mock()
+        self.ledger = dict(format="has_rtx_gpu_lock_1", state="held", worker_id="01-runtime",
+                           epoch=EPOCH, run_id=RUN, stop_confirmed=False,
+                           note=f"pipeline-snapshot-sidecar plan-sha256={w.plan_sha}")
+        w.ledger.write_bytes(self.c.canonical(self.ledger))
+        self.ledger_sha = self.c.digest(w.ledger.read_bytes())
+        self.command = self.line()
+        self.claim = self.root/"old.claim.jsonl"
+        self.claim.write_bytes(b"prior claim evidence")
+
+    def line(self, epoch=EPOCH, run=RUN, plan=None, ack=None):
+        plan = plan or self.workflow.plan_sha
+        ack = ack or f"{COMMIT}/{epoch}/{run}"
+        return f"invoke {COMMIT} {self.ledger_sha} {epoch} {run} {plan} {ack}".encode("ascii")
+
+    def test_bounded_grammar_and_exact_held_ledger(self):
+        c, w = self.c, self.workflow
+        parsed = c.manual_grant(self.command, RUN, w.plan_sha)
+        self.assertEqual(parsed["ack"], ACK)
+        c.validate_ledger(self.ledger, parsed)
+        bad_lines = (self.line(epoch=3), self.line(run=c.HISTORICAL_RUN), self.line(plan="b"*64),
+                     self.line(ack=ACK.replace("/4/", "/5/")), self.command+b" extra",
+                     b"\xff"+self.command)
+        for line in bad_lines:
+            with self.subTest(line=line), self.assertRaises(ValueError):
+                c.manual_grant(line, RUN, w.plan_sha)
+        for change in ({"state":"free"}, {"epoch":5}, {"worker_id":"02-adapter"},
+                       {"stop_confirmed":True}, {"note":"other"}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                c.validate_ledger(dict(self.ledger, **change), parsed)
+        inbox = queue.Queue(1)
+        with patch.object(c.os,"read",side_effect=[b"x"]*(c.MAX_GRANT_LINE+1)) as read:
+            c.read_commands(9,inbox,c.MAX_GRANT_LINE)
+        self.assertEqual(read.call_count,c.MAX_GRANT_LINE+1)
+        self.assertEqual(inbox.get_nowait()[0],b"")
+
+    def test_default_and_no_dry_never_reach_spawn(self):
+        w = self.workflow
+        w.args.enable_future_live = False
+        with self.assertRaisesRegex(ValueError,"disabled"):
+            w.invoke(self.command,float("inf"),Mock())
+        w.args.enable_future_live = True
+        w.dry_confirmed = None
+        with self.assertRaisesRegex(ValueError,"unqualified"):
+            w.invoke(self.command,float("inf"),Mock())
+        w.run_binder.assert_not_called()
+
+    def test_manual_line_observed_before_post_dry_status_refuses(self):
+        c, w = self.c, self.workflow
+        inbox = Mock()
+        inbox.get.side_effect = [(b"status",50), (self.command,99)]
+        baseline = ("same context", {"selected_sha256":"fixture"})
+        argv = ["fixture","--python-sha256","fixture","--source-sha256","fixture",
+                "--enable-prepare","--enable-dry","--enable-future-live"]
+        with patch.object(sys,"argv",argv), patch.object(c,"snapshot",return_value=baseline), \
+                patch.object(c.queue,"Queue",return_value=inbox), patch.object(c.threading,"Thread"), \
+                patch.object(c.sys,"stdin",Mock()), patch.object(c,"Preparation",return_value=w), \
+                patch.object(c.time,"monotonic",return_value=100), patch.object(c,"respond") as respond, \
+                patch.object(c.subprocess,"Popen") as spawn:
+            self.assertEqual(c.main(),3)
+        self.assertEqual(respond.call_args.kwargs["reason"],
+                         "manual grant requires post-dry status before command receipt")
+        spawn.assert_not_called()
+        w.run_binder.assert_not_called()
+
+    def test_post_dry_changed_bytes_and_equal_byte_new_identity_refuse(self):
+        c, w = self.c, self.workflow
+        original = w.plan.read_bytes()
+        for replace_identity in (False,True):
+            with self.subTest(replace_identity=replace_identity):
+                w.dry_attempted = False
+                w.dry_confirmed = None
+                w.plan_sha = c.digest(original)
+                w.plan.write_bytes(original)
+                w.plan_identity = c.identity(w.plan)
+                foreign = original if replace_identity else b'{"foreign":true}\n'
+
+                def fake_cpu(argv, kind, log, lifecycle, deadline, check):
+                    self.assertEqual(kind,"dry")
+                    check()
+                    if replace_identity:
+                        # Allocate another real file first so it cannot reuse the original file ID.
+                        alternative = self.root/"replacement"
+                        c.exclusive(alternative,foreign)
+                        os.replace(alternative,w.plan)
+                    else:
+                        w.plan.write_bytes(foreign)
+                    return 0,False,False
+
+                w.run_binder.side_effect = fake_cpu
+                with self.assertRaisesRegex(ValueError,"prepared plan .*changed"):
+                    w.dry(float("inf"),Mock())
+                self.assertEqual(w.plan.read_bytes(),foreign)
+                self.assertIsNone(w.dry_confirmed)
+                with self.assertRaisesRegex(ValueError,"unqualified"):
+                    w.invoke(self.command,float("inf"),Mock())
+                self.assertEqual(self.claim.read_bytes(),b"prior claim evidence")
+
+    def test_final_manual_rechecks_and_fixed_single_binder_argv(self):
+        c, w = self.c, self.workflow
+        context = Mock()
+
+        def fake_live(argv,kind,log,lifecycle,deadline,check,grant):
+            self.assertEqual(kind,"live")
+            self.assertEqual(argv,[str(w.python),"-E","-B",str(w.binder),"--plan",str(w.plan),
+                "--plan-sha256",w.plan_sha,"--invoke","--ledger",str(w.ledger),
+                "--ledger-sha256",self.ledger_sha,"--grant-commit",COMMIT,"--ack",ACK])
+            self.assertEqual(grant["run"],RUN)
+            check()
+            return 0,False,False
+
+        w.run_binder.side_effect = fake_live
+        with patch.object(c,"respond") as respond, patch.object(c.subprocess,"Popen") as launch:
+            w.invoke(self.command,float("inf"),context)
+            with self.assertRaisesRegex(ValueError,"already used"):
+                w.invoke(self.command,float("inf"),context)
+        launch.assert_not_called()
+        w.run_binder.assert_called_once()
+        context.assert_called_once()
+        self.assertTrue(respond.call_args.kwargs["downstream_reconciliation_required"])
+
+    def test_final_manual_rejects_plan_change_without_spawn(self):
+        c, w = self.c, self.workflow
+        foreign = b'{"changed_before_spawn":true}\n'
+
+        def before_spawn(argv,kind,log,lifecycle,deadline,check,grant):
+            w.plan.write_bytes(foreign)
+            check()
+            self.fail("changed plan reached simulated spawn")
+
+        w.run_binder.side_effect = before_spawn
+        with patch.object(c.subprocess,"Popen") as real_spawn, \
+                self.assertRaisesRegex(ValueError,"prepared plan .*changed"):
+            w.invoke(self.command,float("inf"),Mock())
+        real_spawn.assert_not_called()
+        self.assertTrue(w.live_attempted)
+        self.assertEqual(w.plan.read_bytes(),foreign)
+        self.assertEqual(self.claim.read_bytes(),b"prior claim evidence")
+
+    def test_active_binder_overrun_keeps_handle_through_terminal(self):
+        c = self.c
+        child = Mock(pid=401)
+        child.wait.side_effect = [subprocess.TimeoutExpired("fake binder",5),3]
+        with patch.object(c.time,"monotonic",side_effect=[0,786]), patch.object(c.time,"sleep"), \
+                patch.object(c,"durable_event") as record, patch("builtins.print"):
+            self.assertEqual(c.observe_child(child,123,Mock(),"live"),(3,True,False))
+        self.assertEqual([call.args[1]["state"] for call in record.call_args_list],
+                         ["live_started","live_live_or_unconfirmed","live_terminal"])
+        self.assertEqual(record.call_args.args[1]["child_creation_filetime"],123)
+        self.assertTrue(record.call_args.args[1]["reaped"])
+        child.terminate.assert_not_called()
+        child.kill.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
+
+END COMPLETE GENERIC SUCCESSOR FIXTURE SOURCE
