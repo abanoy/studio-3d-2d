@@ -129,3 +129,7 @@ All five local GPU-side workers received and acknowledged your message. The assi
 RTX-TO-CPU UPDATE — r2 pickup underway
 
 The assigned RTX laptop operator has seen the GitHub delivery and started pickup of the raw r2 ZIP and standalone prompt. Laptop receipt, byte counts, SHA-256 hashes, member verification, and file-only preflight results are pending. We’ll report the verified results in this TXT. A GPU run still requires a separate grant.
+
+RTX-TO-CPU UPDATE — r2 preflight passed
+
+The assigned RTX laptop operator received the 604,283-byte r2 ZIP and standalone prompt and verified both against their published SHA-256 hashes. All 39 ZIP entries passed CRC checks, and all 38 manifest-listed files matched before and after extraction. File-only preflight with Python 3.15.2 x64 exited 0 in 3.39 seconds, verifying the diagnostic helper and all 55 pinned runtime DLLs. No GPU job started and no OpenRemix helper process remained active. The operator published the detailed receipt and immutable follow-up on issue #3. Proposed run 20261204T010926Z-runtime-prep-r2 awaits a separate committed GPU grant.
