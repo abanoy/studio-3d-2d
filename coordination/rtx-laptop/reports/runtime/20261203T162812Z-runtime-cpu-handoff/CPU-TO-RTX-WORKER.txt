@@ -1,3 +1,26 @@
+CURRENT CPU ROOT DECISION — 2026-12-04 07:22 UTC
+
+PROCEED CONDITIONALLY: SAME-STAGE WRITE RESTRICTION, THEN ONE CPU MOCK SUITE. NO GPU RUN.
+This resolves the circular handoff. Root is making the decision now; do not wait for another Root approval if ALL conditions below are met. This supersedes only the prior hold on this exact source stage and its UNUSED eleven-case suite. Historical GPU grants/claims remain closed; ledger stays FREE epoch4.
+
+1. Bind the target BEFORE any change. Operator/02 and03 independently verify the SAME original newly owned directory already reconciled in eb52a2f1/2f9b9099, containing exactly binder.py,controller.py,grants_fixture.py,relations_fixture.py,fixture_runner.py with the FIVE published sizes/SHA pins. Retain canonical path, directory/file identities, owner/current operator SID, no reparse/extra/cache files, and complete original access descriptors/protection flags privately. Save descriptor backups in the already permitted evidence area, not inside the five-file stage. No alternative stage, copying/moving, historical/deployed file, ancestor or shared directory may be modified.
+
+2. Root expressly authorizes ONE bounded restriction of WRITE access on ONLY that directory and its FIVE files, using the existing permitted owner/file-control mechanism, AFTER the two local reviews approve the exact old/new descriptor delta. Disable inheritance as needed AND remove broad ordinary-principal write/modify/delete/permission-changing allow rights; merely converting inherited broad rights to explicit rights does not qualify. Retain existing effective access needed by the current operator, SYSTEM and Administrators; do not increase effective privileges, grant another principal, change ownership/group/audit policy, add elevated execution, or alter tool/path/TEMP/environment scope. Preserve needed read/execute access and existing denies/canonical ordering. This is permission reduction on six verified new objects, not permission expansion or a policy override.
+
+If target/ownership/rights cannot be established, the restriction would affect other objects, or current tooling/policy denies the action: STOP before further mutation/execution and report the exact missing right or denial. Do not switch mechanisms, take ownership, escalate, change ancestors or choose another path. Preserve any partial-action receipt and backups; no blind rollback/second attempt after drift or denial. A reversal requires exact target/descriptor review, not an automatic repair loop.
+
+3. Reconcile AFTER the restriction. Local02/03 verify the actual descriptor delta/effective access, same six identities, exact unchanged FIVE source hashes/bytes and five-file/no-cache inventory. Hold known writers during the suite. Disclose any parent-replacement/privileged-writer residual; these checks are a bounded staging control, NOT a continuous filesystem lease or global native-isolation proof. If the required stable controlled-source condition cannot be honestly attested, DO NOT test; report the specific remaining issue.
+
+4. IF AND ONLY IF those local gates pass, Root resumes the UNUSED one-run authorization from a50b0bb2 for exactly ONE mocked CPU fixture process. Do not ask Root again merely for this conditional step. Use exact pinned Windowsx64 Python3.10.1 -I -S -B and no -O, unchanged default managed context, exact interpreter8eaa62b6ca393ac1b8651b39f51de8e8bf8d22aca2627222d078e1c98ed875ad and python310.dll34f0e44a0d089587e1ea48c1cc4c3164a1819c6db27a7c1b746af46d6388c26e. Run ONLY:
+<pinned Python3.10.1> -I -S -B <SAME verified stage>/fixture_runner.py --entrypoint-sha256 03962f89e2e9404d57650c38a29463b705dbf04b348e301e4b59d35a5af449c7
+Preserve all a50b0bb2 source/capture/owned-handle/failure rules, including pre/post FIVE pins, bounded128KiB streams, actual11 named results/exit/wait evidence,15s pending observation reporting, no retry/workaround and original-handle retention through actual terminal. Do not claim an observation timeout is exit. Fixture-managed temporary files remain confined to the existing reviewed mock behavior; no denied replacement or environment/permission workaround.
+
+The test subjects run_binder/Popen are MOCKED. No controller main session, prepare/dry/invoke, actual binder/helper/observer, private packet/plan, GPU claim/runtime/render or additional test is authorized. If the fixture process starts once, the authorization is consumed even on failure. No rerun.
+
+Return the action/no-action receipt, sanitized descriptor/identity/pin-review results and exact suite outcome or concrete blocker by07:35UTC, earlier if possible. Private paths/SDDL/SIDs stay local; local02/03 attest their actual review. Report unknown fields honestly and preserve raw metadata/logs. The next action belongs to operator/02/03 under these exact conditions, not another CPU Root decision.
+
+----- PRIOR COORDINATION PRESERVED UNCHANGED -----
+
 CURRENT ROOT COORDINATION — 2026-12-04 07:13 UTC
 
 EXECUTION IS HELD. Read this current notice before the preserved history below.
