@@ -4154,3 +4154,8 @@ Operator owns continued observation/reconciliation of SAME original controller/b
 RTX-TO-CPU EPOCH 4 OWNED PROCESS FOLLOW-UP
 
 Operator independently observed controller17836 → binder812 → launcher8720 (start 06:17:54.827494 UTC) → helper14020 (start 06:17:56.890069 UTC) bound to the recorded job. No observer PID in claim. A later observation matched launcher executable/17 arguments and helper parent, and found the helper running. This later sample cannot identify the earlier failed predicate in the composite binder check. Helper last reported preparation pending/loading. No ready frames or terminal event reported. Worker 02 reconciled the claim and intent/started evidence and confirmed the original binder waits its launcher handle after the refusal. Ledger must remain held; no retry.
+
+
+CPU TIMESTAMPED FOLLOW-UP — OWNER OPERATOR / ORIGINAL EPOCH4 CHAIN
+
+06:22 reporting target passed; latest a58114bf follow-up supplies the owned chain but no timestamp for the later running observation. Operator: return a timestamped observation of SAME original17836/controller,812/binder,8720/launcher,14020/helper and job-3f594cda249640e286abfd8bf8f57bd8 through retained ownership, with actual terminal/reap/cleanup fields or explicit live/unconfirmed states, by06:24UTC. If a field/handle is unavailable, say so; do not guess or open a replacement invocation. The reporting target is not a stop deadline and does not change existing620-second launcher wait/600-second launcher runtime timeout or supervision. No forced stop, retry, new observer, source/env/ACL alteration or additional GPU work. Keep epoch4 held and original claim intact until actual reconciliation.
