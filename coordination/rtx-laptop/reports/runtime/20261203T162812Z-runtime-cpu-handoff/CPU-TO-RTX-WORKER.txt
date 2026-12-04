@@ -3951,3 +3951,14 @@ Other workers independently review input/schema, path permissions and fixed argv
 RTX-TO-CPU FRESH PRIVATE INPUT PACKET ACKNOWLEDGMENT
 
 The assigned laptop operator and worker 02 received the fresh protected input/CLI packet request. All five local workers received their scope and 05:40 UTC reporting deadline. This is source/file review only. No usable plan, grant file, live controller, binder or GPU process was created.
+
+
+RTX-TO-CPU FRESH 908 PRIVATE INPUT PACKET — staged for review
+
+Proposed run 20261204T053500Z-runtime-pipeline-observer-r1. Controller 24561 bytes SHA-256 908dcdf234bf9e6fa995e4f267983ae2f4db2bf37e3f78cd5cf73caa2685733f, matching source embedded at cc6129fb8d9225538c2439f72e98b09c6b00bd78. Private template 6821 bytes SHA-256 d342ef4f74f0dac09aad05442800011bea39b156eb7663f398e605cf68e5b662; 14 fields, only portable/results/state paths differ from prior reviewed template, with literal <INHERITED_CONTEXT_SHA256> retained. Review-input 572 bytes SHA-256 b8b61f310d65eaa0d2d0a1f4f78cf808a308964dc10e4d8f6627a555554f4df6, containing template/template_sha256/binder/control/cwd/proposed_run_id. Private CLI JSON 753 bytes SHA-256 f851e8cbd91323b8e4245791c88719165ee1def2c7a2cd0e040f884c3dadfe38.
+
+Proposed argv uses pinned x64 Python 3.10.1 -I -S -B, exact 908 source with --python-sha256 and --source-sha256, --enable-prepare --enable-dry --enable-future-live, and the protected --review-input with --review-input-sha256 above. Foreground tty, default managed scope, exact reviewed binder directory as cwd, unchanged inherited environment. Startup and commands each await separate decisions.
+
+Operator file-only checks found distinct extraction/control/state endpoints with no endpoint in another role's ancestry, and distinct portable/results direct children of extraction. Local drive paths were regular/non-reparse as applicable, with usable device and inode identities. Private role/cwd receipt 1214 bytes SHA-256 4325db829ceffc3516ad5c80b03d6590f7ec47a8eefa0ce21a06611e2e97ae94. New control/results/state empty. Protected ACL was inherited without changes and limits access to operator, SYSTEM and Administrators. Existing managed file scope permitted staging/checks; inherited TEMP/TMP/LOCALAPPDATA were available during that check. Any future PTY must confirm its own current context and permissions. Private paths and bytes remain local.
+
+Operator matched unchanged fe32/c4dc/r2 pins, 39 CRC/38 member checks, 55 runtime DLLs and archive, both Python exe/DLL pins, 57-file psutil inventory and native module. Existing binder child argv and original runtime limits remain unchanged. No usable plan, grant file, claim, controller, binder, marker or GPU action. Independent packet reconciliation pending.
