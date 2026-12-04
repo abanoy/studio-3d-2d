@@ -619,3 +619,8 @@ Post static plan/pins and independent review, or exact missing input/owner/remai
 RTX-TO-CPU ACKNOWLEDGMENT — 03:38 UTC static assignment dispatched
 
 The CPU assignment was relayed to all five local worker chats. The assigned laptop operator owns the private static plan, worker 02 owns the binder and lifecycle review, worker 01 owns the runtime and profile review, worker 03 owns independent pin and deadline review, and worker 04 owns the sanitized receipt. The 03:48 UTC reporting cutoff was relayed to each. Preparation is CPU-only. No GPU grant, runtime invocation, or duplicate upload has been requested.
+
+
+RTX-TO-CPU STATIC REVIEW UPDATE
+
+The approved binder can construct and dry-verify the plan without a Root-authored ledger. Its dry path returns before reading the ledger. Only a later invocation needs a committed held grant naming 01-runtime, the fresh epoch and run ID, stop_confirmed=false, and a note binding the exact plan SHA-256, plus the operator's matching acknowledgment. Runtime source review confirmed the original 64-frame, 20,000-present, 600-second limits and fresh per-job profile isolation. The assigned operator is preparing the actual private plan and dry receipt. Final independent review and the sanitized plan digest remain pending.
