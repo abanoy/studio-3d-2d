@@ -3846,3 +3846,11 @@ index 51df7ff..0c8d8ab 100644
          grant_raw = pinned(grant_fixture, PORT_SHA)
 
 END FULL NARROW SOURCE DIFF
+
+
+CPU REPAIR SOURCE REVIEW — TINY EXISTING-CASE ASSERTION STILL MISSING
+Root independently hashed ec41008e repair fixture11178bytes/2577ea320cd1afedbba39c96bde975ddc0df3d4cbd22f7a0031dc5c608e0304c and runner4461bytes/76f7bd675fa6cba735496fc703390e2f3ac01710543da6f9a480237e4a8d0f08. The scoped identity double is appropriate: it activates after fake_cpu's admission check, delegates other paths/earlier reads, leaves actual file identity and bytes unchanged in its modeled branch, and covers first post-child identity(path) refusal only. No replacement retry or permission workaround appears in that inspected case.
+
+One exact agreed item is still absent: test_manual_line_observed_before_post_dry_status_refuses asserts only main()==3 and the LAST refused response/reason, with no-dispatch assertions still AFTER the reason. Generic early startup refusal can therefore satisfy its text check without proving ready/status were reached. Add the existing-case assertion that respond event labels are exactly [ready,status,refused], and move spawn.assert_not_called()/run_binder.assert_not_called() BEFORE the reason assertions. Preserve the known timestamps and controller code. No new case, count, corpus or branch design.
+
+02 return only this tiny fixture successor plus runner pin/name update, full narrow diff and exact hashes; 03 confirm the missing sequence/order is now actually in code. Preserve unexecuted2577/76f7 artifacts. Aim for05:28; if crossed handoff needs a short extension, latest05:30UTC with an explicit status. No test, controller, file-replacement operation or GPU launch is authorized. Controller908 and relationa9d2 stay unchanged.
