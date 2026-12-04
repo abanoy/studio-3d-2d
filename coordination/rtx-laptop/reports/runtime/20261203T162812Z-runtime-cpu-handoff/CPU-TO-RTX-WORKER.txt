@@ -4199,3 +4199,1428 @@ Verified the current ledger is free at epoch 4 with stop_confirmed=true. The 060
 RTX-TO-CPU EPOCH 4 EVIDENCE INDEX
 
 Worker 03 independently matched all four retained artifact sizes and hashes and confirmed the claim, launcher exit 3, binder exit 3 and reap, and absence of an observer-spawn event. Controller terminal and PID absence remain operator attestations. Worker 04 verified that the published artifact pins are in terminal receipt 41c201698ba64989ed16c88457c6ebed2b384e25 and the first independent reconciliation is in 6398d0ccd86fc1123312ba05c486b939d2dc0ea7. These commits identify the TXT records; no separate published raw-file pointers were found. This indexing does not alter the closed epoch or supply a new execution request.
+
+
+CPU SOURCE-ONLY SUCCESSOR HANDOFF — NO EXECUTION / NO GPU AUTHORITY
+
+Epoch4 is closed/free; its failed claim and all historical files remain preserved. The following FIVE complete ASCII/LF source blocks are independently pinned by Root. Extract exactly the bytes after each BEGIN line's LF up to (excluding) its END marker, retaining the source's terminal LF. Do not include marker lines or transform line endings. These are NEW isolated successor files, never replacements for historical deployed files.
+
+{
+  "format": "binder_predicate_successor_source_handoff_1",
+  "files": [
+    {
+      "name": "binder.py",
+      "bytes": 20236,
+      "sha256": "4284476352e796f00fce17b4046e3cf201a1d52c075310dba3680974c00e5856"
+    },
+    {
+      "name": "controller.py",
+      "bytes": 24561,
+      "sha256": "be5e2cc4c0df75adf21b0a43adc778fe3731c5a6bcf149e6e60657f5ff4e281c"
+    },
+    {
+      "name": "grants_fixture.py",
+      "bytes": 11278,
+      "sha256": "97d7c88bd8940e092bf6dba819454c6b53273f854cb5a753fc1280d9be206499"
+    },
+    {
+      "name": "relations_fixture.py",
+      "bytes": 4352,
+      "sha256": "d2e59a095255eb894fb2afe49dfe339edb9617eef38f5131e88c66a4077e721d"
+    },
+    {
+      "name": "fixture_runner.py",
+      "bytes": 4381,
+      "sha256": "03962f89e2e9404d57650c38a29463b705dbf04b348e301e4b59d35a5af449c7"
+    }
+  ],
+  "status": "source-only; no delivered-file execution authorized"
+}
+
+Binder428447 changes only the first composite identity mismatch into same-order P1..P8 refusal labels and the existing refusal receipt's optional allowlisted predicate_id. Generic reason/class, getter exceptions, grant/ownership/observer/supervision and exact dry receipt remain unchanged. No private paths/argv/environment/PID values are added to that field. One approved CPU-host mocked source-closure run passed12 scenarios: all-pass observe trace,8 first mismatches, getter exception, unrelated refusal and reporting loss. Actual supervisor plus ONE fixture child36936 exited0/wait completed; no timeout/termination/report loss; stderr empty. Nested fixture real_child_launches=0 describes calls INSIDE the mocks, not the actual supervisor child. Output hashes: lifecycle2078/a4a8705ef34d9b81e5c14cab4ef89d2b9ef7ad7900ff696adcf4aa2a96b7b364, stdout1200/93beb95d48f3bff5bfcf61f583884c1782ad2f402eb9088e171d96647848b0e1, summary2937/82ed296d3cc9a44dd9a4b04deb3f1c37a21ecdcbf8bc31a73f1f29ecf4b5796c. Root rehashed all4 artifacts including empty stderr. This is mocked Python3.13.1 executable-pin evidence, NOT live binding, historicalcause, Python3.10 controller qualification or GPU readiness.
+
+Companion controllerbe5e2cc4 changes ONLY BINDER_SHA from271cc7c4 to42844763. The two controller fixtures and exacteleven-case runner change ONLY required source/hash/sibling filename pins. Root independently reconstructed all4 bytes from exact908/finalR3 baselines and matched actual files; Main independently reviewed those hunks/case list. The new eleven-case suite HAS NOT RUN. Its old pass remains historical. r2/c4dc/helper/runtime/interpreter/psutil binaries and limits remain unchanged.
+
+Operator/02: stage these exact5 files in ONE new source-only directory under the already permitted workspace, leaving the absolute private path local. Preserve old files and claims, do not overwrite deployed sources. Verify exact ASCII/LF byte counts and SHA pins, clear declared file set and absence of stray cache in that NEW stage. 03 independently reconcile all5 source bytes/pins, source-delta scope, fixed11-case list/runner Python3.10.1 -I-S-B requirements and currently permitted staging policy. If an operation is denied, stop and report it without alternate paths/ACL/TEMP/toolscope changes. Read/hash/source review only: DO NOT run/import any delivered file, test/controller/runner, create a private packet/plan, launch binder/helper/observer, or do GPU work. A separate CPU-only eleven-case decision must follow the exact staged-source review. Report staging/source reconciliation or exact blocker by06:58UTC. No new current context, live grant or automatic next step follows.
+
+BEGIN CPU SOURCE FILE: binder.py
+"""Future-grant binder for the unchanged OpenRemix r2 launcher and observer."""
+import argparse
+import ctypes
+from ctypes import wintypes
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import struct
+import subprocess
+import sys
+import time
+
+import psutil
+
+SIDECAR_FILENAME = "sidecar_marker_deadline.py"
+SIDECAR = "80036ec691640f6f830ce4fb1714a6498ccbc577e72742f4873b8ae067c77a9e"
+ARCHIVE = "8f806f293809691f77f04629e743912a756ba4073fe4faffe19bfcb98e312f29"
+PINS = {
+    "has-openremix.exe": "d77bdf7e220e763136cfe192223a9789bf66c0ff16c5643d0c2c7b2b08b748ec",
+    "launch.py": "99e7ef222acde4e4e022ddcd4837e8d89e75471d640170227eb784ea89954dfc",
+    "runtime-pin.json": "21bb24909131fdde78d7d90f57397b0227d2ec5a8cddf0fce78f04601bb653b4",
+    "fixtures/neutral-room.hasrtx": "3d326cba8c0b8c0a32d7bc5bd8465be150512eee71e7ff3de1ebd4f7f0524ba4",
+}
+AUTH = "pipeline-snapshot-sidecar"
+OPT_IN = "I_ACCEPT_UNTESTED_GPU_EXECUTION"
+HASH = re.compile(r"[0-9a-f]{64}")
+RELEVANT = ("REMIX_", "RTX_", "VK_", "VKD3D_", "DXVK_", "PYTHON", "NGX_", "SDL_")
+EXACT_ENV = {"PATH", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "LOCALAPPDATA", "APPDATA", "USERPROFILE"}
+
+
+class Refused(ValueError):
+    pass
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def digest(path):
+    h = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024*1024), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def checked(value):
+    path = Path(value)
+    if not re.fullmatch(r"[A-Za-z]:", path.drive) or not path.is_absolute() or ".." in path.parts:
+        raise Refused("expected absolute local path")
+    if any(":" in part for part in path.parts[1:]):
+        raise Refused("alternate data stream refused")
+    for part in (*reversed(path.parents), path):
+        if part.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+            raise Refused("reparse path refused")
+    return path
+
+
+def stamp(path):
+    info = checked(path).stat()
+    if not info.st_ino:
+        raise Refused("path identity unavailable")
+    return info.st_dev, info.st_ino
+
+
+def pinned(path, expected):
+    if not isinstance(expected, str) or not HASH.fullmatch(expected) or digest(path) != expected:
+        raise Refused("file pin mismatch")
+
+
+def read_json(path, pin):
+    with checked(path).open("rb") as stream:
+        data = stream.read(128*1024+1)
+    if len(data) > 128*1024 or sha(data) != pin:
+        raise Refused("JSON pin mismatch or input too large")
+    return json.loads(data)
+
+
+def canonical(obj):
+    return json.dumps(obj, sort_keys=True, separators=(",", ":")).encode("utf-8")
+
+
+def environment_hash(environment, config_dir=None):
+    selected = {k.upper(): v for k, v in environment.items()
+                if k.upper() in EXACT_ENV or k.upper().startswith(RELEVANT)}
+    if config_dir is not None:
+        selected["REMIX_CONFIG_DIR"] = str(config_dir)
+    return sha(canonical(selected))
+
+
+def same(a, b):
+    return os.path.normcase(str(a)) == os.path.normcase(str(b))
+
+
+def argv_matches(actual, expected):
+    return len(actual) == len(expected) and all(
+        same(a, e) if isinstance(e, Path) else a == e for a, e in zip(actual, expected))
+
+
+def code_files(root):
+    return {p.relative_to(root).as_posix(): digest(checked(p)) for p in root.rglob("*")
+            if p.suffix.lower() in (".py", ".pyd", ".dll", ".pyc")}
+
+
+class Plan:
+    def __init__(self, data):
+        fields = set("portable runtime results state sidecar launcher_python launcher_sha256 "
+                     "observer_python observer_sha256 observer_dll_sha256 psutil_root psutil_files "
+                     "binder_sha256 environment_sha256".split())
+        if set(data) != fields:
+            raise Refused("unexpected static plan fields")
+        for name in ("portable", "runtime", "results", "state", "sidecar", "launcher_python",
+                     "observer_python", "psutil_root"):
+            setattr(self, name, checked(data[name]))
+        if not same(self.portable.parent/"results", self.results):
+            raise Refused("unexpected results root")
+        if (self.state == self.portable.parent or self.state in self.portable.parent.parents
+                or self.portable.parent in self.state.parents):
+            raise Refused("state root must be outside the extraction")
+        self.data = data
+        self.environment = dict(os.environ)
+        if environment_hash(self.environment) != data["environment_sha256"]:
+            raise Refused("relevant environment differs from reviewed digest")
+        if (os.name != "nt" or struct.calcsize("P") != 8 or sys.version_info[:3] != (3,10,1)
+                or psutil.__version__ != "5.9.5" or not same(sys.executable, self.observer_python)
+                or not same(checked(Path(psutil.__file__).parent), self.psutil_root)
+                or same(self.observer_python, self.launcher_python)):
+            raise Refused("observer environment mismatch")
+        pinned(self.observer_python, data["observer_sha256"])
+        pinned(checked(self.observer_python.parent/"python310.dll"), data["observer_dll_sha256"])
+        if code_files(self.psutil_root) != data["psutil_files"]:
+            raise Refused("psutil package inventory mismatch")
+        pinned(self.launcher_python, data["launcher_sha256"])
+        pinned(checked(Path(__file__).absolute()), data["binder_sha256"])
+        if self.sidecar.name != SIDECAR_FILENAME:
+            raise Refused("deadline observer filename mismatch")
+        pinned(self.sidecar, SIDECAR)
+        for name, pin in PINS.items():
+            pinned(checked(self.portable/name), pin)
+        manifest = read_json(self.portable/"runtime-pin.json", PINS["runtime-pin.json"])
+        if manifest["archive_sha256"] != ARCHIVE or len(manifest["runtime_dlls"]) != 55:
+            raise Refused("runtime pin inventory mismatch")
+        for name, pin in manifest["runtime_dlls"].items():
+            pinned(checked(self.runtime/name), pin)
+        self.path_stamps = tuple(stamp(p) for p in (self.portable, self.runtime, self.results, self.state))
+
+    def launcher(self):
+        return [self.launcher_python, self.portable/"launch.py", "--runtime-root", self.runtime,
+                "--helper", self.portable/"has-openremix.exe", "--manifest",
+                self.portable/"runtime-pin.json", "--scene", self.portable/"fixtures/neutral-room.hasrtx",
+                "--output-root", self.results, "--frames", "64", "--timeout", "600", "--run"]
+
+    def fresh(self):
+        if tuple(stamp(p) for p in (self.portable, self.runtime, self.results, self.state)) != self.path_stamps:
+            raise Refused("static plan path replaced")
+        if any(self.results.iterdir()):
+            raise Refused("results root is not fresh")
+
+
+def authorization(ledger, commit, plan_pin, acknowledgment):
+    if (not re.fullmatch(r"[0-9a-f]{40}", commit or "")
+            or ledger.get("format") != "has_rtx_gpu_lock_1"
+            or ledger.get("state") != "held" or ledger.get("worker_id") != "01-runtime"
+            or type(ledger.get("epoch")) is not int or ledger["epoch"] <= 2
+            or ledger.get("stop_confirmed") is not False
+            or not re.fullmatch(r"\d{8}T\d{6}Z-runtime-[a-z0-9-]+", ledger.get("run_id") or "")
+            or ledger.get("note") != f"{AUTH} plan-sha256={plan_pin}"):
+        raise Refused("explicit successor grant for exact plan required")
+    token = f"{commit}/{ledger['epoch']}/{ledger['run_id']}"
+    if acknowledgment != token:
+        raise Refused("operator grant reread and acknowledgment required")
+    return dict(grant_commit=commit, epoch=ledger["epoch"], run_id=ledger["run_id"],
+                worker_id="01-runtime", authorization=AUTH)
+
+
+def append(stream, phase, **fields):
+    stream.write(canonical(dict(phase=phase, utc_unix=time.time(), **fields))+b"\n")
+    stream.flush()
+    os.fsync(stream.fileno())
+
+
+def observe(plan, grant, parent, parent_started, child, child_started, job):
+    profile = checked(job/"profile")
+    if not same(job.parent, plan.results):
+        refusal = Refused("launcher or helper identity differs")
+        refusal.predicate_id = "P1"
+        raise refusal
+    if not re.fullmatch(r"job-[a-f0-9]{32}", job.name):
+        refusal = Refused("launcher or helper identity differs")
+        refusal.predicate_id = "P2"
+        raise refusal
+    if child.ppid() != parent.pid:
+        refusal = Refused("launcher or helper identity differs")
+        refusal.predicate_id = "P3"
+        raise refusal
+    if child.create_time() != child_started:
+        refusal = Refused("launcher or helper identity differs")
+        refusal.predicate_id = "P4"
+        raise refusal
+    if parent.create_time() != parent_started:
+        refusal = Refused("launcher or helper identity differs")
+        refusal.predicate_id = "P5"
+        raise refusal
+    if not child.is_running():
+        refusal = Refused("launcher or helper identity differs")
+        refusal.predicate_id = "P6"
+        raise refusal
+    if not same(parent.exe(), plan.launcher_python):
+        refusal = Refused("launcher or helper identity differs")
+        refusal.predicate_id = "P7"
+        raise refusal
+    if not argv_matches(parent.cmdline(), plan.launcher()):
+        refusal = Refused("launcher or helper identity differs")
+        refusal.predicate_id = "P8"
+        raise refusal
+    helper = plan.portable/"has-openremix.exe"
+    expected = [helper, "--render", plan.portable/"fixtures/neutral-room.hasrtx", plan.runtime/"remix.dll",
+                job/"image.bmp", "64", job/"cancel", OPT_IN]
+    if (not same(child.exe(), helper) or not same(child.cwd(), job)
+            or not argv_matches(child.cmdline(), expected)
+            or environment_hash(child.environ()) != environment_hash(plan.environment, profile)):
+        raise Refused("helper command, path or relevant environment differs")
+    for name in ("pipelines.request", "pipelines.txt", "worker03-pipelines-30s.txt",
+                 "worker03-pipelines-110s.txt"):
+        if os.path.lexists(profile/name):
+            raise Refused("profile already contains pipeline request or output")
+    for name in ("cancel", "image.bmp", "image.bmp.json", "result.json", ".worker03-pipeline-claimed"):
+        if os.path.lexists(job/name):
+            raise Refused("job already has cancellation, result or observer claim")
+    return dict(grant, parent_pid=parent.pid, parent_started=parent_started,
+                child_pid=child.pid, child_started=child_started, portable=str(plan.portable),
+                runtime=str(plan.runtime), job=str(job), python_exe=str(plan.launcher_python),
+                python_sha256=plan.data["launcher_sha256"], sidecar_sha256=SIDECAR, psutil_version="5.9.5")
+
+
+def bind_child(plan, grant, handle):
+    # Conservative launch-relative cap also bounds discovery before any helper exists.
+    discovery_deadline = time.monotonic()+25
+    parent = psutil.Process(handle.pid)
+    parent_started = parent.create_time()
+    while time.monotonic() < discovery_deadline and handle.poll() is None:
+        candidates = []
+        for child in parent.children(recursive=False):
+            args = child.cmdline()
+            if len(args) >= 2 and args[1] == "--render":
+                candidates.append(child)
+        if len(candidates) > 1:
+            raise Refused("multiple direct render children")
+        if candidates:
+            child = candidates[0]
+            started = child.create_time()
+            job = checked(child.cwd())
+            if (job/"profile").is_dir() and (job/"helper.log").stat().st_size:
+                ids = stamp(job), stamp(job/"profile")
+                result = observe(plan, grant, parent, parent_started, child, started, job)
+                renders = [p for p in parent.children(recursive=False) if p.cmdline()[1:2] == ["--render"]]
+                if (len(renders) != 1 or renders[0].pid != child.pid
+                        or renders[0].create_time() != started
+                        or ids != (stamp(job), stamp(job/"profile")) or handle.poll() is not None):
+                    raise Refused("live binding changed during discovery")
+                if not 0 <= time.time()-started < 30:
+                    raise Refused("first slot missed or child clock invalid")
+                return result, started, ids
+        time.sleep(.05)
+    raise Refused("no unique bindable render child within discovery window")
+
+
+def exclusive(path, data):
+    with path.open("xb") as stream:
+        stream.write(data)
+        stream.flush()
+        os.fsync(stream.fileno())
+
+
+def observer_started_filetime(handle):
+    """Read creation identity from the owned Windows process handle, not a PID lookup."""
+    get_times = ctypes.WinDLL("kernel32", use_last_error=True).GetProcessTimes
+    get_times.argtypes = (wintypes.HANDLE,)+(ctypes.POINTER(wintypes.FILETIME),)*4
+    get_times.restype = wintypes.BOOL
+    creation, exit_time, kernel, user = (wintypes.FILETIME() for _ in range(4))
+    if not get_times(int(handle._handle), ctypes.byref(creation), ctypes.byref(exit_time),
+                     ctypes.byref(kernel), ctypes.byref(user)):
+        raise ctypes.WinError(ctypes.get_last_error())
+    return (creation.dwHighDateTime << 32) | creation.dwLowDateTime
+
+
+def supervise(plan, grant, plan_pin, ledger_pin, launch=subprocess.Popen, bind=bind_child):
+    key = f"{grant['grant_commit']}-{grant['epoch']}-{grant['run_id']}"
+    plan.fresh()
+    claim = plan.state/(key+".claim.jsonl")
+    # A partial receipt is still a consumed claim. No code path unlinks it.
+    with claim.open("xb") as receipt:
+        append(receipt, "claimed", **grant, plan_sha256=plan_pin, ledger_sha256=ledger_pin,
+               binder_sha256=plan.data["binder_sha256"], sidecar_sha256=SIDECAR,
+               launcher_sha256=plan.data["launcher_sha256"], observer_sha256=plan.data["observer_sha256"])
+        handle = observer = None
+        observer_attempted = observer_timed_out = False
+        creation_filetime = observer_exit = launcher_exit = None
+        interrupted = False
+        try:
+            plan.fresh()
+            append(receipt, "launcher_spawn_intent")
+            handle = launch(list(map(str, plan.launcher())), cwd=plan.portable.parent,
+                            env=plan.environment)
+            append(receipt, "launcher_started", launcher_pid=handle.pid)
+            binding, started, ids = bind(plan, grant, handle)
+            data = canonical(binding)
+            path = plan.state/(key+".binding.json")
+            exclusive(path, data)
+            append(receipt, "binding_written", binding_sha256=sha(data),
+                   launcher_started=binding["parent_started"], helper_pid=binding["child_pid"],
+                   helper_started=started)
+            job = Path(binding["job"])
+            if ids != (stamp(job), stamp(job/"profile")):
+                raise Refused("job or profile replaced before observer start")
+            if not 0 <= time.time()-started < 30 or handle.poll() is not None:
+                raise Refused("first slot missed or launcher already exited")
+            log_path = plan.state/(key+".observer.json")
+            argv = [str(plan.observer_python), "-B", str(plan.sidecar), str(path),
+                    "--write-markers", "--approved-binding-sha256", sha(data)]
+            with log_path.open("xb") as output:
+                append(receipt, "observer_spawn_intent")
+                observer_attempted = True
+                observer = launch(argv, cwd=plan.state, env=plan.environment, stdout=output,
+                                  stderr=subprocess.STDOUT)
+                append(receipt, "observer_handle_acquired", observer_pid=observer.pid)
+                creation_filetime = observer_started_filetime(observer)
+                append(receipt, "observer_started", observer_pid=observer.pid,
+                       creation_filetime=creation_filetime)
+                try:
+                    observer_exit = observer.wait(timeout=125)
+                except subprocess.TimeoutExpired:
+                    observer_timed_out = True
+                    append(receipt, "observer_wait_timeout", observer_pid=observer.pid,
+                           creation_filetime=creation_filetime)
+        except (OSError, Refused, ValueError, psutil.Error, subprocess.TimeoutExpired) as exc:
+            interrupted = True
+            fields = dict(reason=str(exc) if isinstance(exc, Refused) else type(exc).__name__)
+            if (isinstance(exc, Refused) and str(exc) == "launcher or helper identity differs"
+                    and getattr(exc, "predicate_id", None) in ("P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8")):
+                fields["predicate_id"] = exc.predicate_id
+            append(receipt, "refused_or_unconfirmed", **fields)
+        finally:
+            if handle is None:
+                append(receipt, "launcher_unbound", reconciliation_required=True)
+            else:
+                # Only the original launcher owns its child and cleanup. Keep the
+                # owned handle for terminal evidence without terminating it.
+                try:
+                    launcher_exit = handle.wait(timeout=620)
+                    append(receipt, "launcher_terminal", exit=launcher_exit, cleanup_confirmation_required=True)
+                except (OSError, subprocess.TimeoutExpired):
+                    append(receipt, "launcher_live_or_unconfirmed", reconciliation_required=True)
+            if observer is not None:
+                identity = dict(observer_pid=observer.pid, creation_filetime=creation_filetime)
+                try:
+                    if observer_exit is None and observer.poll() is not None:
+                        observer_exit = observer.wait(timeout=0)
+                except (OSError, subprocess.TimeoutExpired):
+                    observer_exit = None
+                if observer_exit is None:
+                    append(receipt, "observer_live_or_unconfirmed", **identity,
+                           reconciliation_required=True, handle_survives_binder_exit=False)
+                else:
+                    try:
+                        artifact = digest(log_path)
+                    except OSError:
+                        artifact = None
+                        interrupted = True
+                    append(receipt, "observer_terminal", **identity, exit=observer_exit, reaped=True,
+                           artifact_sha256=artifact)
+            elif observer_attempted:
+                append(receipt, "observer_unbound", reconciliation_required=True)
+        result = 0 if (not interrupted and not observer_timed_out
+                       and launcher_exit == 0 and observer_exit == 0) else 3
+        append(receipt, "binder_terminal", exit=result, launcher_exit=launcher_exit,
+               observer_exit=observer_exit, observer_timed_out=observer_timed_out)
+        return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--plan", type=Path, required=True)
+    parser.add_argument("--plan-sha256", required=True)
+    parser.add_argument("--invoke", action="store_true")
+    parser.add_argument("--ledger", type=Path)
+    parser.add_argument("--ledger-sha256")
+    parser.add_argument("--grant-commit")
+    parser.add_argument("--ack")
+    args = parser.parse_args()
+    try:
+        plan = Plan(read_json(args.plan.absolute(), args.plan_sha256))
+        plan.fresh()
+        if not args.invoke:
+            print('{"state":"dry_observation","launches":0,"writes":0}')
+            return 0
+        if args.ledger is None:
+            raise Refused("immutable ledger bytes required")
+        ledger = read_json(args.ledger.absolute(), args.ledger_sha256)
+        grant = authorization(ledger, args.grant_commit, args.plan_sha256, args.ack)
+        return supervise(plan, grant, args.plan_sha256, args.ledger_sha256)
+    except (OSError, Refused, ValueError, TypeError, KeyError, psutil.Error) as exc:
+        print(json.dumps(dict(state="refused", reason=str(exc) if isinstance(exc, Refused)
+                              else type(exc).__name__)))
+        return 3
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
+END CPU SOURCE FILE: binder.py
+
+BEGIN CPU SOURCE FILE: controller.py
+"""Retained Windows controller with an explicit, disabled-by-default grant gate."""
+import argparse
+import ctypes
+from ctypes import wintypes
+from itertools import combinations
+import hashlib
+import json
+import os
+from pathlib import Path
+import queue
+import re
+import stat
+import subprocess
+import sys
+import threading
+import time
+
+EXACT = {"PATH", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "LOCALAPPDATA", "APPDATA", "USERPROFILE"}
+PREFIX = ("REMIX_", "RTX_", "VK_", "VKD3D_", "DXVK_", "PYTHON", "NGX_", "SDL_")
+DESTINATIONS = ("TEMP", "TMP", "LOCALAPPDATA")
+IDLE_SECONDS = 600
+MAX_LINE = 16
+MAX_GRANT_LINE = 512
+BINDER_SHA = "4284476352e796f00fce17b4046e3cf201a1d52c075310dba3680974c00e5856"
+HISTORICAL_PLANS = {
+    "6325273c4eb2de639733b5aa3b6a796dd312aecf22cbf51e3c429ff38b1c8ab1",
+    "4494d5078e57e7db7f4565772416b655c821ba42db81d794c66cbe39611362ed",
+}
+RUN_ID = r"\d{8}T\d{6}Z-runtime-[a-z0-9-]{1,64}"
+HISTORICAL_RUN = "20261204T033813Z-runtime-pipeline-observer-r1"
+GRANT_LINE = re.compile(
+    rf"invoke ([a-f0-9]{{40}}) ([a-f0-9]{{64}}) ([1-9][0-9]{{0,9}}) ({RUN_ID}) "
+    rf"([a-f0-9]{{64}}) ([a-f0-9]{{40}}/[1-9][0-9]{{0,9}}/{RUN_ID})", re.ASCII
+)
+PLAN_FIELDS = set("portable runtime results state sidecar launcher_python launcher_sha256 "
+                  "observer_python observer_sha256 observer_dll_sha256 psutil_root psutil_files "
+                  "binder_sha256 environment_sha256".split())
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def canonical(data):
+    return json.dumps(data, sort_keys=True, separators=(",", ":")).encode("utf-8")
+
+
+def checked(raw):
+    path = Path(raw)
+    if (not path.is_absolute() or len(path.drive) != 2 or path.drive[1] != ":"
+            or ".." in path.parts or any(":" in part for part in path.parts[1:])):
+        raise ValueError("not a plain absolute local path")
+    for part in (*reversed(path.parents), path):
+        if part.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+            raise ValueError("reparse path")
+    return path
+
+
+def identity(path, directory=False):
+    info = path.stat()
+    if ((directory and not info.st_dev) or not info.st_ino
+            or not (stat.S_ISDIR(info.st_mode) if directory else stat.S_ISREG(info.st_mode))):
+        raise ValueError("unavailable identity or wrong path type")
+    return info.st_dev, info.st_ino
+
+
+def directory_chain(path):
+    path = checked(path)
+    chain = tuple(identity(item, directory=True) for item in (path, *path.parents))
+    if len(set(chain)) != len(chain):
+        raise ValueError("ambiguous directory ancestry")
+    return chain
+
+
+def qualified_roles(extraction, control, state, portable, results):
+    outer = tuple(directory_chain(p) for p in (extraction, control, state))
+    for a, b in combinations(outer, 2):
+        # Endpoint equality or containment is forbidden. Common ancestors
+        # above both endpoints, including a shared drive root, are expected.
+        if a[0] in b or b[0] in a:
+            raise ValueError("directory roles alias or contain one another")
+    children = tuple(directory_chain(p) for p in (portable, results))
+    if children[0][0] == children[1][0] or any(child[1:] != outer[0] for child in children):
+        raise ValueError("portable and results must be distinct extraction children")
+    return outer+children
+
+
+def creation_filetime(handle=None):
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    current = kernel.GetCurrentProcess
+    current.argtypes, current.restype = (), wintypes.HANDLE
+    times = kernel.GetProcessTimes
+    ptr = ctypes.POINTER(wintypes.FILETIME)
+    times.argtypes, times.restype = (wintypes.HANDLE, ptr, ptr, ptr, ptr), wintypes.BOOL
+    creation, ended, total_kernel, total_user = (wintypes.FILETIME() for _ in range(4))
+    if not times(current() if handle is None else handle, ctypes.byref(creation), ctypes.byref(ended),
+                 ctypes.byref(total_kernel), ctypes.byref(total_user)):
+        raise OSError("process creation identity unavailable")
+    return (creation.dwHighDateTime << 32) | creation.dwLowDateTime
+
+
+def snapshot(pins):
+    env = dict(os.environ)
+    selected = {k.upper(): v for k,v in env.items() if k.upper() in EXACT
+                or k.upper().startswith(PREFIX)}
+    paths = [checked(sys.executable), checked(Path(__file__).absolute()), checked(Path.cwd())]
+    hashes = tuple(digest(p.read_bytes()) for p in paths[:2])
+    if hashes != pins:
+        raise ValueError("source or interpreter pin mismatch")
+    destinations = [checked(env[name]) for name in DESTINATIONS]
+    private = {
+        "process": (os.getpid(), creation_filetime()),
+        "full_environment_sha256": digest(canonical(env)),
+        "flags": tuple(sys.flags),
+        "paths": [(digest(str(p).encode("utf-8")), identity(p, i >= 2))
+                  for i,p in enumerate(paths+destinations)],
+    }
+    receipt = {
+        "pid": private["process"][0], "creation_filetime": private["process"][1],
+        "python_sha256": hashes[0], "source_sha256": hashes[1],
+        "selected_sha256": digest(canonical(selected)),
+        "selected_value_sha256": {k: digest(v.encode("utf-8")) for k,v in selected.items()},
+        "cwd_and_managed_destinations_verified": True,
+    }
+    return private, receipt
+
+
+def read_commands(fd, inbox, limit=MAX_LINE):
+    """Raw descriptor reads avoid a blocked daemon holding Python's buffered I/O lock."""
+    try:
+        while True:
+            line = bytearray()
+            while len(line) <= limit:
+                char = os.read(fd, 1)
+                if not char:
+                    inbox.put((None, time.monotonic()))
+                    return
+                if char == b"\n":
+                    break
+                line.extend(char)
+            if len(line) > limit:
+                inbox.put((b"", time.monotonic()))
+                return
+            inbox.put((bytes(line).removesuffix(b"\r"), time.monotonic()))
+    except OSError:
+        inbox.put((None, time.monotonic()))
+
+
+def respond(state, **fields):
+    print(json.dumps(dict(state=state, **fields), sort_keys=True), flush=True)
+
+
+def pinned_json(path, expected):
+    with checked(path).open("rb") as stream:
+        data = stream.read(128*1024+1)
+    if len(data) > 128*1024 or digest(data) != expected:
+        raise ValueError("private review input pin or size mismatch")
+    value = json.loads(data)
+    if not isinstance(value, dict):
+        raise ValueError("private review input is not an object")
+    return value
+
+
+def exclusive(path, data):
+    with path.open("xb") as stream:
+        stream.write(data)
+        stream.flush()
+        os.fsync(stream.fileno())
+        info = os.fstat(stream.fileno())
+        if not info.st_ino or not stat.S_ISREG(info.st_mode):
+            raise ValueError("new plan file identity unavailable")
+        return info.st_dev, info.st_ino
+
+
+def durable_event(stream, event):
+    stream.write(canonical(event)+b"\n")
+    stream.flush()
+    os.fsync(stream.fileno())
+
+
+def manual_grant(command, proposed_run, plan_sha):
+    match = GRANT_LINE.fullmatch(command.decode("ascii"))
+    if match is None:
+        raise ValueError("invalid manual grant command")
+    commit, ledger_sha, epoch, run, supplied_plan, ack = match.groups()
+    if (int(epoch) <= 3 or run == HISTORICAL_RUN or run != proposed_run or supplied_plan != plan_sha
+            or supplied_plan in HISTORICAL_PLANS or ack != f"{commit}/{epoch}/{run}"):
+        raise ValueError("manual grant does not match this session plan and run")
+    return dict(commit=commit, ledger_sha=ledger_sha, epoch=int(epoch), run=run,
+                plan_sha=supplied_plan, ack=ack)
+
+
+def validate_ledger(ledger, grant):
+    if (ledger.get("format") != "has_rtx_gpu_lock_1"
+            or ledger.get("state") != "held" or ledger.get("worker_id") != "01-runtime"
+            or type(ledger.get("epoch")) is not int or ledger["epoch"] != grant["epoch"]
+            or ledger.get("run_id") != grant["run"] or ledger.get("stop_confirmed") is not False
+            or ledger.get("note") != f"pipeline-snapshot-sidecar plan-sha256={grant['plan_sha']}"):
+        raise ValueError("immutable ledger contents do not match manual grant")
+
+
+class Preparation:
+    def __init__(self, args, python_pin):
+        self.args = args
+        self.input = checked(args.review_input)
+        review = pinned_json(self.input, args.review_input_sha256)
+        fields = {"template", "template_sha256", "binder", "control", "cwd"}
+        if args.enable_future_live:
+            fields.add("proposed_run_id")
+        if set(review) != fields:
+            raise ValueError("unexpected private review input fields")
+        self.proposed_run = review.get("proposed_run_id")
+        if args.enable_future_live and (self.proposed_run == HISTORICAL_RUN
+                or not re.fullmatch(RUN_ID, self.proposed_run or "", re.ASCII)):
+            raise ValueError("missing or invalid reviewed proposed run")
+        self.template = checked(review["template"])
+        self.template_pin = review["template_sha256"]
+        self.binder = checked(review["binder"])
+        self.control = checked(review["control"])
+        self.cwd = checked(review["cwd"])
+        self.plan = self.control/"STATIC-PLAN.retained.json"
+        self.private_log = self.control/"binder-dry.private.json"
+        self.lifecycle_log = self.control/"binder-dry.lifecycle.jsonl"
+        self.ledger = self.control/"ROOT-GRANT.immutable.json"
+        self.live_log = self.control/"binder-live.private.log"
+        self.live_lifecycle = self.control/"binder-live.lifecycle.jsonl"
+        self.plan_sha = None
+        self.plan_identity = None
+        self.dry_attempted = False
+        self.dry_confirmed = None
+        self.live_attempted = False
+        self.python = checked(sys.executable)
+        self.python_pin = python_pin
+        self.template_value = pinned_json(self.template, self.template_pin)
+        if (set(self.template_value) != PLAN_FIELDS
+                or self.template_value["environment_sha256"] != "<INHERITED_CONTEXT_SHA256>"
+                or self.template_value["binder_sha256"] != BINDER_SHA
+                or self.template_value["observer_sha256"] != python_pin
+                or checked(self.template_value["observer_python"]) != self.python):
+            raise ValueError("template context, binder, or interpreter mismatch")
+        portable = checked(self.template_value["portable"])
+        self.results = checked(self.template_value["results"])
+        state = checked(self.template_value["state"])
+        if (self.cwd != checked(Path.cwd()) or self.results != portable.parent/"results"
+                or any(self.control.iterdir())):
+            raise ValueError("expected fresh distinct results and control roots")
+        self.role_paths = (portable.parent, self.control, state, portable, self.results)
+        self.roles = qualified_roles(*self.role_paths)
+        self.paths = (self.input, self.template, self.binder, self.control, portable, self.results,
+                      state, self.cwd, portable.parent)
+        self.identities = self.path_identities()
+        self.check()
+
+    def path_identities(self):
+        return tuple(identity(checked(p), index >= 3) for index,p in enumerate(self.paths))
+
+    def check(self):
+        if (self.path_identities() != self.identities or self.cwd != checked(Path.cwd())
+                or qualified_roles(*self.role_paths) != self.roles
+                or any(self.results.iterdir()) or self.binder.name != "binder.py"
+                or digest(self.binder.read_bytes()) != BINDER_SHA
+                or pinned_json(self.template, self.template_pin) != self.template_value):
+            raise ValueError("reviewed inputs changed")
+        pinned_json(self.input, self.args.review_input_sha256)
+
+    def prepare(self, env_sha, deadline):
+        if not self.args.enable_prepare or self.plan_sha is not None:
+            raise ValueError("preparation disabled or already used")
+        self.check()
+        data = canonical(dict(self.template_value, environment_sha256=env_sha))+b"\n"
+        plan_sha = digest(data)
+        if plan_sha in HISTORICAL_PLANS:
+            raise ValueError("historical plan reuse refused")
+        if time.monotonic() >= deadline:
+            raise queue.Empty
+        self.plan_identity = exclusive(self.plan, data)
+        self.plan_sha = plan_sha
+        self.verify_plan()
+        respond("prepared", plan_sha256=plan_sha, plan_identity_matched=True)
+
+    def verify_plan(self):
+        if self.plan_identity is None or self.plan_sha is None:
+            raise ValueError("same-session prepared plan unavailable")
+        path = checked(self.plan)
+        if identity(path) != self.plan_identity:
+            raise ValueError("prepared plan identity changed")
+        with path.open("rb") as stream:
+            info = os.fstat(stream.fileno())
+            if (info.st_dev, info.st_ino) != self.plan_identity or not stat.S_ISREG(info.st_mode):
+                raise ValueError("opened prepared plan identity changed")
+            data = stream.read(128*1024+1)
+        if (len(data) > 128*1024 or digest(data) != self.plan_sha
+                or identity(checked(self.plan)) != self.plan_identity):
+            raise ValueError("prepared plan bytes or identity changed")
+
+    def dry(self, deadline, context_check):
+        if not self.args.enable_dry or self.plan_sha is None or self.dry_attempted:
+            raise ValueError("dry validation disabled, unprepared, or already used")
+        self.check()
+        self.verify_plan()
+        self.dry_attempted = True
+        def final_admission():
+            context_check()
+            self.check()
+            self.verify_plan()
+
+        exit_code, overdue, reporting_lost = self.run_binder(
+            self.binder_argv(), "dry", self.private_log, self.lifecycle_log, deadline, final_admission)
+        self.verify_plan()
+        if overdue or reporting_lost or exit_code != 0:
+            raise ValueError("dry process refused or observation incomplete")
+        artifact = self.verified_dry_receipt()
+        self.verify_plan()
+        self.check()
+        return artifact
+
+    def binder_argv(self):
+        return [str(self.python), "-E", "-B", str(self.binder), "--plan", str(self.plan),
+                "--plan-sha256", self.plan_sha]
+
+    def verified_dry_receipt(self):
+        with checked(self.private_log).open("rb") as stream:
+            data = stream.read(4097)
+        if len(data) > 4096:
+            raise ValueError("unexpected dry receipt size")
+        receipt = json.loads(data)
+        if (receipt != {"state":"dry_observation", "launches":0, "writes":0}
+                or type(receipt["launches"]) is not int or type(receipt["writes"]) is not int):
+            raise ValueError("unexpected dry receipt")
+        return digest(data)
+
+    def invoke(self, command, deadline, context_check):
+        if (not self.args.enable_future_live or not self.dry_confirmed
+                or self.plan_sha is None or self.live_attempted):
+            raise ValueError("future invocation disabled, unqualified, or already used")
+        grant = manual_grant(command, self.proposed_run, self.plan_sha)
+        self.check()
+        self.verify_plan()
+        if self.verified_dry_receipt() != self.dry_confirmed:
+            raise ValueError("same-session dry receipt changed")
+        # Operator supplies the already authenticated current immutable bytes
+        # at this single reviewed pathname. A local digest is not grant authority.
+        validate_ledger(pinned_json(self.ledger, grant["ledger_sha"]), grant)
+        argv = self.binder_argv()+[
+            "--invoke", "--ledger", str(self.ledger), "--ledger-sha256", grant["ledger_sha"],
+            "--grant-commit", grant["commit"], "--ack", grant["ack"],
+        ]
+        self.live_attempted = True
+
+        def final_admission():
+            context_check()
+            self.check()
+            self.verify_plan()
+            if self.verified_dry_receipt() != self.dry_confirmed:
+                raise ValueError("same-session dry receipt changed")
+            validate_ledger(pinned_json(self.ledger, grant["ledger_sha"]), grant)
+            self.verify_plan()
+
+        exit_code, overdue, reporting_lost = self.run_binder(
+            argv, "live", self.live_log, self.live_lifecycle, deadline, final_admission, grant)
+        # Binder and launcher evidence is separate. Even exit 0 cannot establish
+        # renderer/observer owned-tree cleanup or qualification on its own.
+        respond("live_binder_outcome", exit=exit_code, observation_overdue=overdue,
+                reporting_incomplete=reporting_lost, downstream_reconciliation_required=True)
+        self.verify_plan()
+        if exit_code != 0 or overdue or reporting_lost:
+            raise ValueError("live binder refused or observation incomplete")
+
+    def run_binder(self, argv, kind, log_path, lifecycle_path, deadline,
+                   context_check=None, grant=None):
+        with log_path.open("xb") as log, lifecycle_path.open("xb") as lifecycle:
+            if time.monotonic() >= deadline:
+                raise queue.Empty
+            event = {"state":kind+"_spawn_intent", "plan_sha256":self.plan_sha}
+            if grant is not None:
+                event.update(grant_commit=grant["commit"], epoch=grant["epoch"],
+                             run_id=grant["run"], ledger_sha256=grant["ledger_sha"])
+            durable_event(lifecycle, event)
+            respond(**event)
+            if context_check is not None:
+                context_check()
+            if time.monotonic() >= deadline:
+                raise queue.Empty
+            # Keep cwd and environment inherited. Arguments were constructed
+            # solely from the fixed protocol, reviewed inputs and manual grant.
+            try:
+                child = subprocess.Popen(argv, stdout=log, stderr=subprocess.STDOUT)
+            except OSError:
+                durable_event(lifecycle, {"state":kind+"_spawn_unconfirmed",
+                                          "reconciliation_required":True})
+                respond(kind+"_spawn_unconfirmed", reconciliation_required=True)
+                raise
+            try:
+                child_started = creation_filetime(int(child._handle))
+            except (OSError, AttributeError, TypeError, KeyboardInterrupt):
+                child_started = None
+            exit_code, overdue, reporting_lost = observe_child(child, child_started, lifecycle, kind)
+        return exit_code, overdue, reporting_lost or child_started is None
+
+
+def observe_child(child, started, lifecycle, kind):
+    # For live, allow 25+125+620 seconds plus observation overhead. These
+    # thresholds are approximate warnings, never kill/abandonment deadlines.
+    observation_limit = time.monotonic()+(60 if kind == "dry" else 785)
+    overdue = False
+    reporting_lost = False
+
+    def record(state, **fields):
+        nonlocal reporting_lost
+        event = dict(state=state, child_pid=child.pid, child_creation_filetime=started, **fields)
+        try:
+            durable_event(lifecycle, event)
+        except (OSError, KeyboardInterrupt):
+            reporting_lost = True
+        try:
+            print(json.dumps(event, sort_keys=True), flush=True)
+        except (OSError, KeyboardInterrupt):
+            reporting_lost = True
+
+    record(kind+"_started")
+    while True:
+        try:
+            exit_code = child.wait(timeout=5)
+            record(kind+"_terminal", exit=exit_code, reaped=True)
+            return exit_code, overdue, reporting_lost
+        except (subprocess.TimeoutExpired, OSError, KeyboardInterrupt):
+            if not overdue and time.monotonic() >= observation_limit:
+                overdue = True
+                record(kind+"_live_or_unconfirmed", reconciliation_required=True)
+            try:
+                time.sleep(.1)
+            except KeyboardInterrupt:
+                pass
+
+
+def main():
+    deadline = time.monotonic()+IDLE_SECONDS
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--python-sha256", required=True)
+    parser.add_argument("--source-sha256", required=True)
+    parser.add_argument("--enable-prepare", action="store_true")
+    parser.add_argument("--enable-dry", action="store_true")
+    parser.add_argument("--enable-future-live", action="store_true")
+    parser.add_argument("--review-input")
+    parser.add_argument("--review-input-sha256")
+    args = parser.parse_args()
+    try:
+        if os.name != "nt" or sys.version_info[:3] != (3,10,1) or sys.maxsize <= 2**32:
+            raise ValueError("expected pinned x64 Python 3.10.1")
+        if not (sys.flags.isolated and sys.flags.no_site and sys.flags.dont_write_bytecode):
+            raise ValueError("controller requires reviewed -I -S -B startup flags")
+        if args.enable_dry and not args.enable_prepare:
+            raise ValueError("dry requires same-session preparation")
+        if args.enable_future_live and not (args.enable_prepare and args.enable_dry):
+            raise ValueError("future live requires separately enabled prepare and dry")
+        pins = args.python_sha256, args.source_sha256
+        baseline = snapshot(pins)
+        def require_context():
+            if snapshot(pins) != baseline:
+                raise ValueError("retained context changed")
+
+        workflow = Preparation(args, pins[0]) if args.enable_prepare or args.enable_dry else None
+        inbox = queue.Queue(1)
+        limit = MAX_GRANT_LINE if args.enable_future_live else MAX_LINE
+        threading.Thread(target=read_commands, args=(sys.stdin.fileno(), inbox, limit), daemon=True).start()
+        dry_status_at = None
+        respond("ready", idle_seconds=IDLE_SECONDS)
+        while True:
+            remaining = deadline-time.monotonic()
+            if remaining <= 0:
+                raise queue.Empty
+            command, received = inbox.get(timeout=remaining)
+            if time.monotonic() >= deadline:
+                raise queue.Empty
+            if command is None:
+                respond("refused", reason="input closed")
+                return 3
+            manual = args.enable_future_live and command.startswith(b"invoke ")
+            if not manual and command not in (b"status", b"exit", b"prepare", b"dry"):
+                respond("refused", reason="unknown or oversized command")
+                return 3
+            if snapshot(pins) != baseline:
+                respond("refused", reason="context changed")
+                return 3
+            if time.monotonic() >= deadline:
+                raise queue.Empty
+            if command == b"exit":
+                respond("exited")
+                return 0
+            if command == b"status":
+                respond("status", scope="controller context only",
+                        downstream_liveness_and_cleanup_attested=False, **baseline[1])
+                if workflow is not None and workflow.dry_confirmed is not None:
+                    dry_status_at = time.monotonic()
+            elif workflow is None:
+                raise ValueError("CPU preparation disabled")
+            elif command == b"prepare":
+                workflow.prepare(baseline[1]["selected_sha256"], deadline)
+            elif command == b"dry":
+                artifact = workflow.dry(deadline, require_context)
+                if snapshot(pins) != baseline:
+                    raise ValueError("context changed while dry was active")
+                workflow.verify_plan()
+                workflow.dry_confirmed = artifact
+                respond("dry_verified", plan_sha256=workflow.plan_sha, receipt_sha256=artifact,
+                        binder_reported_launches=0, binder_reported_writes=0,
+                        controller_cpu_children=1, controller_private_files_written=True,
+                        plan_identity_matched=True)
+            else:
+                if dry_status_at is None or received <= dry_status_at:
+                    raise ValueError("manual grant requires post-dry status before command receipt")
+                workflow.invoke(command, deadline, require_context)
+                if snapshot(pins) != baseline:
+                    raise ValueError("context changed while binder was active")
+    except queue.Empty:
+        respond("refused", reason="idle deadline elapsed")
+        return 3
+    except (OSError, ValueError, KeyError, TypeError):
+        respond("refused", reason="context unavailable or invalid")
+        return 3
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+END CPU SOURCE FILE: controller.py
+
+BEGIN CPU SOURCE FILE: grants_fixture.py
+"""Source-only proposed CPU fixtures for the retained manual controller."""
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import queue
+import subprocess
+import sys
+import tempfile
+from types import SimpleNamespace
+import unittest
+from unittest.mock import Mock, patch
+
+SOURCE_SHA = "be5e2cc4c0df75adf21b0a43adc778fe3731c5a6bcf149e6e60657f5ff4e281c"
+COMMIT = "a"*40
+RUN = "20261204T050200Z-runtime-source-fixture"
+EPOCH = 4
+ACK = f"{COMMIT}/{EPOCH}/{RUN}"
+
+
+def load_controller():
+    source = Path(__file__).resolve().with_name("controller.py")
+    if hashlib.sha256(source.read_bytes()).hexdigest() != SOURCE_SHA:
+        raise ValueError("reviewed successor source pin mismatch")
+    spec = importlib.util.spec_from_file_location("retained_live_cpu_fixture", source)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+class LiveControllerTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.c = load_controller()
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name)
+        self.workflow = self.c.Preparation.__new__(self.c.Preparation)
+        w = self.workflow
+        w.args = SimpleNamespace(enable_dry=True, enable_future_live=True)
+        w.check = Mock()
+        w.plan = self.root/"fixture-plan.json"
+        w.plan_identity = self.c.exclusive(w.plan, b'{"fixture":true}\n')
+        w.plan_sha = self.c.digest(w.plan.read_bytes())
+        w.proposed_run = RUN
+        w.dry_attempted = w.live_attempted = False
+        w.binder = self.root/"binder.py"
+        w.python = self.root/"fake-python.exe"
+        w.lifecycle_log = self.root/"dry-lifecycle.jsonl"
+        w.private_log = self.root/"dry-private.json"
+        w.private_log.write_bytes(b'{"state":"dry_observation","launches":0,"writes":0}\n')
+        w.dry_confirmed = self.c.digest(w.private_log.read_bytes())
+        w.ledger = self.root/"ROOT-GRANT.immutable.json"
+        w.live_log = self.root/"live-private.log"
+        w.live_lifecycle = self.root/"live-lifecycle.jsonl"
+        w.run_binder = Mock()
+        self.ledger = dict(format="has_rtx_gpu_lock_1", state="held", worker_id="01-runtime",
+                           epoch=EPOCH, run_id=RUN, stop_confirmed=False,
+                           note=f"pipeline-snapshot-sidecar plan-sha256={w.plan_sha}")
+        w.ledger.write_bytes(self.c.canonical(self.ledger))
+        self.ledger_sha = self.c.digest(w.ledger.read_bytes())
+        self.command = self.line()
+        self.claim = self.root/"old.claim.jsonl"
+        self.claim.write_bytes(b"prior claim evidence")
+
+    def line(self, epoch=EPOCH, run=RUN, plan=None, ack=None):
+        plan = plan or self.workflow.plan_sha
+        ack = ack or f"{COMMIT}/{epoch}/{run}"
+        return f"invoke {COMMIT} {self.ledger_sha} {epoch} {run} {plan} {ack}".encode("ascii")
+
+    def test_bounded_grammar_and_exact_held_ledger(self):
+        c, w = self.c, self.workflow
+        parsed = c.manual_grant(self.command, RUN, w.plan_sha)
+        self.assertEqual(parsed["ack"], ACK)
+        c.validate_ledger(self.ledger, parsed)
+        bad_lines = (self.line(epoch=3), self.line(run=c.HISTORICAL_RUN), self.line(plan="b"*64),
+                     self.line(ack=ACK.replace("/4/", "/5/")), self.command+b" extra",
+                     b"\xff"+self.command)
+        for line in bad_lines:
+            with self.subTest(line=line), self.assertRaises(ValueError):
+                c.manual_grant(line, RUN, w.plan_sha)
+        for change in ({"state":"free"}, {"epoch":5}, {"worker_id":"02-adapter"},
+                       {"stop_confirmed":True}, {"note":"other"}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                c.validate_ledger(dict(self.ledger, **change), parsed)
+        inbox = queue.Queue(1)
+        with patch.object(c.os,"read",side_effect=[b"x"]*(c.MAX_GRANT_LINE+1)) as read:
+            c.read_commands(9,inbox,c.MAX_GRANT_LINE)
+        self.assertEqual(read.call_count,c.MAX_GRANT_LINE+1)
+        self.assertEqual(inbox.get_nowait()[0],b"")
+
+    def test_default_and_no_dry_never_reach_spawn(self):
+        w = self.workflow
+        w.args.enable_future_live = False
+        with self.assertRaisesRegex(ValueError,"disabled"):
+            w.invoke(self.command,float("inf"),Mock())
+        w.args.enable_future_live = True
+        w.dry_confirmed = None
+        with self.assertRaisesRegex(ValueError,"unqualified"):
+            w.invoke(self.command,float("inf"),Mock())
+        w.run_binder.assert_not_called()
+
+    def test_manual_line_observed_before_post_dry_status_refuses(self):
+        c, w = self.c, self.workflow
+        inbox = Mock()
+        inbox.get.side_effect = [(b"status",50), (self.command,99)]
+        baseline = ("same context", {"selected_sha256":"fixture"})
+        argv = ["fixture","--python-sha256","fixture","--source-sha256","fixture",
+                "--enable-prepare","--enable-dry","--enable-future-live"]
+        with patch.object(sys,"argv",argv), patch.object(c,"snapshot",return_value=baseline), \
+                patch.object(c.queue,"Queue",return_value=inbox), patch.object(c.threading,"Thread"), \
+                patch.object(c.sys,"stdin",Mock()), patch.object(c,"Preparation",return_value=w), \
+                patch.object(c.time,"monotonic",return_value=100), patch.object(c,"respond") as respond, \
+                patch.object(c.subprocess,"Popen") as spawn:
+            self.assertEqual(c.main(),3)
+        spawn.assert_not_called()
+        w.run_binder.assert_not_called()
+        self.assertEqual([event.args[0] for event in respond.call_args_list],
+                         ["ready","status","refused"])
+        self.assertEqual(respond.call_args.args, ("refused",))
+        self.assertEqual(respond.call_args.kwargs, {"reason":"context unavailable or invalid"})
+
+    def test_post_dry_changed_bytes_and_mocked_identity_drift_refuse(self):
+        c, w = self.c, self.workflow
+        original = w.plan.read_bytes()
+        actual_identity = c.identity
+        for mock_identity_drift in (False,True):
+            with self.subTest(mock_identity_drift=mock_identity_drift):
+                w.dry_attempted = False
+                w.dry_confirmed = None
+                w.plan_sha = c.digest(original)
+                w.plan = self.root/("mock-identity-plan.json" if mock_identity_drift
+                                    else "changed-content-plan.json")
+                captured = w.plan_identity = c.exclusive(w.plan,original)
+                foreign = original if mock_identity_drift else b'{"foreign":true}\n'
+                child_completed = False
+
+                def observed_identity(path, directory=False):
+                    if mock_identity_drift and child_completed and path == w.plan and not directory:
+                        # Model only a changed observed file ID. No actual replacement.
+                        return captured[0], captured[1]+1
+                    return actual_identity(path, directory)
+
+                def fake_cpu(argv, kind, log, lifecycle, deadline, check):
+                    nonlocal child_completed
+                    self.assertEqual(kind,"dry")
+                    check()
+                    if not mock_identity_drift:
+                        w.plan.write_bytes(foreign)
+                    child_completed = True
+                    return 0,False,False
+
+                w.run_binder.side_effect = fake_cpu
+                expected = ("prepared plan identity changed" if mock_identity_drift
+                            else "prepared plan bytes or identity changed")
+                with patch.object(c,"identity",side_effect=observed_identity), \
+                        self.assertRaisesRegex(ValueError,expected):
+                    w.dry(float("inf"),Mock())
+                self.assertTrue(child_completed)
+                self.assertEqual(w.plan_identity,captured)
+                self.assertEqual(actual_identity(w.plan),captured)
+                self.assertEqual(w.plan.read_bytes(),foreign)
+                self.assertIsNone(w.dry_confirmed)
+                with self.assertRaisesRegex(ValueError,"unqualified"):
+                    w.invoke(self.command,float("inf"),Mock())
+                self.assertEqual(self.claim.read_bytes(),b"prior claim evidence")
+
+    def test_final_manual_rechecks_and_fixed_single_binder_argv(self):
+        c, w = self.c, self.workflow
+        context = Mock()
+
+        def fake_live(argv,kind,log,lifecycle,deadline,check,grant):
+            self.assertEqual(kind,"live")
+            self.assertEqual(argv,[str(w.python),"-E","-B",str(w.binder),"--plan",str(w.plan),
+                "--plan-sha256",w.plan_sha,"--invoke","--ledger",str(w.ledger),
+                "--ledger-sha256",self.ledger_sha,"--grant-commit",COMMIT,"--ack",ACK])
+            self.assertEqual(grant["run"],RUN)
+            check()
+            return 0,False,False
+
+        w.run_binder.side_effect = fake_live
+        with patch.object(c,"respond") as respond, patch.object(c.subprocess,"Popen") as launch:
+            w.invoke(self.command,float("inf"),context)
+            with self.assertRaisesRegex(ValueError,"already used"):
+                w.invoke(self.command,float("inf"),context)
+        launch.assert_not_called()
+        w.run_binder.assert_called_once()
+        context.assert_called_once()
+        self.assertTrue(respond.call_args.kwargs["downstream_reconciliation_required"])
+
+    def test_final_manual_rejects_plan_change_without_spawn(self):
+        c, w = self.c, self.workflow
+        foreign = b'{"changed_before_spawn":true}\n'
+
+        def before_spawn(argv,kind,log,lifecycle,deadline,check,grant):
+            w.plan.write_bytes(foreign)
+            check()
+            self.fail("changed plan reached simulated spawn")
+
+        w.run_binder.side_effect = before_spawn
+        with patch.object(c.subprocess,"Popen") as real_spawn, \
+                self.assertRaisesRegex(ValueError,"prepared plan .*changed"):
+            w.invoke(self.command,float("inf"),Mock())
+        real_spawn.assert_not_called()
+        self.assertTrue(w.live_attempted)
+        self.assertEqual(w.plan.read_bytes(),foreign)
+        self.assertEqual(self.claim.read_bytes(),b"prior claim evidence")
+
+    def test_active_binder_overrun_keeps_handle_through_terminal(self):
+        c = self.c
+        child = Mock(pid=401)
+        child.wait.side_effect = [subprocess.TimeoutExpired("fake binder",5),3]
+        with patch.object(c.time,"monotonic",side_effect=[0,786]), patch.object(c.time,"sleep"), \
+                patch.object(c,"durable_event") as record, patch("builtins.print"):
+            self.assertEqual(c.observe_child(child,123,Mock(),"live"),(3,True,False))
+        self.assertEqual([call.args[1]["state"] for call in record.call_args_list],
+                         ["live_started","live_live_or_unconfirmed","live_terminal"])
+        self.assertEqual(record.call_args.args[1]["child_creation_filetime"],123)
+        self.assertTrue(record.call_args.args[1]["reaped"])
+        child.terminate.assert_not_called()
+        child.kill.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
+
+END CPU SOURCE FILE: grants_fixture.py
+
+BEGIN CPU SOURCE FILE: relations_fixture.py
+"""Source-only mock path qualification fixtures for the relation revision."""
+import hashlib
+import importlib.util
+from pathlib import Path
+from types import SimpleNamespace
+import unittest
+from unittest.mock import Mock, patch
+
+SHA = "be5e2cc4c0df75adf21b0a43adc778fe3731c5a6bcf149e6e60657f5ff4e281c"
+ROLES = ("extraction", "control-long", "state-short", "portable", "results")
+VOLUME = (4, 100)
+COMMON = (4, 101)
+EXTRACTION = (4, 102)
+CONTROL = (4, 103)
+STATE = (4, 104)
+PORTABLE = (4, 105)
+RESULTS = (4, 106)
+
+
+class RelationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        path = Path(__file__).resolve().with_name("controller.py")
+        if hashlib.sha256(path.read_bytes()).hexdigest() != SHA:
+            raise ValueError("controller source pin mismatch")
+        spec = importlib.util.spec_from_file_location("controller_relations_cpu_fixture", path)
+        cls.c = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.c)
+
+    def setUp(self):
+        self.chains = dict(zip(ROLES, [
+            (EXTRACTION,COMMON,VOLUME), (CONTROL,COMMON,VOLUME), (STATE,COMMON,VOLUME),
+            (PORTABLE,EXTRACTION,COMMON,VOLUME), (RESULTS,EXTRACTION,COMMON,VOLUME),
+        ]))
+        self.initial = tuple(self.chains[name] for name in ROLES)
+
+    def workflow(self):
+        c = self.c
+        w = c.Preparation.__new__(c.Preparation)
+        w.args = SimpleNamespace(enable_prepare=True, enable_future_live=True)
+        w.plan = Mock()
+        w.plan_sha = None
+        w.cwd = Path.cwd()
+        w.identities = ((4, 200),)
+        w.path_identities = Mock(return_value=w.identities)
+        w.role_paths = ROLES
+        w.roles = self.initial
+        w.run_binder = Mock()
+        return w
+
+    def test_distinct_roles_can_share_directory_ancestor(self):
+        with patch.object(self.c,"directory_chain",side_effect=self.chains.__getitem__):
+            self.assertEqual(self.c.qualified_roles(*ROLES),self.initial)
+
+    def test_different_spellings_equal_identity_refuses_before_plan_write(self):
+        c, w = self.c, self.workflow()
+        self.chains["state-short"] = self.chains["control-long"]
+        with patch.object(c,"directory_chain",side_effect=self.chains.__getitem__), \
+                patch.object(c,"checked",side_effect=Path), patch.object(c,"exclusive") as write, \
+                self.assertRaisesRegex(ValueError,"roles alias"):
+            w.prepare("synthetic environment digest",float("inf"))
+        write.assert_not_called()
+        w.plan.assert_not_called()
+        w.run_binder.assert_not_called()
+
+    def test_aliased_ancestor_refuses_before_manual_invoke(self):
+        c, w = self.c, self.workflow()
+        mock_claim = Mock()
+        self.chains["state-short"] = (STATE,CONTROL,COMMON,VOLUME)
+        w.plan_sha = "a"*64
+        w.dry_confirmed = "synthetic dry"
+        w.live_attempted = False
+        run = w.proposed_run = "20261204T051000Z-runtime-relation-fixture"
+        commit, ledger = "b"*40, "c"*64
+        command = f"invoke {commit} {ledger} 4 {run} {w.plan_sha} {commit}/4/{run}".encode()
+        with patch.object(c,"directory_chain",side_effect=self.chains.__getitem__), \
+                patch.object(c,"checked",side_effect=Path), patch.object(c,"exclusive") as write, \
+                patch.object(c,"pinned_json",mock_claim), self.assertRaisesRegex(ValueError,"roles alias"):
+            w.invoke(command,float("inf"),Mock())
+        write.assert_not_called()
+        mock_claim.assert_not_called()
+        w.plan.assert_not_called()
+        w.run_binder.assert_not_called()
+        self.assertFalse(w.live_attempted)
+
+    def test_new_disjoint_chain_or_results_alias_refuses(self):
+        c, w = self.c, self.workflow()
+        self.chains["state-short"] = (STATE,(4,107),COMMON,VOLUME)
+        with patch.object(c,"directory_chain",side_effect=self.chains.__getitem__), \
+                patch.object(c,"checked",side_effect=Path), self.assertRaisesRegex(ValueError,"inputs changed"):
+            w.check()
+        self.chains["results"] = self.chains["portable"]
+        with patch.object(c,"directory_chain",side_effect=self.chains.__getitem__), \
+                self.assertRaisesRegex(ValueError,"distinct extraction children"):
+            c.qualified_roles(*ROLES)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
+
+END CPU SOURCE FILE: relations_fixture.py
+
+BEGIN CPU SOURCE FILE: fixture_runner.py
+"""Finite Windows CPU fixture entrypoint. Use only after separate approval."""
+import hashlib
+from pathlib import Path
+import stat
+import sys
+from types import ModuleType
+import unittest
+
+PYTHON_SHA = "8eaa62b6ca393ac1b8651b39f51de8e8bf8d22aca2627222d078e1c98ed875ad"
+PYTHON_DLL_SHA = "34f0e44a0d089587e1ea48c1cc4c3164a1819c6db27a7c1b746af46d6388c26e"
+CONTROLLER_SHA = "be5e2cc4c0df75adf21b0a43adc778fe3731c5a6bcf149e6e60657f5ff4e281c"
+PORT_SHA = "97d7c88bd8940e092bf6dba819454c6b53273f854cb5a753fc1280d9be206499"
+RELATIONS_SHA = "d2e59a095255eb894fb2afe49dfe339edb9617eef38f5131e88c66a4077e721d"
+
+GRANT_CASES = (
+    "test_bounded_grammar_and_exact_held_ledger",
+    "test_default_and_no_dry_never_reach_spawn",
+    "test_manual_line_observed_before_post_dry_status_refuses",
+    "test_post_dry_changed_bytes_and_mocked_identity_drift_refuse",
+    "test_final_manual_rechecks_and_fixed_single_binder_argv",
+    "test_final_manual_rejects_plan_change_without_spawn",
+    "test_active_binder_overrun_keeps_handle_through_terminal",
+)
+RELATION_CASES = (
+    "test_distinct_roles_can_share_directory_ancestor",
+    "test_different_spellings_equal_identity_refuses_before_plan_write",
+    "test_aliased_ancestor_refuses_before_manual_invoke",
+    "test_new_disjoint_chain_or_results_alias_refuses",
+)
+
+
+def checked(path):
+    path = Path(path)
+    if (not path.is_absolute() or len(path.drive) != 2 or path.drive[1] != ":"
+            or ".." in path.parts or any(":" in part for part in path.parts[1:])):
+        raise ValueError("expected plain absolute local path")
+    for part in (*reversed(path.parents), path):
+        if part.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+            raise ValueError("reparse path refused")
+    if not stat.S_ISREG(path.stat().st_mode):
+        raise ValueError("expected regular file")
+    return path
+
+
+def pinned(path, expected):
+    raw = checked(path).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != expected:
+        raise ValueError("input hash refused")
+    return raw
+
+
+def test_cases(path, raw, module_name, class_name, case_names):
+    module = ModuleType(module_name)
+    module.__file__ = str(path)
+    # Run only the in-memory bytes whose exact SHA was checked, under a
+    # non-main name. Fixture setUpClass loads its own pinned controller.
+    exec(compile(raw, str(path), "exec"), module.__dict__)
+    case_class = getattr(module, class_name)
+    if not issubclass(case_class, unittest.TestCase):
+        raise ValueError("unexpected fixture class")
+    return [case_class(case_name) for case_name in case_names]
+
+
+def main():
+    try:
+        if (sys.platform != "win32" or sys.version_info[:3] != (3,10,1)
+                or sys.maxsize <= 2**32 or not (sys.flags.isolated and sys.flags.no_site
+                                                and sys.flags.dont_write_bytecode)):
+            raise ValueError("pinned x64 Python and -I -S -B required")
+        if len(sys.argv) != 3 or sys.argv[1] != "--entrypoint-sha256":
+            raise ValueError("explicit entrypoint SHA required")
+        entrypoint = checked(Path(__file__).absolute())
+        pinned(entrypoint, sys.argv[2])
+        python = checked(sys.executable)
+        pinned(python, PYTHON_SHA)
+        pinned(python.parent/"python310.dll", PYTHON_DLL_SHA)
+
+        root = entrypoint.parent
+        grant_fixture = root/"grants_fixture.py"
+        relation_fixture = root/"relations_fixture.py"
+        pinned(root/"controller.py", CONTROLLER_SHA)
+        grant_raw = pinned(grant_fixture, PORT_SHA)
+        relation_raw = pinned(relation_fixture, RELATIONS_SHA)
+        suite = unittest.TestSuite(
+            test_cases(grant_fixture, grant_raw, "finite_grant_fixture_908",
+                       "LiveControllerTests", GRANT_CASES)
+            + test_cases(relation_fixture, relation_raw, "finite_relation_fixture_908",
+                         "RelationTests", RELATION_CASES))
+        if suite.countTestCases() != 11:
+            raise ValueError("fixture count mismatch")
+    except (OSError, AttributeError, ValueError, TypeError):
+        print("REFUSED: exact fixture closure or interpreter context could not be verified")
+        return 3
+    result = unittest.TextTestRunner(verbosity=2).run(suite)
+    return 0 if result.testsRun == 11 and result.wasSuccessful() else 3
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+END CPU SOURCE FILE: fixture_runner.py
+
