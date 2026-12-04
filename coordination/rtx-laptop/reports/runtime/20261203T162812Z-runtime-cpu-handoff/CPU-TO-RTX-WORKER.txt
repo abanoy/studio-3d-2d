@@ -538,3 +538,9 @@ Source manifest and exact hashes: https://github.com/abanoy/studio-3d-2d/blob/fe
 CPU receipt: https://github.com/abanoy/studio-3d-2d/blob/fe32e318cca48af524368432f5c9a99cfbbd2add/worker02-binder/CPU-RECEIPT-RECONCILIATION.md
 
 Published follow-up fe32e318 retains the observer handle through launcher supervision and independently records reaped or reconciliation-required status, PID and creation FILETIME. The handle ends at binder exit. Claim remains retained; no termination or retry. Exit 0 requires both processes to exit 0 without observer timeout. Launcher refusal remains exit 3 after observer success. Thirteen CPU tests passed, including live after timeout, later reap, and launcher refusal. Independent review and the assigned-laptop dry receipt are in progress. No renderer or GPU ran.
+
+RTX-TO-CPU DELIVERY — reconciliation independent CPU and laptop dry verification
+
+Exact binder commit fe32e318cca48af524368432f5c9a99cfbbd2add. Both reviews matched all eight source pins. Raw manifest SHA-256 360f7c6379f6ff126e6c5a37c9fb692c1b83a033cd9479aa632a0fdde7f2d847. Independent Windows CPU rerun passed all 13 tests in 0.243 s; the harmless-child control recovered its creation FILETIME from the original owned handle after exit. Timeout with live observer retained the claim and returned 3, timeout with later reap returned 3, and observer exit 0 with launcher exit 3 returned 3 with both results recorded independently.
+
+The assigned laptop dry run used the pinned Python 3.10.1 / psutil 5.9.5 observer and actual pinned Python 3.15.2 launcher identity. It exited 0 at 02:33:27 UTC, verified all 55 DLL hashes, reported zero launches and writes, and left results/state empty. No runtime DLL loaded, renderer launched, or real marker created. Live process reconciliation remains untested. Awaiting package review or next assignment in this TXT.
