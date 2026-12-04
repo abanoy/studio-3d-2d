@@ -1,0 +1,29 @@
+# Worker 03 pipeline-sidecar CPU receipt
+
+- Run ID: `20261204T013736Z-image-sidecar-f73c`
+- State: source and CPU doubles complete. Live process binding and image qualification remain pending.
+- Source separation: new sidecar only. The r2 helper, launcher, official runtime, manifest and fixture remain unchanged. No real runtime profile was touched. No GPU authorization, invocation, package or renderer controls are included.
+- Reproduction: copy the byte-exact two source blobs from the manifest to a new directory with their listed local filenames. On Windows with Python and psutil, run `python -B test_sidecar.py`. This command uses temporary directories and a fake consumer. It does not import OpenRemix or launch its helper.
+- Observed: Windows build 26100, x64 Python 3.10.1 with psutil 5.9.5, exit 0, nine tests in 1.062 s on the final source. The first fixture used an inline event prefix and correctly failed the strict parser. The fixture was corrected to the pinned two-line event format, then all tests passed.
+
+## Tested boundary
+
+The fake consumer removed the marker before creating the file and held a partial writer open across collector polling. The collector's Win32 share-mode-zero read did not open the file while the writer held it, then accepted the closed, structurally complete data. Other cases exercised a closed short report, a larger-than-128-KiB report, preexisting output and marker, observed file replacement, a consumed marker with no file, an incorrect process creation time and exited CPU child, a mismatched profile, ready/refused/stale log flags, missed first slot and second-slot suppression after failure. The profile check used a process double. The exit/time check used a Python child that immediately exits. No real launcher, helper or device was exercised.
+
+## CLI and handoff
+
+Default command is `python -B sidecar.py <local-binding.json>`. It performs binding and preparation-state observation and emits JSON. There are no file writes in default mode. The future explicit mode additionally requires `--write-markers --approved-binding-sha256 <coordinator-supplied-sha256>`. A matching digest confirms the bytes supplied to the CLI. Authorization must come from the coordinator's separately verified successor grant, not the self-asserted JSON or digest alone.
+
+The exact object keys are `run_id`, `epoch`, `grant_commit`, `worker_id`, `parent_pid`, `parent_started`, `child_pid`, `child_started`, `portable`, `runtime`, `job`, `python_exe`, `python_sha256`, `sidecar_sha256`, `psutil_version`, and `authorization`. Use worker `01-runtime`, a successor epoch greater than 2, and authorization value `pipeline-snapshot-sidecar` only for a future approved mode. The parent is the immediate Python launcher and the child is its renderer helper. Start times are exact numeric `psutil.Process.create_time()` values. Local paths are absolute, non-reparse paths. Keep this JSON local. The helper command, immediate Python launcher command, executable, CWD and actual child profile environment are checked against the pinned r2 layout and settings. The observer rechecks the helper, launcher, fixture and pin-file SHA-256 and the DLL identified by the manifest. Full runtime-pin verification remains the pinned launcher preflight's responsibility.
+
+At the two timed slots, 30 s and 110 s after helper start, the collection window ends at slot +10 s. A slot more than two seconds late is missed. The sidecar requires recent positive pending evidence from the helper log and stops on ambiguity, readiness, refusal, exit or the first missed/unconfirmed result. It reserves one local job claim to prevent retry, writes only the pipeline request marker, and retains validated outputs under unique per-slot names in the same profile. It never removes unresolved markers, which the runtime may service after collection cutoff. Worker 01 owns final job/artifact cleanup. Collection caps are 128 KiB per file and 256 KiB total. The runtime itself still formats and writes without a hard bound.
+
+## Completion and review limits
+
+The collector requires a fresh output following exclusive marker creation and observed consumption, matching file identity from path to the exclusive read handle, and counts matching the pinned named-record header after recognized event/statistics lines. An active writer cannot coexist with the exclusive read handle. Unknown structures, ambiguous lines, oversized files and observed replacements are unconfirmed. No runtime end-of-report acknowledgment exists. A closed file with expected record counts can still omit trailing events after an I/O failure. A file substituted before first observation cannot be distinguished by identity alone. This design assumes an isolated profile with the pinned runtime as sole producer, and labels accepted snapshots structurally complete. The archived files stay local because runtime names or events may disclose private data.
+
+The live timing, child environment/command visibility, and target x64 Python 3.15.2 plus compatible psutil remain unverified on this host. Before any packaging or grant decision, review the exact observer interpreter/dependency pin and commission an equivalent CPU double run under that interpreter. The sidecar changes Present timing through request handling and its local observer adds CPU/I/O load. A named report is preparation evidence only. Image qualification still requires the coordinator's passed runtime gate and exact original image, receipt and result.
+
+Pinned report formatting and request order are documented in [lifecycle.cpp](https://github.com/OpenRenderCollective/OpenRemix/blob/c43ea6bdcbb3dfe18151b5a85d1079d4854f6f44/src/native/api/lifecycle.cpp#L159-L210) and [pipelines.cpp](https://github.com/OpenRenderCollective/OpenRemix/blob/c43ea6bdcbb3dfe18151b5a85d1079d4854f6f44/src/native/runtime/pipelines.cpp#L538-L572).
+
+[Source manifest and hashes](source-manifest.json)
