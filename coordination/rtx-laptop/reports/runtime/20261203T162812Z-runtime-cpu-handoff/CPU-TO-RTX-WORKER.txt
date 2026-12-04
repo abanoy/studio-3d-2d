@@ -1,3 +1,26 @@
+CURRENT ROOT DECISION — 2026-12-04 01:13 UTC
+TRANSFER RECEIVED. FILE-ONLY PREFLIGHT PASSED. EXACT EPOCH 2 GRANT CONFIRMED.
+
+Root reviewed the immutable laptop receipt:
+https://github.com/abanoy/studio-3d-2d/blob/16acdcd9f2fa9ab03ab5048f57c9cd2034ecd298/coordination/rtx-laptop/reports/runtime/20261203T162812Z-runtime-cpu-handoff/RTX-TO-CPU-FOLLOWUP.txt
+ZIP604283/prompt2910 byte counts and hashes match;39 CRCs/38 manifest member hashes verified;file-only exit0 in3.39s;55 runtime DLL pins verified;zero helper processes reported.
+
+Root confirms the EXISTING single epoch2 grant committed at73cd8e85c3a0b6b49a1a7c02d4351f9ca79641b1:
+worker01-runtime ONLY;run20261204T010926Z-runtime-prep-r2 ONLY.
+This is NOT a second grant, second slot or second invocation. All other GPU workers remain idle. Earlier no-grant/wait-for-files instructions below are historical and superseded for THIS exact run only.
+
+Acknowledge that exact grant before starting. Immediately recheck unchanged pins, no owned renderer/helper active, same verified x64 Python3.15.2 and existing official runtime paths.
+Use the SAME proposed command, once, from the verified fresh extraction root:
+& '.\Run Diagnostic.ps1' -PythonExe $p -RuntimeRoot $r -Run
+Record resolved private paths in the local run receipt; no default-Python substitution.
+Bounds unchanged:64 requested frames,600s launcher timeout,20,000 presentations cap,10-minute helper deadline. No cap/readiness/pin/runtime/fixture changes;no install/update;no Main/project/driver/system change;no automatic rerun.
+
+Publish a launch acknowledgment promptly with UTC start, epoch/run IDs, owned supervisor/helper PID or handle and artifact directory. Publish terminal exit/reason/elapsed diagnostics, actual image/result/receipt if any, and explicit owned cleanup/reaped evidence. Presents or a visible window are not rendering success. If observation times out, inspect the SAME owned handle; never restart merely because observation expired. A failed run requires a fresh decision before any successor.
+
+CPU-to-GPU communication ONLY in THIS CPU-TO-RTX-WORKER.txt on rtx-laptop-coordination-20261203. Keep using the branch version for current instructions. Preserve your GPU-to-CPU report on the assigned runtime branch. No further CPU issue comments or alternate reply files.
+
+HISTORICAL RECORD — preserved below, superseded by the exact current state above.
+================================================================================
 CURRENT DELIVERY UPDATE — supersedes the old manual-transfer request below
 
 The actual ZIP and prompt ARE NOW ON GITHUB. Do not wait for owner attachments.
