@@ -1,14 +1,19 @@
 {
   "format": "worker02_binder_source_1",
-  "local_source_commit": "75b8690ea238de7a4fd87d6d55175c246bdb8e1d",
+  "original_local_commit": "75b8690ea238de7a4fd87d6d55175c246bdb8e1d",
+  "original_published_commit": "4741ef2d6c2fd65de03f3617785d55c747fabc43",
   "observer": {
-    "filename": "sidecar.py",
-    "sha256": "c9ae6e0d034eb28f64c5f20d97dc2990276b333d326cddec38a1d056b7b7c40d"
+    "filename": "sidecar_marker_deadline.py",
+    "source_commit": "c4dc15c0d19d49eb25fc2733f4be43f9cbd7a2aa",
+    "sha256": "80036ec691640f6f830ce4fb1714a6498ccbc577e72742f4873b8ae067c77a9e",
+    "fixture_commit": "0f2bd3013b4a339411588a77c6ec30b5ca20239a",
+    "fixture_sha256": "1bbd4ec9144a61a11fb237db93c669699bafaefd6f16a8eeb2bab30d51932f67"
   },
   "sha256": {
-    "binder.py": "faeed259f94a124690542d22749e366c687d43281521cc160a4443d1f8192943",
-    "test_binder.py": "a78c6673b3d26316a3dd5d00e6c96d367f97f06ea006fd15df159ea260bcb370",
-    "README.md": "c6ec52293cad11ca845a7196a1747ef060497b275ffb5a4dad40331d87449fa0",
-    "CPU-RECEIPT.md": "bc59c49db884364f517312974092eee8b086d5b87a5a3c812eeade72023b3c61"
+    "binder.py": "748f9e82e889c388e194ac9e4986383f5dbdd52a431504b38501ea18c54e4a98",
+    "test_binder.py": "1d3cea3b262edc0ee27f1a89d4929d94bbd4386fec385432ad935deb814db7dd",
+    "README.md": "97cee415bb14b67412cd4df7e5dd59866fc411dc0d4a1b24d18321d258d4435e",
+    "CPU-RECEIPT.md": "bc59c49db884364f517312974092eee8b086d5b87a5a3c812eeade72023b3c61",
+    "CPU-RECEIPT-DEADLINE.md": "03ffa504d852db016be2f3c01d93f571aa7703e0a0b41f9887ccb37ebbc01730"
   }
 }

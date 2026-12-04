@@ -11,7 +11,7 @@ The static JSON plan has exactly these fields.
 | Field | Value |
 | --- | --- |
 | portable, runtime, results, state | Absolute paths. Use the extracted RTX Lighting directory, pinned runtime directory, fresh empty results sibling of RTX Lighting, and persistent state root. |
-| sidecar | Absolute path to the frozen observer with the SHA-256 recorded in binder.SIDECAR. |
+| sidecar | Absolute path ending in `sidecar_marker_deadline.py`, with the SHA-256 recorded in binder.SIDECAR. |
 | launcher_python, launcher_sha256 | Independently verified renderer Python 3.15.2 path and executable hash. |
 | observer_python, observer_sha256, observer_dll_sha256 | Exact x64 Python 3.10.1 path and executable plus adjacent python310.dll hashes. |
 | psutil_root, psutil_files | Actual psutil 5.9.5 package directory and mapping from relative code/native filenames to SHA-256, as returned by code_files. Include any existing package bytecode. |
@@ -34,11 +34,11 @@ Future CLI shape for review:
 
 The binder records an exclusive, flushed claim before launch, keyed by commit, epoch, and run. A collision or partial claim requires reconciliation. Preserve the claim, binding, observer output, and launcher evidence. The binder calls the unchanged launcher once with the original r2 bounds of 64 requested frames, 20,000 presentations and 600 seconds. It retains the launcher handle and binds a unique direct render child using process identity, executable, arguments, CWD, fresh job/profile identity, and effective environment. Discovery expires after 25 seconds and the binder refuses observer dispatch at or beyond helper age 30 seconds. File verification by the original launcher consumes part of the discovery budget. A conservative miss stays a miss.
 
-The frozen observer controls the 30/110 second slots, two-second admission tolerance, ten-second collection deadline, 128 KiB each and 256 KiB total. It rechecks process state and suppresses the next snapshot after the first unconfirmed result. The binder does not wait for a new manual review of dynamic PIDs. It serializes the binding once and passes the digest over the approved local invocation. It does not create request markers directly. The claim JSONL has flushed phases for launcher intent/spawn, binding, observer intent/spawn, and terminal observations. The original launcher owns renderer cleanup. Binder receipts explicitly require independent owned-tree cleanup confirmation before lease release. An ambiguous spawn, timeout, interrupted receipt, or profile replacement requires manual reconciliation. Preserve files and never clear the claim to rerun.
+The deadline observer controls the 30/110 second slots, two-second admission tolerance, ten-second collection deadline, 128 KiB each and 256 KiB total. It rechecks process state and suppresses the next snapshot after the first unconfirmed result. The binder does not wait for a new manual review of dynamic PIDs. It serializes the binding once and passes the digest over the approved local invocation. It does not create request markers directly. The claim JSONL has flushed phases for launcher intent/spawn, binding, observer intent/spawn, and terminal observations. The original launcher owns renderer cleanup. Binder receipts explicitly require independent owned-tree cleanup confirmation before lease release. An ambiguous spawn, timeout, interrupted receipt, or profile replacement requires manual reconciliation. Preserve files and never clear the claim to rerun.
 
 ## Live approval issues
 
-The frozen observer checks the +2 second limit before calling issue(), whose final binding check and file creation can cross the boundary. A CPU test reproduces marker creation after 32 seconds using a simulated clock and a temporary fake profile. The binder leaves the observer unchanged. Strict marker-time enforcement is an open live-approval issue. The binder hands off to a separate observer process, which takes its own job/profile identity baseline. The reviewed state and extraction directories must remain under single-operator control across that handoff.
+The separately reviewed deadline observer at source commit `c4dc15c0d19d49eb25fc2733f4be43f9cbd7a2aa` checks elapsed time after final identity and stale-file validation, immediately before the exclusive-create attempt. It records elapsed time before and after the call. A measured overrun stays unconfirmed, leaves the marker, and suppresses the next slot. The last pre-create check cannot prove the exact on-disk creation time. The binder hands off to a separate observer process, which takes its own job/profile identity baseline. The reviewed state and extraction directories must remain under single-operator control across that handoff.
 
 Structural completeness does not attest runtime success or guarantee all trailing events were written. Collection limits do not cap the runtime's own report allocation or write. No receipt from this package qualifies GPU, HAS integration, or an active pathtrace backend.
 
@@ -48,5 +48,5 @@ Run from this directory with the pinned observer command:
 
     <observer-python> -B -m unittest -v
 
-Place the reviewed observer at the sibling worker03-pipeline-sidecar/sidecar.py path for the two frozen-observer fixtures. The other fixtures double launch and process discovery. All marker files are confined to temporary fake profiles.
+Place the reviewed observer at the sibling `worker03-pipeline-sidecar/sidecar_marker_deadline.py` path for the two deadline-observer fixtures. The other fixtures double launch and process discovery. All marker files are confined to temporary fake profiles.
 

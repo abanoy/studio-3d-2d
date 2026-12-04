@@ -13,7 +13,8 @@ import time
 
 import psutil
 
-SIDECAR = "c9ae6e0d034eb28f64c5f20d97dc2990276b333d326cddec38a1d056b7b7c40d"
+SIDECAR_FILENAME = "sidecar_marker_deadline.py"
+SIDECAR = "80036ec691640f6f830ce4fb1714a6498ccbc577e72742f4873b8ae067c77a9e"
 ARCHIVE = "8f806f293809691f77f04629e743912a756ba4073fe4faffe19bfcb98e312f29"
 PINS = {
     "has-openremix.exe": "d77bdf7e220e763136cfe192223a9789bf66c0ff16c5643d0c2c7b2b08b748ec",
@@ -132,6 +133,8 @@ class Plan:
             raise Refused("psutil package inventory mismatch")
         pinned(self.launcher_python, data["launcher_sha256"])
         pinned(checked(Path(__file__).absolute()), data["binder_sha256"])
+        if self.sidecar.name != SIDECAR_FILENAME:
+            raise Refused("deadline observer filename mismatch")
         pinned(self.sidecar, SIDECAR)
         for name, pin in PINS.items():
             pinned(checked(self.portable/name), pin)

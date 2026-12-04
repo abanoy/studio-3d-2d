@@ -156,10 +156,10 @@ class BinderTests(unittest.TestCase):
         self.assertTrue(phases[-1]["cleanup_confirmation_required"])
 
 
-class FrozenObserverTests(unittest.TestCase):
+class DeadlineObserverTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        path = Path(__file__).resolve().parent.parent/"worker03-pipeline-sidecar"/"sidecar.py"
+        path = Path(__file__).resolve().parent.parent/"worker03-pipeline-sidecar"/b.SIDECAR_FILENAME
         b.pinned(path, b.SIDECAR)
         spec = importlib.util.spec_from_file_location("pinned_observer_cpu_fixture", path)
         cls.sidecar = importlib.util.module_from_spec(spec)
@@ -194,12 +194,12 @@ class FrozenObserverTests(unittest.TestCase):
                 self.assertEqual(marker, writes)
                 self.assertEqual(attempts, int(writes))
 
-    def test_known_gap_delayed_last_validation_crosses_slot_before_marker(self):
+    def test_delayed_last_validation_refuses_before_marker(self):
         elapsed, result, marker, attempts = self.trial(31.9, .2)
         self.assertGreater(elapsed, 32)
         self.assertEqual([r["state"] for r in result], ["unconfirmed"])
-        self.assertTrue(marker, "known frozen-observer timing gap")
-        self.assertEqual(attempts, 1)
+        self.assertFalse(marker)
+        self.assertEqual(attempts, 0)
 
 
 if __name__ == "__main__":

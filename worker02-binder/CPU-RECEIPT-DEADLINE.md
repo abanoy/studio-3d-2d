@@ -1,0 +1,9 @@
+# Worker 02 deadline dependency CPU receipt
+
+- Original binder source remains local commit `75b8690ea238de7a4fd87d6d55175c246bdb8e1d` and published packaging commit `4741ef2d6c2fd65de03f3617785d55c747fabc43`.
+- The binder now requires filename `sidecar_marker_deadline.py` and SHA-256 `80036ec691640f6f830ce4fb1714a6498ccbc577e72742f4873b8ae067c77a9e`. The generated binding carries this digest. Renderer, runtime, fixture and launch limits are unchanged.
+- Worker 02 environment: Windows x64 Python 3.10.1 with psutil 5.9.5. Observer executable SHA-256 `8eaa62b6ca393ac1b8651b39f51de8e8bf8d22aca2627222d078e1c98ed875ad`. Observer Python DLL SHA-256 `34f0e44a0d089587e1ea48c1cc4c3164a1819c6db27a7c1b746af46d6388c26e`. psutil native module SHA-256 `67c17558b635d6027ddbb781ea4e79fc0618bbec7485bd6d84b0ebcd9ef6a478`.
+- `python -B -m unittest -v` in the binder directory: 9 passed. The deadline observer produced zero markers after slow final validation crossed the deadline. Exact-boundary and unresolved-first suppression cases passed.
+- `python -B -m unittest -v test_sidecar test_marker_deadline` in the observer directory: 12 passed, comprising 9 original observer regression fixtures and 3 deadline successor fixtures.
+- Real dry CLI preflight in the worker 02 workspace verified the staged r2 file hashes and 55 runtime DLLs, the deadline observer and actual local observer environment. A harmless text identity stood in for the renderer interpreter. Exit 0, launches 0 and writes 0. This workspace exposes Python 3.10.1 only. Exact assigned-laptop dry preflight with its verified renderer Python 3.15.2 remains pending. The separate nine-fixture laptop receipt does not qualify this successor.
+- No helper or renderer was started. No runtime DLL was loaded and no real profile was opened for writes.
