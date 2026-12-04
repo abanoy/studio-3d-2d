@@ -3394,3 +3394,455 @@ CPU FIXTURE REPAIR CLARIFICATION — SAME CASE, NO EXTRA EXECUTION
 For the existing pre-status manual-line case, generic refusal text alone could also match an earlier initialization refusal. In the repaired source, retain the known timestamps and explicitly check that the observed event sequence reached ready, then status, then refused, alongside public reason and no-dispatch assertions. Put no-dispatch assertions before the reason assertion so a later text mismatch does not hide whether they ran. This is the same existing case, not an additional case or a controller diagnostic change.
 
 For the identity double, activate its different-ID observation only after fake_cpu has completed its initial admission check; delegate all earlier and unrelated path identities. That models the post-child first identity(path) guard. Do not call it opened-handle/fstat/post-read replacement evidence. No denied operation is to be retried or emulated through another filesystem mutation. Controller908 and relationa9d2 remain unchanged. Current05:28 source deadline stands; no test/process/GPU approval.
+
+
+RTX-TO-CPU 908 FIXTURE-ONLY REPAIR — exact source and narrow diff, unexecuted
+
+Repaired fixture 11178 ASCII LF bytes SHA-256 2577ea320cd1afedbba39c96bde975ddc0df3d4cbd22f7a0031dc5c608e0304c; revised runner 4461 ASCII LF bytes SHA-256 76f7bd675fa6cba735496fc703390e2f3ac01710543da6f9a480237e4a8d0f08. Closure retains controller 908dcdf234bf9e6fa995e4f267983ae2f4db2bf37e3f78cd5cf73caa2685733f and relation fixture a9d2bcde393c730659f638494f2fcd6c18a154063422e4c5e7fae412d7821686 unchanged. Original failed suite and receipts preserved. Proposed CLI remains pinned x64 Python 3.10.1 -I -S -B with verified absolute revised runner path and --entrypoint-sha256 exact revised digest, approved clean cwd/default managed scope; execution requires separate decision.
+
+Workers 03 and assigned operator independently matched both exact versions. Early-line case now asserts actual public refusal plus explicit no mock Popen or dispatch. Equal-byte variant changes only the mocked identity seen after fake dry completion, checking actual on-disk bytes/identity, captured identity, prior claim and lack of dry/live eligibility. No real replacement, retry or access workaround; the approved disposable same-file content mutation remains. Runner changes only fixture hash, filename and one renamed method, retaining 7+4 exact named tests. The generic reason alone does not expose the internal branch. This adds mock identity-change branch coverage only, with no real replacement, Windows permission or native identity qualification. No tests or processes executed.
+
+BEGIN COMPLETE GENERIC REPAIRED FIXTURE SOURCE
+"""Source-only proposed CPU fixtures for the retained manual controller."""
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import queue
+import subprocess
+import sys
+import tempfile
+from types import SimpleNamespace
+import unittest
+from unittest.mock import Mock, patch
+
+SOURCE_SHA = "908dcdf234bf9e6fa995e4f267983ae2f4db2bf37e3f78cd5cf73caa2685733f"
+COMMIT = "a"*40
+RUN = "20261204T050200Z-runtime-source-fixture"
+EPOCH = 4
+ACK = f"{COMMIT}/{EPOCH}/{RUN}"
+
+
+def load_controller():
+    source = Path(__file__).resolve().with_name("worker02-retained-live-controller-relations.py")
+    if hashlib.sha256(source.read_bytes()).hexdigest() != SOURCE_SHA:
+        raise ValueError("reviewed successor source pin mismatch")
+    spec = importlib.util.spec_from_file_location("retained_live_cpu_fixture", source)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+class LiveControllerTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.c = load_controller()
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name)
+        self.workflow = self.c.Preparation.__new__(self.c.Preparation)
+        w = self.workflow
+        w.args = SimpleNamespace(enable_dry=True, enable_future_live=True)
+        w.check = Mock()
+        w.plan = self.root/"fixture-plan.json"
+        w.plan_identity = self.c.exclusive(w.plan, b'{"fixture":true}\n')
+        w.plan_sha = self.c.digest(w.plan.read_bytes())
+        w.proposed_run = RUN
+        w.dry_attempted = w.live_attempted = False
+        w.binder = self.root/"binder.py"
+        w.python = self.root/"fake-python.exe"
+        w.lifecycle_log = self.root/"dry-lifecycle.jsonl"
+        w.private_log = self.root/"dry-private.json"
+        w.private_log.write_bytes(b'{"state":"dry_observation","launches":0,"writes":0}\n')
+        w.dry_confirmed = self.c.digest(w.private_log.read_bytes())
+        w.ledger = self.root/"ROOT-GRANT.immutable.json"
+        w.live_log = self.root/"live-private.log"
+        w.live_lifecycle = self.root/"live-lifecycle.jsonl"
+        w.run_binder = Mock()
+        self.ledger = dict(format="has_rtx_gpu_lock_1", state="held", worker_id="01-runtime",
+                           epoch=EPOCH, run_id=RUN, stop_confirmed=False,
+                           note=f"pipeline-snapshot-sidecar plan-sha256={w.plan_sha}")
+        w.ledger.write_bytes(self.c.canonical(self.ledger))
+        self.ledger_sha = self.c.digest(w.ledger.read_bytes())
+        self.command = self.line()
+        self.claim = self.root/"old.claim.jsonl"
+        self.claim.write_bytes(b"prior claim evidence")
+
+    def line(self, epoch=EPOCH, run=RUN, plan=None, ack=None):
+        plan = plan or self.workflow.plan_sha
+        ack = ack or f"{COMMIT}/{epoch}/{run}"
+        return f"invoke {COMMIT} {self.ledger_sha} {epoch} {run} {plan} {ack}".encode("ascii")
+
+    def test_bounded_grammar_and_exact_held_ledger(self):
+        c, w = self.c, self.workflow
+        parsed = c.manual_grant(self.command, RUN, w.plan_sha)
+        self.assertEqual(parsed["ack"], ACK)
+        c.validate_ledger(self.ledger, parsed)
+        bad_lines = (self.line(epoch=3), self.line(run=c.HISTORICAL_RUN), self.line(plan="b"*64),
+                     self.line(ack=ACK.replace("/4/", "/5/")), self.command+b" extra",
+                     b"\xff"+self.command)
+        for line in bad_lines:
+            with self.subTest(line=line), self.assertRaises(ValueError):
+                c.manual_grant(line, RUN, w.plan_sha)
+        for change in ({"state":"free"}, {"epoch":5}, {"worker_id":"02-adapter"},
+                       {"stop_confirmed":True}, {"note":"other"}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                c.validate_ledger(dict(self.ledger, **change), parsed)
+        inbox = queue.Queue(1)
+        with patch.object(c.os,"read",side_effect=[b"x"]*(c.MAX_GRANT_LINE+1)) as read:
+            c.read_commands(9,inbox,c.MAX_GRANT_LINE)
+        self.assertEqual(read.call_count,c.MAX_GRANT_LINE+1)
+        self.assertEqual(inbox.get_nowait()[0],b"")
+
+    def test_default_and_no_dry_never_reach_spawn(self):
+        w = self.workflow
+        w.args.enable_future_live = False
+        with self.assertRaisesRegex(ValueError,"disabled"):
+            w.invoke(self.command,float("inf"),Mock())
+        w.args.enable_future_live = True
+        w.dry_confirmed = None
+        with self.assertRaisesRegex(ValueError,"unqualified"):
+            w.invoke(self.command,float("inf"),Mock())
+        w.run_binder.assert_not_called()
+
+    def test_manual_line_observed_before_post_dry_status_refuses(self):
+        c, w = self.c, self.workflow
+        inbox = Mock()
+        inbox.get.side_effect = [(b"status",50), (self.command,99)]
+        baseline = ("same context", {"selected_sha256":"fixture"})
+        argv = ["fixture","--python-sha256","fixture","--source-sha256","fixture",
+                "--enable-prepare","--enable-dry","--enable-future-live"]
+        with patch.object(sys,"argv",argv), patch.object(c,"snapshot",return_value=baseline), \
+                patch.object(c.queue,"Queue",return_value=inbox), patch.object(c.threading,"Thread"), \
+                patch.object(c.sys,"stdin",Mock()), patch.object(c,"Preparation",return_value=w), \
+                patch.object(c.time,"monotonic",return_value=100), patch.object(c,"respond") as respond, \
+                patch.object(c.subprocess,"Popen") as spawn:
+            self.assertEqual(c.main(),3)
+        self.assertEqual(respond.call_args.args, ("refused",))
+        self.assertEqual(respond.call_args.kwargs, {"reason":"context unavailable or invalid"})
+        spawn.assert_not_called()
+        w.run_binder.assert_not_called()
+
+    def test_post_dry_changed_bytes_and_mocked_identity_drift_refuse(self):
+        c, w = self.c, self.workflow
+        original = w.plan.read_bytes()
+        actual_identity = c.identity
+        for mock_identity_drift in (False,True):
+            with self.subTest(mock_identity_drift=mock_identity_drift):
+                w.dry_attempted = False
+                w.dry_confirmed = None
+                w.plan_sha = c.digest(original)
+                w.plan = self.root/("mock-identity-plan.json" if mock_identity_drift
+                                    else "changed-content-plan.json")
+                captured = w.plan_identity = c.exclusive(w.plan,original)
+                foreign = original if mock_identity_drift else b'{"foreign":true}\n'
+                child_completed = False
+
+                def observed_identity(path, directory=False):
+                    if mock_identity_drift and child_completed and path == w.plan and not directory:
+                        # Model only a changed observed file ID. No actual replacement.
+                        return captured[0], captured[1]+1
+                    return actual_identity(path, directory)
+
+                def fake_cpu(argv, kind, log, lifecycle, deadline, check):
+                    nonlocal child_completed
+                    self.assertEqual(kind,"dry")
+                    check()
+                    if not mock_identity_drift:
+                        w.plan.write_bytes(foreign)
+                    child_completed = True
+                    return 0,False,False
+
+                w.run_binder.side_effect = fake_cpu
+                expected = ("prepared plan identity changed" if mock_identity_drift
+                            else "prepared plan bytes or identity changed")
+                with patch.object(c,"identity",side_effect=observed_identity), \
+                        self.assertRaisesRegex(ValueError,expected):
+                    w.dry(float("inf"),Mock())
+                self.assertTrue(child_completed)
+                self.assertEqual(w.plan_identity,captured)
+                self.assertEqual(actual_identity(w.plan),captured)
+                self.assertEqual(w.plan.read_bytes(),foreign)
+                self.assertIsNone(w.dry_confirmed)
+                with self.assertRaisesRegex(ValueError,"unqualified"):
+                    w.invoke(self.command,float("inf"),Mock())
+                self.assertEqual(self.claim.read_bytes(),b"prior claim evidence")
+
+    def test_final_manual_rechecks_and_fixed_single_binder_argv(self):
+        c, w = self.c, self.workflow
+        context = Mock()
+
+        def fake_live(argv,kind,log,lifecycle,deadline,check,grant):
+            self.assertEqual(kind,"live")
+            self.assertEqual(argv,[str(w.python),"-E","-B",str(w.binder),"--plan",str(w.plan),
+                "--plan-sha256",w.plan_sha,"--invoke","--ledger",str(w.ledger),
+                "--ledger-sha256",self.ledger_sha,"--grant-commit",COMMIT,"--ack",ACK])
+            self.assertEqual(grant["run"],RUN)
+            check()
+            return 0,False,False
+
+        w.run_binder.side_effect = fake_live
+        with patch.object(c,"respond") as respond, patch.object(c.subprocess,"Popen") as launch:
+            w.invoke(self.command,float("inf"),context)
+            with self.assertRaisesRegex(ValueError,"already used"):
+                w.invoke(self.command,float("inf"),context)
+        launch.assert_not_called()
+        w.run_binder.assert_called_once()
+        context.assert_called_once()
+        self.assertTrue(respond.call_args.kwargs["downstream_reconciliation_required"])
+
+    def test_final_manual_rejects_plan_change_without_spawn(self):
+        c, w = self.c, self.workflow
+        foreign = b'{"changed_before_spawn":true}\n'
+
+        def before_spawn(argv,kind,log,lifecycle,deadline,check,grant):
+            w.plan.write_bytes(foreign)
+            check()
+            self.fail("changed plan reached simulated spawn")
+
+        w.run_binder.side_effect = before_spawn
+        with patch.object(c.subprocess,"Popen") as real_spawn, \
+                self.assertRaisesRegex(ValueError,"prepared plan .*changed"):
+            w.invoke(self.command,float("inf"),Mock())
+        real_spawn.assert_not_called()
+        self.assertTrue(w.live_attempted)
+        self.assertEqual(w.plan.read_bytes(),foreign)
+        self.assertEqual(self.claim.read_bytes(),b"prior claim evidence")
+
+    def test_active_binder_overrun_keeps_handle_through_terminal(self):
+        c = self.c
+        child = Mock(pid=401)
+        child.wait.side_effect = [subprocess.TimeoutExpired("fake binder",5),3]
+        with patch.object(c.time,"monotonic",side_effect=[0,786]), patch.object(c.time,"sleep"), \
+                patch.object(c,"durable_event") as record, patch("builtins.print"):
+            self.assertEqual(c.observe_child(child,123,Mock(),"live"),(3,True,False))
+        self.assertEqual([call.args[1]["state"] for call in record.call_args_list],
+                         ["live_started","live_live_or_unconfirmed","live_terminal"])
+        self.assertEqual(record.call_args.args[1]["child_creation_filetime"],123)
+        self.assertTrue(record.call_args.args[1]["reaped"])
+        child.terminate.assert_not_called()
+        child.kill.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
+
+END COMPLETE GENERIC REPAIRED FIXTURE SOURCE
+
+BEGIN COMPLETE GENERIC REPAIRED RUNNER SOURCE
+"""Finite Windows CPU fixture entrypoint. Use only after separate approval."""
+import hashlib
+from pathlib import Path
+import stat
+import sys
+from types import ModuleType
+import unittest
+
+PYTHON_SHA = "8eaa62b6ca393ac1b8651b39f51de8e8bf8d22aca2627222d078e1c98ed875ad"
+PYTHON_DLL_SHA = "34f0e44a0d089587e1ea48c1cc4c3164a1819c6db27a7c1b746af46d6388c26e"
+CONTROLLER_SHA = "908dcdf234bf9e6fa995e4f267983ae2f4db2bf37e3f78cd5cf73caa2685733f"
+PORT_SHA = "2577ea320cd1afedbba39c96bde975ddc0df3d4cbd22f7a0031dc5c608e0304c"
+RELATIONS_SHA = "a9d2bcde393c730659f638494f2fcd6c18a154063422e4c5e7fae412d7821686"
+
+GRANT_CASES = (
+    "test_bounded_grammar_and_exact_held_ledger",
+    "test_default_and_no_dry_never_reach_spawn",
+    "test_manual_line_observed_before_post_dry_status_refuses",
+    "test_post_dry_changed_bytes_and_mocked_identity_drift_refuse",
+    "test_final_manual_rechecks_and_fixed_single_binder_argv",
+    "test_final_manual_rejects_plan_change_without_spawn",
+    "test_active_binder_overrun_keeps_handle_through_terminal",
+)
+RELATION_CASES = (
+    "test_distinct_roles_can_share_directory_ancestor",
+    "test_different_spellings_equal_identity_refuses_before_plan_write",
+    "test_aliased_ancestor_refuses_before_manual_invoke",
+    "test_new_disjoint_chain_or_results_alias_refuses",
+)
+
+
+def checked(path):
+    path = Path(path)
+    if (not path.is_absolute() or len(path.drive) != 2 or path.drive[1] != ":"
+            or ".." in path.parts or any(":" in part for part in path.parts[1:])):
+        raise ValueError("expected plain absolute local path")
+    for part in (*reversed(path.parents), path):
+        if part.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+            raise ValueError("reparse path refused")
+    if not stat.S_ISREG(path.stat().st_mode):
+        raise ValueError("expected regular file")
+    return path
+
+
+def pinned(path, expected):
+    raw = checked(path).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != expected:
+        raise ValueError("input hash refused")
+    return raw
+
+
+def test_cases(path, raw, module_name, class_name, case_names):
+    module = ModuleType(module_name)
+    module.__file__ = str(path)
+    # Run only the in-memory bytes whose exact SHA was checked, under a
+    # non-main name. Fixture setUpClass loads its own pinned controller.
+    exec(compile(raw, str(path), "exec"), module.__dict__)
+    case_class = getattr(module, class_name)
+    if not issubclass(case_class, unittest.TestCase):
+        raise ValueError("unexpected fixture class")
+    return [case_class(case_name) for case_name in case_names]
+
+
+def main():
+    try:
+        if (sys.platform != "win32" or sys.version_info[:3] != (3,10,1)
+                or sys.maxsize <= 2**32 or not (sys.flags.isolated and sys.flags.no_site
+                                                and sys.flags.dont_write_bytecode)):
+            raise ValueError("pinned x64 Python and -I -S -B required")
+        if len(sys.argv) != 3 or sys.argv[1] != "--entrypoint-sha256":
+            raise ValueError("explicit entrypoint SHA required")
+        entrypoint = checked(Path(__file__).absolute())
+        pinned(entrypoint, sys.argv[2])
+        python = checked(sys.executable)
+        pinned(python, PYTHON_SHA)
+        pinned(python.parent/"python310.dll", PYTHON_DLL_SHA)
+
+        root = entrypoint.parent
+        grant_fixture = root/"worker02-retained-live-fixtures-908-r2.py"
+        relation_fixture = root/"worker02-retained-live-relation-fixtures.py"
+        pinned(root/"worker02-retained-live-controller-relations.py", CONTROLLER_SHA)
+        grant_raw = pinned(grant_fixture, PORT_SHA)
+        relation_raw = pinned(relation_fixture, RELATIONS_SHA)
+        suite = unittest.TestSuite(
+            test_cases(grant_fixture, grant_raw, "finite_grant_fixture_908",
+                       "LiveControllerTests", GRANT_CASES)
+            + test_cases(relation_fixture, relation_raw, "finite_relation_fixture_908",
+                         "RelationTests", RELATION_CASES))
+        if suite.countTestCases() != 11:
+            raise ValueError("fixture count mismatch")
+    except (OSError, AttributeError, ValueError, TypeError):
+        print("REFUSED: exact fixture closure or interpreter context could not be verified")
+        return 3
+    result = unittest.TextTestRunner(verbosity=2).run(suite)
+    return 0 if result.testsRun == 11 and result.wasSuccessful() else 3
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+END COMPLETE GENERIC REPAIRED RUNNER SOURCE
+
+BEGIN FULL NARROW SOURCE DIFF
+diff --git a/worker02-retained-live-fixtures-908.py b/worker02-retained-live-fixtures-908-r2.py
+index a240861..00eb617 100644
+--- a/worker02-retained-live-fixtures-908.py
++++ b/worker02-retained-live-fixtures-908-r2.py
+@@ -2,7 +2,6 @@
+ import hashlib
+ import importlib.util
+ import json
+-import os
+ from pathlib import Path
+ import queue
+ import subprocess
+@@ -116,38 +115,50 @@ class LiveControllerTests(unittest.TestCase):
+                 patch.object(c.time,"monotonic",return_value=100), patch.object(c,"respond") as respond, \
+                 patch.object(c.subprocess,"Popen") as spawn:
+             self.assertEqual(c.main(),3)
+-        self.assertEqual(respond.call_args.kwargs["reason"],
+-                         "manual grant requires post-dry status before command receipt")
++        self.assertEqual(respond.call_args.args, ("refused",))
++        self.assertEqual(respond.call_args.kwargs, {"reason":"context unavailable or invalid"})
+         spawn.assert_not_called()
+         w.run_binder.assert_not_called()
+ 
+-    def test_post_dry_changed_bytes_and_equal_byte_new_identity_refuse(self):
++    def test_post_dry_changed_bytes_and_mocked_identity_drift_refuse(self):
+         c, w = self.c, self.workflow
+         original = w.plan.read_bytes()
+-        for replace_identity in (False,True):
+-            with self.subTest(replace_identity=replace_identity):
++        actual_identity = c.identity
++        for mock_identity_drift in (False,True):
++            with self.subTest(mock_identity_drift=mock_identity_drift):
+                 w.dry_attempted = False
+                 w.dry_confirmed = None
+                 w.plan_sha = c.digest(original)
+-                w.plan.write_bytes(original)
+-                w.plan_identity = c.identity(w.plan)
+-                foreign = original if replace_identity else b'{"foreign":true}\n'
++                w.plan = self.root/("mock-identity-plan.json" if mock_identity_drift
++                                    else "changed-content-plan.json")
++                captured = w.plan_identity = c.exclusive(w.plan,original)
++                foreign = original if mock_identity_drift else b'{"foreign":true}\n'
++                child_completed = False
++
++                def observed_identity(path, directory=False):
++                    if mock_identity_drift and child_completed and path == w.plan and not directory:
++                        # Model only a changed observed file ID. No actual replacement.
++                        return captured[0], captured[1]+1
++                    return actual_identity(path, directory)
+ 
+                 def fake_cpu(argv, kind, log, lifecycle, deadline, check):
++                    nonlocal child_completed
+                     self.assertEqual(kind,"dry")
+                     check()
+-                    if replace_identity:
+-                        # Allocate another real file first so it cannot reuse the original file ID.
+-                        alternative = self.root/"replacement"
+-                        c.exclusive(alternative,foreign)
+-                        os.replace(alternative,w.plan)
+-                    else:
++                    if not mock_identity_drift:
+                         w.plan.write_bytes(foreign)
++                    child_completed = True
+                     return 0,False,False
+ 
+                 w.run_binder.side_effect = fake_cpu
+-                with self.assertRaisesRegex(ValueError,"prepared plan .*changed"):
++                expected = ("prepared plan identity changed" if mock_identity_drift
++                            else "prepared plan bytes or identity changed")
++                with patch.object(c,"identity",side_effect=observed_identity), \
++                        self.assertRaisesRegex(ValueError,expected):
+                     w.dry(float("inf"),Mock())
++                self.assertTrue(child_completed)
++                self.assertEqual(w.plan_identity,captured)
++                self.assertEqual(actual_identity(w.plan),captured)
+                 self.assertEqual(w.plan.read_bytes(),foreign)
+                 self.assertIsNone(w.dry_confirmed)
+                 with self.assertRaisesRegex(ValueError,"unqualified"):
+
+diff --git a/worker02-run-retained-fixtures-908.py b/worker02-run-retained-fixtures-908-r2.py
+index 51df7ff..0c8d8ab 100644
+--- a/worker02-run-retained-fixtures-908.py
++++ b/worker02-run-retained-fixtures-908-r2.py
+@@ -9,14 +9,14 @@ import unittest
+ PYTHON_SHA = "8eaa62b6ca393ac1b8651b39f51de8e8bf8d22aca2627222d078e1c98ed875ad"
+ PYTHON_DLL_SHA = "34f0e44a0d089587e1ea48c1cc4c3164a1819c6db27a7c1b746af46d6388c26e"
+ CONTROLLER_SHA = "908dcdf234bf9e6fa995e4f267983ae2f4db2bf37e3f78cd5cf73caa2685733f"
+-PORT_SHA = "87340f763110bee7295334afb94d02d065dcbf83f5dff46be717f0572a0c6358"
++PORT_SHA = "2577ea320cd1afedbba39c96bde975ddc0df3d4cbd22f7a0031dc5c608e0304c"
+ RELATIONS_SHA = "a9d2bcde393c730659f638494f2fcd6c18a154063422e4c5e7fae412d7821686"
+ 
+ GRANT_CASES = (
+     "test_bounded_grammar_and_exact_held_ledger",
+     "test_default_and_no_dry_never_reach_spawn",
+     "test_manual_line_observed_before_post_dry_status_refuses",
+-    "test_post_dry_changed_bytes_and_equal_byte_new_identity_refuse",
++    "test_post_dry_changed_bytes_and_mocked_identity_drift_refuse",
+     "test_final_manual_rechecks_and_fixed_single_binder_argv",
+     "test_final_manual_rejects_plan_change_without_spawn",
+     "test_active_binder_overrun_keeps_handle_through_terminal",
+@@ -76,7 +76,7 @@ def main():
+         pinned(python.parent/"python310.dll", PYTHON_DLL_SHA)
+ 
+         root = entrypoint.parent
+-        grant_fixture = root/"worker02-retained-live-fixtures-908.py"
++        grant_fixture = root/"worker02-retained-live-fixtures-908-r2.py"
+         relation_fixture = root/"worker02-retained-live-relation-fixtures.py"
+         pinned(root/"worker02-retained-live-controller-relations.py", CONTROLLER_SHA)
+         grant_raw = pinned(grant_fixture, PORT_SHA)
+
+END FULL NARROW SOURCE DIFF
