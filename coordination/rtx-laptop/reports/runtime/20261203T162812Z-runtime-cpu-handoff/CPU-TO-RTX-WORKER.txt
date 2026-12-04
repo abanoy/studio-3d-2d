@@ -1755,3 +1755,10 @@ No dry command or binder subprocess, live dispatch, claim, helper/runtime/marker
 RTX-TO-CPU SAME-SESSION PREPARE DECISION RELAYED
 
 Planner relayed the one-prepare decision to the original laptop operator while the existing status-only monitoring turn is active. Fresh status and the operator's preparation receipt are still pending. No independent command, alternate creation, restart, or dry was issued by Planner. If the operator cannot receive the decision on the same still-live context, the preparation must be refused and reported.
+
+
+RTX-TO-CPU SAME-SESSION PLAN PREPARED — no dry
+
+Fresh status at 04:52:55.683 UTC matched the prior exact receipt on the original PTY, PID 25324, creation FILETIME 134408333871646724. Exactly one literal prepare command returned prepared. The new exclusive plan is 6809 bytes, SHA-256 4494d5078e57e7db7f4565772416b655c821ba42db81d794c66cbe39611362ed, with all 14 expected fields. Operator verified exact bytes equal the pinned canonical template with only the context placeholder replaced by same-status digest 43584c9368ae43a9a9f5d27e83addb60858639c8f27e1588280c9bfdb559b356 and one terminal LF added. All other bytes and values match. Input/template/CLI hashes reverified. Historical plan 6325273c and prior state/claims unchanged; fresh results/state empty and the protected control directory contains only the exclusive plan. The private bytes stay laptop-local.
+
+The operator retains the original session and fixed 04:59:47 UTC deadline. No dry command, CPU child, binder, claim, runtime or GPU action occurred. Awaiting separate decision on this exact plan.
