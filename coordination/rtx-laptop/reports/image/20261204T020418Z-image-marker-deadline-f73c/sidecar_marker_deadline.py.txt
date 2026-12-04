@@ -1,0 +1,369 @@
+"""Windows-only observer for the pinned OpenRemix r2 preparation report."""
+import argparse
+import ctypes
+from ctypes import wintypes
+import hashlib
+import json
+import math
+import msvcrt
+import os
+from pathlib import Path
+import re
+import stat
+import time
+
+import psutil
+
+CAP = 128 * 1024
+TIMES = (30, 110)
+PINS = {
+    "has-openremix.exe": "d77bdf7e220e763136cfe192223a9789bf66c0ff16c5643d0c2c7b2b08b748ec",
+    "launch.py": "99e7ef222acde4e4e022ddcd4837e8d89e75471d640170227eb784ea89954dfc",
+    "runtime-pin.json": "21bb24909131fdde78d7d90f57397b0227d2ec5a8cddf0fce78f04601bb653b4",
+    "fixtures/neutral-room.hasrtx": "3d326cba8c0b8c0a32d7bc5bd8465be150512eee71e7ff3de1ebd4f7f0524ba4",
+}
+OPT_IN = "I_ACCEPT_UNTESTED_GPU_EXECUTION"
+HEADER = re.compile(
+    rb"# pipelines requested (\d+), created (\d+), failed (\d+), reused \d+, "
+    rb"deduplicated \d+, cache hits \d+; compile time \d+ ms summed over \d+ workers; cache (?:not )?loaded"
+)
+COLUMNS = b"# queued started finished compile(ms) hit name, and events (milliseconds since the service started)"
+FINISHED = re.compile(rb" *\d+ +\d+ +\d+ +\d+ +(hit |miss) (.+)")
+PENDING = re.compile(rb" *\d+ +(queued|running) +(.+)")
+EVENT_PREFIX = re.compile(rb" *\d+ # ")
+
+create_file = ctypes.WinDLL("kernel32", use_last_error=True).CreateFileW
+create_file.argtypes = (wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD, wintypes.LPVOID,
+                        wintypes.DWORD, wintypes.DWORD, wintypes.HANDLE)
+create_file.restype = wintypes.HANDLE
+close_handle = ctypes.WinDLL("kernel32", use_last_error=True).CloseHandle
+close_handle.argtypes = (wintypes.HANDLE,)
+close_handle.restype = wintypes.BOOL
+
+
+class Refused(ValueError):
+    pass
+
+
+def path_checked(path):
+    raw = Path(path)
+    if (not raw.is_absolute() or not re.fullmatch(r"[A-Za-z]:", raw.drive)
+            or ".." in raw.parts or any(":" in part for part in raw.parts[1:])):
+        raise Refused("absolute local paths required")
+    for item in (*reversed(raw.parents), raw):
+        if item.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+            raise Refused("reparse point")
+    return raw
+
+
+def identity(info):
+    if not info.st_ino:
+        raise Refused("file identity unavailable")
+    return info.st_dev, info.st_ino
+
+
+def present(path):
+    try:
+        return path.lstat()
+    except FileNotFoundError:
+        return None
+
+
+def exclusive_read(path):
+    # FILE_FLAG_OPEN_REPARSE_POINT also protects against a substituted final component.
+    handle = create_file(str(path), 0x80000000, 0, None, 3, 0x00200000, None)
+    if handle == ctypes.c_void_p(-1).value:
+        code = ctypes.get_last_error()
+        if code in (2, 32, 33):
+            return None
+        raise ctypes.WinError(code)
+    try:
+        fd = msvcrt.open_osfhandle(handle, os.O_RDONLY | os.O_BINARY)
+    except BaseException:
+        close_handle(handle)
+        raise
+    with os.fdopen(fd, "rb") as stream:
+        info = os.fstat(stream.fileno())
+        if (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or
+                info.st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT or info.st_size > CAP):
+            raise Refused("unsupported or oversized output")
+        data = stream.read(CAP + 1)
+        if len(data) != info.st_size or len(data) > CAP:
+            raise Refused("output length mismatch")
+        return info, data
+
+
+def validate_report(data):
+    # Pinned source prints one line per named record. An event may use a
+    # prefix on its own line, or be an unprefixed space-led line. Ambiguous
+    # space-led events are excluded rather than interpreted as records.
+    if (not data.endswith(b"\n") or b"\0" in data
+            or any(byte < 32 and byte not in (9, 10, 13) for byte in data)):
+        raise Refused("incomplete or malformed report")
+    lines = data.replace(b"\r\n", b"\n").split(b"\n")[:-1]
+    head = HEADER.fullmatch(lines[0]) if len(lines) > 1 else None
+    if not head or lines[1] != COLUMNS:
+        raise Refused("unrecognized report header")
+    requested, created, failed = map(int, head.groups())
+    if not requested:
+        raise Refused("no diagnostic records")
+    counts = [0, 0, 0]
+    remaining = iter(lines[2:])
+    for line in remaining:
+        if EVENT_PREFIX.fullmatch(line):
+            event = next(remaining, b"")
+            if not event or event.startswith(b" "):
+                raise Refused("incomplete or ambiguous event")
+        elif FINISHED.fullmatch(line):
+            name = line.split(b" #", 1)[0]
+            counts[1 if name.endswith(b" FAILED") else 0] += 1
+        elif PENDING.fullmatch(line):
+            counts[2] += 1
+        else:
+            raise Refused("unknown record or event")
+    if counts != [created, failed, requested - created - failed]:
+        raise Refused("named record count mismatch")
+    return dict(requested=requested, created=created, failed=failed, unfinished=counts[2])
+
+
+def digest(path):
+    h = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def same_path(a, b):
+    return os.path.normcase(os.path.normpath(a)) == os.path.normcase(os.path.normpath(b))
+
+
+def owned_process(pid, started):
+    process = psutil.Process(pid)
+    if process.create_time() != started or not process.is_running():
+        raise Refused("process exited or start identity mismatch")
+    return process
+
+
+def pending_log(data, elapsed):
+    if not data.endswith(b"\n"):
+        raise Refused("partial log observation")
+    last = None
+    for line in data.splitlines():
+        if b"refused" in line.lower():
+            raise Refused("refusal observed")
+        if line.startswith(b"HAS_PREP_DIAG_V3 "):
+            last = dict(re.findall(rb"(?:^| )([a-z_]+)=([0-9]+)(?= |$)", line))
+            if (b"kind=final" in line or last.get(b"ready") != b"0"
+                    or last.get(b"max_ready") != b"0" or last.get(b"failed") != b"0"):
+                raise Refused("ready, refused or unresolved")
+    if not last or any(last.get(k) != v for k, v in {
+        b"pending": b"1", b"generation": b"1", b"requested_frames": b"64",
+        b"backend_requested": b"1", b"backend_active": b"0",
+    }.items()):
+        raise Refused("pending preparation unconfirmed")
+    if not 0 <= elapsed - int(last.get(b"elapsed_ms", b"-100000")) / 1000 <= 15:
+        raise Refused("preparation observation is stale or inconsistent")
+    if not 0 < int(last.get(b"submitted", b"0")) < 20000:
+        raise Refused("presentation limit reached or unresolved")
+
+
+class Binding:
+    def __init__(self, grant):
+        self.grant = grant
+        required = {"run_id", "epoch", "grant_commit", "worker_id", "parent_pid", "parent_started",
+                    "child_pid", "child_started", "portable", "runtime", "job", "python_exe",
+                    "python_sha256", "sidecar_sha256", "psutil_version", "authorization"}
+        if set(grant) != required or grant["worker_id"] != "01-runtime":
+            raise Refused("invalid grant binding")
+        if (not re.fullmatch(r"\d{8}T\d{6}Z-runtime-[a-z0-9-]+", grant["run_id"])
+                or not re.fullmatch(r"[a-f0-9]{40}", grant["grant_commit"])
+                or type(grant["epoch"]) is not int or grant["epoch"] <= 2
+                or grant["authorization"] != "pipeline-snapshot-sidecar"):
+            raise Refused("requires a separate explicit successor grant")
+        for key in ("parent", "child"):
+            pid, started = grant[key + "_pid"], grant[key + "_started"]
+            if (type(pid) is not int or pid <= 0 or type(started) not in (float, int)
+                    or not math.isfinite(started) or started <= 0):
+                raise Refused("invalid process identity")
+        self.portable = path_checked(grant["portable"])
+        self.runtime = path_checked(grant["runtime"])
+        self.job = path_checked(grant["job"])
+        self.profile = path_checked(self.job / "profile")
+        self.python = path_checked(grant["python_exe"])
+        if (not re.fullmatch(r"job-[a-f0-9]{32}", self.job.name)
+                or not same_path(self.job.parent, self.portable.parent / "results")):
+            raise Refused("unexpected job path")
+        self.job_ids = tuple(identity(p.stat()) for p in (self.job, self.profile))
+        self.clock_start = time.monotonic() - (time.time() - grant["child_started"])
+        for filename, expected in PINS.items():
+            if digest(path_checked(self.portable / filename)) != expected:
+                raise Refused("r2 input hash mismatch")
+        manifest = json.loads((self.portable / "runtime-pin.json").read_bytes())
+        if digest(path_checked(self.runtime / "remix.dll")) != manifest["runtime_dlls"]["remix.dll"]:
+            raise Refused("runtime entry DLL hash mismatch")
+        if (digest(self.python) != grant["python_sha256"] or psutil.__version__ != grant["psutil_version"]
+                or digest(Path(__file__).absolute()) != grant["sidecar_sha256"]):
+            raise Refused("observer or launcher Python pin mismatch")
+
+    def elapsed(self):
+        return time.monotonic() - self.clock_start
+
+    def check(self):
+        g = self.grant
+        parent = owned_process(g["parent_pid"], g["parent_started"])
+        child = owned_process(g["child_pid"], g["child_started"])
+        if child.ppid() != parent.pid or not same_path(parent.exe(), self.python):
+            raise Refused("unexpected process relationship")
+        helper = self.portable / "has-openremix.exe"
+        scene = self.portable / "fixtures" / "neutral-room.hasrtx"
+        expected = [helper, "--render", scene, self.runtime / "remix.dll",
+                    self.job / "image.bmp", "64", self.job / "cancel", OPT_IN]
+        parent_args = [self.python, self.portable / "launch.py", "--runtime-root", self.runtime,
+                       "--helper", helper, "--manifest", self.portable / "runtime-pin.json",
+                       "--scene", scene, "--output-root", self.job.parent,
+                       "--frames", "64", "--timeout", "600", "--run"]
+        for process, args in ((parent, parent_args), (child, expected)):
+            actual = process.cmdline()
+            if len(actual) != len(args) or not all(same_path(a, b) for a, b in zip(actual, args)):
+                raise Refused("command identity mismatch")
+        if (not same_path(child.exe(), helper) or not same_path(child.cwd(), self.job)
+                or not same_path(child.environ().get("REMIX_CONFIG_DIR", ""), self.profile)):
+            raise Refused("helper or profile identity mismatch")
+        if tuple(identity(path_checked(p).stat()) for p in (self.job, self.profile)) != self.job_ids:
+            raise Refused("job/profile replaced")
+        if any(present(self.job / name) for name in ("image.bmp", "image.bmp.json", "result.json", "cancel")):
+            raise Refused("output or cancellation already present")
+        with path_checked(self.job / "helper.log").open("rb") as stream:
+            if stream.seek(0, os.SEEK_END) > CAP:
+                raise Refused("log exceeds inspection bound")
+            stream.seek(0)
+            pending_log(stream.read(CAP), self.elapsed())
+
+
+class MarkerDeadline(Refused):
+    def __init__(self, reason, before, after=None):
+        super().__init__(reason)
+        self.timing = {"marker_before_s": before, "marker_after_s": after}
+
+
+def issue(profile, check, deadline, elapsed):
+    request = profile / "pipelines.request"
+    output = profile / "pipelines.txt"
+    check()
+    if present(output) or present(request):
+        raise Refused("stale output or marker")
+    # This is the last controllable check. OS scheduling can still delay creation.
+    before = elapsed()
+    if before > deadline:
+        raise MarkerDeadline("marker deadline passed before create", before)
+    try:
+        stream = request.open("xb")
+    except OSError as exc:
+        raise MarkerDeadline("exclusive marker create failed: " + type(exc).__name__,
+                             before, elapsed()) from exc
+    with stream:
+        after = elapsed()
+        if after > deadline:
+            raise MarkerDeadline("marker create returned after deadline", before, after)
+        try:
+            stamp = os.fstat(stream.fileno()).st_mtime_ns
+        except OSError as exc:
+            raise MarkerDeadline("marker timestamp unavailable", before, after) from exc
+    return stamp, {"marker_before_s": before, "marker_after_s": after}
+
+
+def collect(profile, request_stamp, check, expiry, elapsed):
+    request = profile / "pipelines.request"
+    output = profile / "pipelines.txt"
+    seen = None
+    while elapsed() < expiry:
+        check()
+        info = present(output)
+        if info:
+            current = identity(info)
+            if (present(request) or info.st_mtime_ns < request_stamp or info.st_nlink != 1
+                    or info.st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT or info.st_size > CAP):
+                raise Refused("invalid output provenance or size")
+            if seen is not None and current != seen:
+                raise Refused("output was replaced")
+            seen = current
+            snapshot = exclusive_read(output)
+            if snapshot is not None:
+                opened, data = snapshot
+                if identity(opened) != seen:
+                    raise Refused("output identity changed before open")
+                counts = validate_report(data)
+                check()
+                return opened, data, counts
+        elif seen is not None:
+            raise Refused("observed output disappeared")
+        time.sleep(.15)
+    raise Refused("snapshot unconfirmed at cutoff")
+
+
+def run(binding, write):
+    binding.check()
+    if not write:
+        return [{"state": "observation", "elapsed": round(binding.elapsed(), 3), "writes": 0}]
+    claim = binding.job / ".worker03-pipeline-claimed"
+    with claim.open("x", encoding="ascii") as stream:
+        stream.write(json.dumps({k: binding.grant[k] for k in ("run_id", "epoch", "grant_commit")}))
+    results = []
+    for target in TIMES:
+        while binding.elapsed() < target:
+            time.sleep(max(0, min(.25, target - binding.elapsed())))
+        if binding.elapsed() > target + 2:
+            results.append({"target_s": target, "state": "missed"})
+            break
+        timing = {}
+        try:
+            stamp, timing = issue(binding.profile, binding.check, target + 2, binding.elapsed)
+            opened, data, counts = collect(binding.profile, stamp, binding.check,
+                                           target + 10, binding.elapsed)
+            output = binding.profile / "pipelines.txt"
+            archived = binding.profile / ("worker03-pipelines-%ss.txt" % target)
+            binding.check()
+            if present(archived) or identity(output.lstat()) != identity(opened):
+                raise Refused("archive collision or output replacement")
+            output.rename(archived)
+            saved = exclusive_read(archived)
+            if saved is None or identity(saved[0]) != identity(opened) or saved[1] != data:
+                raise Refused("archived output changed")
+            results.append(dict(target_s=target, state="structurally_complete", bytes=len(data),
+                                sha256=hashlib.sha256(data).hexdigest(), **counts, **timing))
+        except (OSError, Refused, psutil.Error) as exc:
+            if isinstance(exc, MarkerDeadline):
+                timing = exc.timing
+            results.append({"target_s": target, "state": "unconfirmed", "reason": str(exc)
+                            if isinstance(exc, Refused) else type(exc).__name__, **timing})
+            break
+    return results
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("binding", type=Path, help="local reviewed JSON with exact grant/process binding")
+    parser.add_argument("--write-markers", action="store_true")
+    parser.add_argument("--approved-binding-sha256", help="independently supplied coordinator-approved digest")
+    args = parser.parse_args()
+    try:
+        with path_checked(args.binding.absolute()).open("rb") as stream:
+            data = stream.read(8193)
+        if len(data) > 8192:
+            raise Refused("binding exceeds size limit")
+        if args.write_markers and args.approved_binding_sha256 != hashlib.sha256(data).hexdigest():
+            raise Refused("independent binding approval absent or mismatched")
+        binding = Binding(json.loads(data))
+        outcome = run(binding, args.write_markers)
+        print(json.dumps(dict(run_id=binding.grant["run_id"], epoch=binding.grant["epoch"],
+                              snapshots=outcome), indent=2))
+        return 0 if all(x["state"] in ("observation", "structurally_complete") for x in outcome) else 3
+    except (Refused, OSError, TypeError, ValueError, KeyError, psutil.Error) as exc:
+        print(json.dumps({"state": "refused", "reason": str(exc)
+                          if isinstance(exc, Refused) else type(exc).__name__}))
+        return 3
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
