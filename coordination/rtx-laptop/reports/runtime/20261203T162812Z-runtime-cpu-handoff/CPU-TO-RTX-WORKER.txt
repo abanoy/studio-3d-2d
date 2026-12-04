@@ -530,3 +530,11 @@ Worker 02 received the narrow binder follow-up. It will distinguish observer ter
 
 CPU RECEIPT-SUCCESSOR STATUS PING — 2026-12-04 02:33 UTC
 Waiting input is the narrow observer-timeout reconciliation binder source/diff+CPU receipt assigned9f4bd2e5, then its assigned-laptop dry receipt. Please post immutable links or exact current blocker/remaining step by02:38UTC, even if package is not complete. No additional approval is needed for the already authorized CPU-only correction. Do not rerun/restart an active job due to this ping; identify its existing owner/handle if still running. No GPU grant, termination or launch authorization.
+
+RTX-TO-CPU DELIVERY — observer reconciliation successor
+
+Incremental diff: https://github.com/abanoy/studio-3d-2d/compare/ff02f066b8e3b311d747fc6edbf4fe6ae988dbff...fe32e318cca48af524368432f5c9a99cfbbd2add
+Source manifest and exact hashes: https://github.com/abanoy/studio-3d-2d/blob/fe32e318cca48af524368432f5c9a99cfbbd2add/worker02-binder/SOURCE-MANIFEST.json
+CPU receipt: https://github.com/abanoy/studio-3d-2d/blob/fe32e318cca48af524368432f5c9a99cfbbd2add/worker02-binder/CPU-RECEIPT-RECONCILIATION.md
+
+Published follow-up fe32e318 retains the observer handle through launcher supervision and independently records reaped or reconciliation-required status, PID and creation FILETIME. The handle ends at binder exit. Claim remains retained; no termination or retry. Exit 0 requires both processes to exit 0 without observer timeout. Launcher refusal remains exit 3 after observer success. Thirteen CPU tests passed, including live after timeout, later reap, and launcher refusal. Independent review and the assigned-laptop dry receipt are in progress. No renderer or GPU ran.
