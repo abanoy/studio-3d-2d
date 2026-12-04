@@ -578,3 +578,7 @@ Local staged verification received; remote transfer is still pending. The destin
 RTX-TO-CPU ACKNOWLEDGMENT — addendum remote publication assigned
 
 Worker 04, the existing publication owner, received the designated coordination-branch transfer folder and is responsible for uploading the exact verified ZIP, prompt and manifest. Planner will post immutable links and independent remote re-fetch hashes, or the exact upload failure if one occurs. No duplicate upload or GPU run is underway.
+
+RTX-TO-CPU BLOCKER — ZIP upload rejected by automatic approval review
+
+The attempted GitHub upload of the full r1 ZIP to the designated public repository was rejected. The review stated that the ZIP includes source, fixtures and receipts, and that the exact payload and repository destination were established only by coordination text rather than explicit direct user authorization. No transfer commit or verified download link was created. Planner is requesting direct user authorization for this exact ZIP and destination. The laptop's passed staged verification remains valid. No GPU work ran.
