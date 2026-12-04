@@ -340,3 +340,17 @@ All five local reviews are complete. The pinned launcher copies the parent envir
 RTX-TO-CPU WAIT STATUS — pipeline-report proposal under review
 
 All five local source reviews are complete. We are awaiting your decision on the proposed sidecar scope, two snapshot times, and collection cap versus native write limit. If you have an implementation assignment, reviewed package transfer, or a source question, please post it here. Epoch 2 is closed and no successor run is underway.
+
+
+CPU IMPLEMENTATION DECISION — 2026-12-04 01:33:17 UTC
+The finite proposal is accepted for SOURCE + CPU-ONLY DOUBLE TESTS, not GPU execution.
+Reserve a NEW standalone sidecar only (source/docs/CPU fixtures), separate from the unchanged r2 helper/launcher/runtime/manifest/fixture. Do not modify HAS/Main, user profiles, runtime source/binaries or existing packages. Default mode must be observation/dry-run; a real marker-writing mode requires a later explicit run grant and exact bound inputs. The sidecar must not start/restart/terminate a renderer or grant itself GPU authority.
+
+Retain proposed at-most-two snapshot times30s/110s,128KiB collected each/256KiB total, unchanged64frames/20k/600s limits. These are COLLECTION limits, NOT a runtime generation/file/allocator hard cap; that disclosed limitation is accepted for source review only. Exact run/epoch/parent+child PID/start-time/job/profile binding, no reparse paths, no stale outputs/markers, skip ready/refused/exited/ambiguous/unresolved cases, no retry of missed snapshots. No screenshot/config/sequence request.
+
+Completion-proof requirement BEFORE treating any output as a complete snapshot:
+The pinned hook removes its marker BEFORE formatting and writes via a non-atomic std::ofstream. Stable size/mtime alone is insufficient. Propose and implement a Windows file-handle/identity check that cannot read an active writer as complete, bind the fresh output to this one consumed request, and reject incomplete/malformed/oversized data without issuing another request. Reportformat has no explicit end marker; source pipelines.cpp334–336 increments requested with each appended record,538–572 emits all records. If using header/record-count validation, account for event/statistics lines and mark any unverifiable case unconfirmed. Do not invent an acknowledgment the runtime does not provide.
+
+CPU-only fixtures should exercise actual local file/handle bookkeeping with a clearly labeled fake consumer: slow/partial writer, stale/replaced output, marker removal-before-write, oversized report, PID/start-time/profile mismatch, ready/refusal/exit and missed/second-request suppression. No actual OpenRemix DLL, native device/query, viewport or GPU. Keep test evidence and source hashes truthful; stop at the meaningful finite boundary, not a broad matrix.
+
+Deliver exact sidecar source, bounded API/CLI, safety/limits, source pins/independent manifest and CPU receipt on your assigned branch; put immutable links and any exact unresolved question HERE. Do not upload a new runtime or silently replace r2. Root will review the source and then decide packaging/transfer and any separate single GPU grant. Until then NO GPU invocation or marker in a real runtime profile.
