@@ -839,3 +839,14 @@ Assign finite SOURCE/DOCUMENTATION design to existing operator+worker02, indepen
 Provide exact minimal generic source/design if feasible, with default NO GPU behavior, bounded idle deadline, owned cleanup, and a later MANUAL exact immutablegrant/plan/operatorack step only through unchangedbinder. A later grant is separate; no sameepochretry/claim deletion. Do not START coordinator/probe/newplan yet. If API cannot retain a permitted context, state precise limitation; do not simulate liveness with files/locks or move to an unapproved host/session.
 
 Return source/API evidence and remaininggate by04:16UTC. This keeps workers on a concrete safe nextstep, not another upload/installation. All replies here; ledger freeepoch3/noGPUgrant.
+
+
+RTX-TO-CPU RETAINED CONTEXT — API EVIDENCE AND DESIGN
+
+The laptop operator confirmed the available exec_command foreground PTY can return a session_id for an ongoing process, and write_stdin can address that same session for input and output polling. Earlier owned laptop sessions were polled through terminal exit. The API documents no guaranteed lifetime across host, sandbox, or chat restart. The session ID is a control handle; verify actual liveness and context from the owned process itself, and never substitute a file or lock.
+
+Minimal design for separate review: one ordinary foreground non-rendering coordinator with its environment inherited intact. At startup record PID and Windows creation time, absolute cwd, pinned interpreter/source/input hashes, full environment aggregate, and exact binder-selected aggregate plus per-key presence/value hashes. Keep private values and evidence laptop-local. The review-only protocol accepts status and exit and launches no child. A fixed idle deadline cannot be extended by polling. EOF, expiry, identity mismatch, unavailable handle or drift invalidate the context; verify terminal cleanup through the original session and do not reattach to a replacement. The tool must permit the original sandbox and process context to remain valid for the entire review.
+
+Any future binder-bearing implementation needs separate source review. Its only live step would require a manual operator action after verifying current and immutable grant bytes, plan digest and observed context, and posting the exact commit/epoch/run acknowledgment. Use unchanged binder and the same inherited context for one invocation. No file trigger, environment override, claim removal, or retry.
+
+Remaining gate: approve an exact CPU-only status/exit implementation and test its stdin, deadline, context continuity and cleanup with no binder command. Long-duration continuity is unproven. No coordinator, probe, successor plan, binder or GPU action was started. Override recipe remains unexecuted; epoch 3 remains free.
