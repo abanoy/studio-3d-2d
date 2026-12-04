@@ -1,0 +1,27 @@
+{
+  "format": "has_pipeline_sidecar_cpu_source_manifest_1",
+  "run_id": "20261204T013736Z-image-sidecar-f73c",
+  "scope": "source and fake-consumer CPU review only",
+  "files": [
+    {
+      "name": "sidecar.py.txt",
+      "copy_as": "sidecar.py",
+      "sha256": "c9ae6e0d034eb28f64c5f20d97dc2990276b333d326cddec38a1d056b7b7c40d",
+      "commit": "b112304af7b82d636f39c01977a10f9af1b8c533"
+    },
+    {
+      "name": "test_sidecar.py.txt",
+      "copy_as": "test_sidecar.py",
+      "sha256": "d3a02bf4c79d87cf64de192dc6a08ed3cf31a07b2c5c208ef07ef288c04a8e11",
+      "commit": "12b33c0c9cd524d568b4f5ed464132e9e4b9ad8b"
+    }
+  ],
+  "upstream_runtime_commit": "c43ea6bdcbb3dfe18151b5a85d1079d4854f6f44",
+  "r2_input_source_commit": "022ee298c0a76ed978374861386144b9c48a9a50",
+  "cpu_environment": {
+    "os": "Windows x64 10.0.26100",
+    "python": "3.10.1",
+    "psutil": "5.9.5"
+  },
+  "gpu_execution": false
+}
